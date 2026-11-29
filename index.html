@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Bob's Tracker"/>
 <meta name="theme-color" content="#070b12"/>
-<title>Bob's Corner v3.37</title>
+<title>Bob's Corner v3.39</title>
 <style>
 :root{
   --bg:#070b12;--panel:#111827;--panel2:#0b1220;--soft:#1f2937;--line:#2f3a4c;
@@ -165,6 +165,50 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
 .seg-baseline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
 .seg-baseline label{margin:0;font-weight:700;color:var(--muted)}
 .seg-baseline select{width:auto;min-width:9.5rem;max-width:100%;padding:6px 10px;font-size:13px}
+
+.tabs{scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.more-nav{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:4px}
+.more-nav button{width:auto;padding:8px 10px;font-size:12px;border-radius:11px;white-space:nowrap;background:var(--soft);color:var(--text);border:1px solid var(--line)}
+.more-nav button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.more-panel.hidden{display:none}
+.danger-zone{border:1px solid var(--red);background:rgba(239,68,68,0.08)}
+.official-stat .value{color:var(--green)}
+.home-workout-btn{width:100%;margin-top:4px}
+#homePhaseCards.hidden{display:none}
+#neck{display:none}
+.neck-hidden{display:none}
+@media(max-width:430px){
+  h1{font-size:20px}
+  .phase{font-size:12px}
+  .tab{padding:8px 9px;font-size:12px}
+  .tabs{gap:6px;margin-top:10px}
+  .row4,.row5{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:1fr 1fr}
+  .exhead{flex-wrap:wrap}
+  header{padding:12px 10px 8px}
+  main{padding:12px 10px 80px}
+}
+
+.vault-toolbar{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px}
+.vault-toolbar input[type="search"],.vault-toolbar select{margin:0}
+.vault-actions{display:flex;gap:8px;margin:0 0 10px}
+.vault-actions button{width:auto;padding:9px 12px;font-size:13px}
+.vault-card-actions{display:flex;gap:6px;margin-top:8px}
+.vault-card-actions button{width:auto;padding:5px 8px;font-size:11px}
+.vault-sheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.vault-sheet.hidden{display:none}
+.vault-sheet .sheet{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:16px 16px 24px;width:100%;max-width:540px;max-height:92vh;overflow:auto;box-shadow:0 -8px 30px rgba(0,0,0,.3)}
+.vault-preview{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+.vault-preview .stat{padding:8px}
+.vault-preview .value{font-size:16px}
+@media(max-width:430px){
+  .vault-toolbar{grid-template-columns:1fr}
+  .vault-preview{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:600px){
+  .vault-sheet{align-items:center;padding:16px}
+  .vault-sheet .sheet{border-radius:18px;max-height:85vh}
+}
 </style>
 </head>
 <body>
@@ -172,7 +216,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   <div class="header-top">
     <div>
       <h1>Bob's Corner &#x1F9EA;</h1>
-      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; Milestone 1: Nov 6, 2026 &bull; v3.37</div>
+      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.39</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span id="syncStatusBadge" class="sync-indicator synced">&#x2601;&#xFE0F; Synced</span>
@@ -180,35 +224,74 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     </div>
   </div>
   <div class="tabs">
-    <button class="tab active" onclick="showTab('dash',this)">&#x1F3E0; Dashboard</button>
-    <button class="tab" onclick="showTab('progress',this)">&#x1F4C8; Progress</button>
-    <button class="tab" onclick="showTab('train',this)">&#x1F3CB;&#xFE0F; Training</button>
-    <button class="tab" onclick="showTab('onerm',this)">&#x1F3C6; 1RM</button>
-    <button class="tab" onclick="showTab('body',this)">&#x1F4CF; Body</button>
-    <button class="tab" onclick="showTab('nutrition',this)">&#x1F957; Nutrition</button>
-    <button class="tab" onclick="showTab('templates',this)">&#x1F4CB; Templates</button>
-    <button class="tab" onclick="showTab('recovery',this)">&#x1F634; Recovery</button>
-    <button class="tab" onclick="showTab('history',this)">&#x1F4CA; History</button>
+    <button class="tab active" data-tab="dash" onclick="showTab('dash',this)">&#x1F3E0; Home</button>
+    <button class="tab" data-tab="train" onclick="showTab('train',this)">&#x1F3CB;&#xFE0F; Train</button>
+    <button class="tab" data-tab="nutrition" onclick="showTab('nutrition',this)">&#x1F957; Food</button>
+    <button class="tab" data-tab="recovery" onclick="showTab('recovery',this)">&#x1F634; Recovery</button>
+    <button class="tab" data-tab="checkin" onclick="showTab('checkin',this)">&#x1F4CF; Check-In</button>
+    <button class="tab" data-tab="more" onclick="showTab('more',this)">&#x2630; More</button>
   </div>
+</div>
 </header>
 
 <main>
 <section id="dash" class="screen">
   <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-      <h2>Recomp & Deficit Dashboard</h2>
-      <div style="display:flex;gap:6px">
-        <button class="greenbtn" style="width:auto;padding:6px 12px;font-size:12px" onclick="syncToGoogleDrive(false)">&#x2601;&#xFE0F; Force Sync</button>
-        <button class="secondary" style="width:auto;padding:6px 12px;font-size:12px" onclick="restoreFromGoogleDrive()">&#x1F4E5; Restore</button>
+    <h2>Today's Weigh-In</h2>
+    <div class="row">
+      <div><label>Date</label><input id="bodyDate" type="date" onchange="onHomeDateChange()"></div>
+      <div><label>Weight (lb)</label><input id="weight" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="163.4" onchange="autoSaveBodyOnChange()"><div class="hint" id="weight7">7-day avg: --</div></div>
+    </div>
+    <button style="margin-top:12px" onclick="saveBody()">Save Weigh-In</button>
+  </div>
+
+  <div class="card">
+    <h2 id="homeMacroTitle">Today's Macros</h2>
+    <p class="tiny" id="homeMacroTarget"></p>
+    <div class="macroSummaryGrid">
+      <div class="macroCard">
+        <div class="mLabel">Calories</div>
+        <div class="mVal" id="hCal">0</div>
+        <div class="mSub" id="hCalSub">/ -- kcal</div>
+      </div>
+      <div class="macroCard">
+        <div class="mLabel">Protein</div>
+        <div class="mVal" id="hPro" style="color:var(--blue)">0g</div>
+        <div class="mSub" id="hProSub">/ --g</div>
+      </div>
+      <div class="macroCard">
+        <div class="mLabel">Fat</div>
+        <div class="mVal" id="hFat" style="color:var(--orange)">0g</div>
+        <div class="mSub" id="hFatSub">/ 100g</div>
+      </div>
+      <div class="macroCard">
+        <div class="mLabel">Total Carbs</div>
+        <div class="mVal" id="hCarb" style="color:var(--cyan)">0g</div>
+        <div class="mSub" id="hCarbSub">/ --g</div>
+      </div>
+      <div class="macroCard">
+        <div class="mLabel">Fiber</div>
+        <div class="mVal" id="hFiber" style="color:var(--green)">0g</div>
+        <div class="mSub" id="hFiberSub">Goal: 35g+</div>
       </div>
     </div>
-    <div>
-      <div id="dashMacroBadges"><span class="badge">Calories --</span><span class="badge">Protein --</span><span class="badge">Fat 100g</span><span class="badge">Carbs --</span><span class="badge">Fiber 35g+</span></div>
-      <p class="tiny" id="dashTargetNote" style="margin:8px 0 0"></p>
+    <p class="tiny" id="dashTargetNote" style="margin:8px 0 0"></p>
+  </div>
+
+  <div class="card">
+    <h2>Today's Steps</h2>
+    <div class="grid">
+      <div class="stat"><div class="label">Watch</div><div class="value" id="homeWatch">--</div></div>
+      <div class="stat"><div class="label">Phone</div><div class="value" id="homePhone">--</div></div>
+      <div class="stat official-stat"><div class="label">Official</div><div class="value" id="homeOfficial">--</div><div class="tiny" id="homeOfficialNote">Higher of watch and phone</div></div>
     </div>
-    <div class="grid" style="margin-top:10px">
-      <div class="stat"><div class="label">Latest Weight</div><div class="value" id="dWeight">--</div></div>
-      <div class="stat"><div class="label">7-Day Avg Weight</div><div class="value" id="dAvg">--</div><div class="tiny" id="dWeightTrend"></div></div>
+    <input id="steps" type="hidden">
+    <div class="hint" id="zeppStepsInfo" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <h2>Weight Averages</h2>
+    <div class="grid">
       <div class="stat" id="weekAvgCard">
         <div class="label">This week (Sat–Fri) average</div>
         <div class="value" id="dWeekAvg">–</div>
@@ -216,79 +299,46 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
         <div class="tiny" id="dWeekAvgPrev"></div>
         <div class="tiny" id="dWeekAvgStep"></div>
       </div>
-      <div class="stat"><div class="label">Average Belly-Button Waist</div><div class="value" id="dWaist">--</div><div class="tiny" id="dWaistTrend"></div></div>
-      <div class="stat"><div class="label">Hume Body Pod BF%</div><div class="value" id="dBodyFat">--</div><div class="tiny" id="dBodyFatTrend">Visual est: --</div></div>
-      <div class="stat"><div class="label">Workouts Logged</div><div class="value" id="dWorkouts">--</div><div class="tiny" id="dLastWorkout"></div></div>
-      <div class="stat"><div class="label">7-Day Avg Calories</div><div class="value" id="dCalories">--</div></div>
-      <div class="stat"><div class="label">Workout Streak</div><div class="value" id="dStreak">--</div><div class="tiny">consecutive logged sessions</div></div>
-      <div class="stat"><div class="label">Phase Days</div><div class="value" id="dCutDay">--</div><div class="tiny" id="dCutDates"></div></div>
-      <div class="stat"><div class="label">Target Finish Goal</div><div class="value" id="dFinish" style="font-size:19px">13.4% BF &bull; Nov 6, 2026</div><div class="tiny" id="dRate">Milestone 1 Waist: 31.25"</div></div>
-      <div class="stat"><div class="label">Pacing Status (Waist)</div><div class="value" id="dPacing" style="font-size:20px">--</div><div class="tiny" id="dPacingSub">Comparing live average to timeline</div></div>
+      <div class="stat"><div class="label">Rolling 7-day average</div><div class="value" id="dAvg">--</div><div class="tiny" id="dWeightTrend"></div></div>
     </div>
-    <div class="card" style="margin:14px 0 0;background:var(--panel2)">
-      <h2 style="margin-bottom:8px">7-Day Nutrition Averages</h2>
+  </div>
+
+  <div class="card">
+    <button class="greenbtn home-workout-btn" onclick="goToTodayWorkout()">Open today's workout</button>
+  </div>
+
+  <div id="homePhaseCards" class="hidden">
+    <div class="card">
+      <h2>Phase Tracking</h2>
+      <div id="dashMacroBadges" class="hidden"></div>
       <div class="grid">
-        <div class="stat"><div class="label">Protein</div><div class="value" id="dProtein">--</div></div>
-        <div class="stat"><div class="label">Carbs</div><div class="value" id="dCarbs">--</div></div>
-        <div class="stat"><div class="label">Fat</div><div class="value" id="dFat">--</div></div>
-        <div class="stat"><div class="label">Steps</div><div class="value" id="dSteps">--</div></div>
+        <div class="stat"><div class="label">Latest Weight</div><div class="value" id="dWeight">--</div></div>
+        <div class="stat"><div class="label">Average Belly-Button Waist</div><div class="value" id="dWaist">--</div><div class="tiny" id="dWaistTrend"></div></div>
+        <div class="stat"><div class="label">Hume Body Pod BF%</div><div class="value" id="dBodyFat">--</div><div class="tiny" id="dBodyFatTrend">Visual est: --</div></div>
+        <div class="stat"><div class="label">Workouts Logged</div><div class="value" id="dWorkouts">--</div><div class="tiny" id="dLastWorkout"></div></div>
+        <div class="stat"><div class="label">7-Day Avg Calories</div><div class="value" id="dCalories">--</div></div>
+        <div class="stat"><div class="label">Workout Streak</div><div class="value" id="dStreak">--</div><div class="tiny">consecutive logged sessions</div></div>
+        <div class="stat"><div class="label">Phase Days</div><div class="value" id="dCutDay">--</div><div class="tiny" id="dCutDates"></div></div>
+        <div class="stat"><div class="label">Target Finish Goal</div><div class="value" id="dFinish" style="font-size:19px">13.4% BF &bull; Nov 6, 2026</div><div class="tiny" id="dRate">Milestone 1 Waist: 31.25"</div></div>
+        <div class="stat"><div class="label">Pacing Status (Waist)</div><div class="value" id="dPacing" style="font-size:20px">--</div><div class="tiny" id="dPacingSub">Comparing live average to timeline</div></div>
       </div>
+      <div class="card" style="margin:14px 0 0;background:var(--panel2)">
+        <h2 style="margin-bottom:8px">7-Day Nutrition Averages</h2>
+        <div class="grid">
+          <div class="stat"><div class="label">Protein</div><div class="value" id="dProtein">--</div></div>
+          <div class="stat"><div class="label">Carbs</div><div class="value" id="dCarbs">--</div></div>
+          <div class="stat"><div class="label">Fat</div><div class="value" id="dFat">--</div></div>
+          <div class="stat"><div class="label">Steps</div><div class="value" id="dSteps">--</div></div>
+        </div>
+      </div>
+      <p class="tiny" id="dashCalorieBlurb"></p>
     </div>
-  </div>
-  <div class="card">
-    <h2>Phase Setup & Target Benchmarks</h2>
-    <div class="row4">
-      <div><label>Phase Start Date</label><input id="cutStartDate" type="date" value="2026-08-13"></div>
-      <div><label>Target Finish Date</label><input id="targetEndDate" type="date" value="2026-11-06"></div>
-      <div><label>Goal Waist (in)</label><input id="goalWaist" type="number" step="0.05" value="31.25"></div>
-      <div><label>Goal Weight (lb)</label><input id="goalWeight" type="number" step="0.1" value="160.5"></div>
-    </div>
-    <div class="row" style="margin-top:8px">
-      <div><label>Height (Inches)</label><input id="userHeight" type="number" step="0.5" value="68"></div>
-      <div><label>Target Weekly Loss/Gain</label><input id="plannedRate" type="number" step="0.1" value="0.3"></div>
-    </div>
-    <div class="row" style="margin-top:8px">
-      <div><label>Carb step if week avg &le; (lb)</label><input id="carbStepWeekAvgMax" type="number" step="0.1" value="164.7"></div>
-    </div>
-    <button class="secondary" style="margin-top:10px" onclick="saveCutSettings()">Save Phase & Target Settings</button>
-    <p class="tiny" id="dashCalorieBlurb">Configured for a dated calorie target toward 13.4% body fat (31.25" waist) by Nov 6, 2026 (Milestone 1).</p>
-  </div>
-  <div class="card">
+<div class="card">
     <h2>Coach Read</h2>
     <div id="coachRead" class="coachbox">Log a few days and I&rsquo;ll generate a read here.</div>
   </div>
-</section>
-
-<section id="progress" class="screen hidden">
-  <div class="card">
-    <h2>Weight Progress</h2>
-    <div class="progressStats">
-      <div class="miniStat"><div class="label">Starting Weight</div><div class="value" id="pWeightStart">--</div></div>
-      <div class="miniStat"><div class="label">Current Weight</div><div class="value" id="pWeightCurrent">--</div></div>
-      <div class="miniStat"><div class="label">Total Weight Change</div><div class="value" id="pWeightTotalLost">--</div></div>
-      <div class="miniStat"><div class="label">Current 7-Day Avg</div><div class="value" id="pWeightAvg">--</div></div>
-      <div class="miniStat"><div class="label">Change in Last 7 Days</div><div class="value" id="pWeightWeekly">--</div></div>
-      <div class="miniStat"><div class="label">Weekly Rate (Phase)</div><div class="value" id="pWeightAvgRate">--</div></div>
-    </div>
-    <div class="legendRow">Blue = daily weight &bull; Green = 7-day average</div>
-    <canvas id="progressWeightChart" class="progressCanvas" width="900" height="340"></canvas>
-    <div id="progressWeightDetail" class="progressDetail">Tap a point for date, daily weight, and 7-day average.</div>
-  </div>
-  <div class="card">
-    <h2>Waist & Body Fat Progress</h2>
-    <div class="progressStats">
-      <div class="miniStat"><div class="label">Starting Waist</div><div class="value" id="pWaistStart">--</div></div>
-      <div class="miniStat"><div class="label">Latest Waist Avg</div><div class="value" id="pWaistCurrent">--</div></div>
-      <div class="miniStat"><div class="label">Total Waist Lost</div><div class="value" id="pWaistLost">--</div></div>
-      <div class="miniStat"><div class="label">Starting Hume BF%</div><div class="value" id="pBfStart">--</div></div>
-      <div class="miniStat"><div class="label">Current Hume BF%</div><div class="value" id="pBfCurrent">--</div></div>
-      <div class="miniStat"><div class="label">Total BF Change</div><div class="value" id="pBfChange">--</div></div>
-    </div>
-    <canvas id="progressWaistChart" class="progressCanvas" width="900" height="340"></canvas>
-    <div id="progressWaistDetail" class="progressDetail">Tap a point for the exact date and waist average.</div>
   </div>
 </section>
-
 <section id="train" class="screen hidden">
   <div id="timer" class="timer hidden" onclick="cancelTimer()" style="cursor:pointer">Rest: <span id="timeLeft">90</span>s <small style="display:block;font-size:11px;font-weight:normal;opacity:0.8">(tap to skip)</small></div>
   <div class="card">
@@ -304,128 +354,15 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
       <div><label>Date</label><input id="workDate" type="date" onchange="renderWorkout()"></div>
       <div><label>Workout</label><select id="workType" onchange="renderWorkout()"></select></div>
     </div>
-    <div id="workoutBox"></div><div class="notice goodnotice">Training Note: Aesthetic V-Taper Split (10-Rep Cap Protocol &bull; 15 Reps Calf Focus &bull; All-Dumbbell 4-Week Trial). Tempo is recorded as 3 phases: Tempo (Down/Eccentric), Up (Concentric speed), and Hold (Peak pause). Every logged set auto-syncs live.</div>
+    <div id="workoutBox"></div><div class="notice goodnotice">Training Note: Aesthetic V-Taper Split (10-Rep Cap Protocol &bull; 15 Reps Calf Focus). Tempo is recorded as 3 phases: Tempo (Down/Eccentric), Up (Concentric speed), and Hold (Peak pause). Every logged set auto-syncs live.</div>
     <label>Notes</label><textarea id="workNotes" placeholder="Energy, pump, soreness, performance..." oninput="autoSaveWorkoutDraft()"></textarea>
+    <div style="margin-top:10px"><label>Right elbow (optional, 0–10)</label>
+      <input id="workElbow" type="number" min="0" max="10" step="1" inputmode="numeric" placeholder="Leave blank if no rating" oninput="autoSaveWorkoutDraft()">
+      <div class="tiny">Saved with this session. Old workouts without a rating still load.</div>
+    </div>
     <button onclick="saveWorkout()">Finish Session & Force Sync</button>
-    <button class="secondary" onclick="editProgressionRules()">Edit Progression Rules</button>
   </div>
 </section>
-
-
-<section id="onerm" class="screen hidden">
-  <div class="card">
-    <h2>&#x1F3C6; Projected 1RM (Epley)</h2>
-    <p class="tiny">All-time projected 1RM from your logged sets using Epley: w &times; (1 + reps/30). Per-arm lifts are labeled. Dates show when each PR was set.</p>
-    <div class="onerm-summary" id="onermSummary"></div>
-    <div id="onermList"></div>
-  </div>
-</section>
-
-<section id="body" class="screen hidden">
-  <div class="card">
-    <h2>Daily Body Check-In</h2>
-    <div class="row">
-      <div><label>Date</label><input id="bodyDate" type="date" onchange="loadBodyForDate()"></div>
-      <div><label>Weight (lb)</label><input id="weight" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="163.4" onchange="autoSaveBodyOnChange()"><div class="hint" id="weight7">7-day avg: --</div></div>
-    </div>
-    <div id="monthlyPrompt" class="notice goodnotice hidden" style="margin-top:10px"></div>
-    <details id="waistBox" style="margin-top:8px"><summary class="tiny" style="cursor:pointer">Monthly Check-In (first Friday, optional) &mdash; Waist + full Hume scan</summary>
-    <div class="row4">
-      <div><input id="waist1" type="number" step="0.01" placeholder="Waist 1 (navel)" oninput="updateWaistAverage(); autoSaveBodyOnChange()"></div>
-      <div><input id="waist2" type="number" step="0.01" placeholder="Waist 2" oninput="updateWaistAverage(); autoSaveBodyOnChange()"></div>
-      <div><input id="waist3" type="number" step="0.01" placeholder="Waist 3" oninput="updateWaistAverage(); autoSaveBodyOnChange()"></div>
-      <div><input id="neck" type="number" step="0.01" placeholder="Neck (optional)" oninput="autoSaveBodyOnChange()"></div>
-    </div>
-    <div class="row" style="margin-top:10px">
-      <div><label>Hume Body Pod BF%</label><input id="humeBf" type="number" step="0.1" min="0" max="50" placeholder="e.g. 18.2" oninput="autoSaveBodyOnChange()"></div>
-      <div><label>Trainer Visual Est. BF%</label><input id="visualBf" type="number" step="0.1" min="0" max="50" placeholder="from photo check-in" oninput="autoSaveBodyOnChange()"></div>
-    </div>
-    <div class="row4" style="margin-top:10px">
-      <div><label>Fat mass (lb)</label><input id="humeFatMass" type="number" step="0.1" placeholder="29.8" oninput="autoSaveBodyOnChange()"></div>
-      <div><label>Lean mass (lb)</label><input id="humeLeanMass" type="number" step="0.1" placeholder="123.4" oninput="autoSaveBodyOnChange()"></div>
-      <div><label>Skeletal muscle (lb)</label><input id="humeSmm" type="number" step="0.1" placeholder="80.4" oninput="autoSaveBodyOnChange()"></div>
-      <div><label>Visceral fat index</label><input id="humeVisceral" type="number" step="1" placeholder="7" oninput="autoSaveBodyOnChange()"></div>
-    </div>
-    <div class="row4" style="margin-top:10px">
-      <div><label>Body water %</label><input id="humeWater" type="number" step="0.1" placeholder="59.6" oninput="autoSaveBodyOnChange()"></div>
-      <div><label>Resting HR</label><input id="humeRhr" type="number" step="1" placeholder="69" oninput="autoSaveBodyOnChange()"></div>
-      <div><label>BMR</label><input id="humeBmr" type="number" step="1" placeholder="1683" oninput="autoSaveBodyOnChange()"></div>
-      <div><label>Creatine</label><select id="humeCreatine" onchange="autoSaveBodyOnChange()"><option value="">--</option><option value="on">On</option><option value="off">Off</option></select></div>
-    </div>
-    <div class="row" style="margin-top:10px;gap:16px;align-items:center">
-      <label class="tiny" style="display:flex;gap:6px;align-items:center"><input id="humeFasted" type="checkbox" onchange="markBodyDirty(this); autoSaveBodyOnChange()"> Fasted</label>
-      <label class="tiny" style="display:flex;gap:6px;align-items:center"><input id="humePeed" type="checkbox" onchange="markBodyDirty(this); autoSaveBodyOnChange()"> Peed</label>
-      <span class="tiny" style="opacity:.7">Protocol flags (Sep 27 was off creatine)</span>
-    </div>
-    <details style="margin-top:10px"><summary class="tiny" style="cursor:pointer;font-weight:700;color:var(--blue)">Segmental Lean / Fat &amp; Extra Hume Metrics (optional)</summary>
-      <div class="row3" style="margin-top:10px">
-        <div><label>Health Score</label><input id="humeHealthScore" type="number" step="1" placeholder="652" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
-        <div><label>SubQ Fat (lb)</label><input id="humeSubqFat" type="number" step="0.1" placeholder="26.5" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
-        <div><label>A/G Ratio %</label><input id="humeAgRatio" type="number" step="0.1" placeholder="106.3" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
-      </div>
-      <div class="row3" style="margin-top:8px">
-        <div><label>Metabolic Age</label><input id="humeMetAge" type="number" step="1" placeholder="33" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
-        <div><label>Body Cell Mass (lb)</label><input id="humeCellMass" type="number" step="0.1" placeholder="88.4" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
-        <div><label>Bone / Skeletal Mass (lb)</label><input id="humeSkeletalMass" type="number" step="0.1" placeholder="23.2" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
-      </div>
-      <p class="tiny" style="margin:12px 0 4px;font-weight:800;color:var(--muted)">Segmental Lean Mass (lb)</p>
-      <div class="row" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));display:grid;gap:8px">
-        <div><label>Right Arm</label><input id="segArmRLean" type="number" step="0.1" placeholder="7.2" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
-        <div><label>Left Arm</label><input id="segArmLLean" type="number" step="0.1" placeholder="7.5" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
-        <div><label>Torso / Trunk</label><input id="segTrunkLean" type="number" step="0.1" placeholder="62.5" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
-        <div><label>Right Leg</label><input id="segLegRLean" type="number" step="0.1" placeholder="22.9" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
-        <div><label>Left Leg</label><input id="segLegLLean" type="number" step="0.1" placeholder="22.9" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
-      </div>
-      <p class="tiny" style="margin:12px 0 4px;font-weight:800;color:var(--muted)">Segmental Fat (%)</p>
-      <div class="row" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));display:grid;gap:8px">
-        <div><label>Right Arm</label><input id="segArmRFat" type="number" step="0.1" placeholder="18.7" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
-        <div><label>Left Arm</label><input id="segArmLFat" type="number" step="0.1" placeholder="18.3" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
-        <div><label>Torso / Trunk</label><input id="segTrunkFat" type="number" step="0.1" placeholder="18.2" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
-        <div><label>Right Leg</label><input id="segLegRFat" type="number" step="0.1" placeholder="13.0" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
-        <div><label>Left Leg</label><input id="segLegLFat" type="number" step="0.1" placeholder="13.6" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
-      </div>
-    </details>
-    <div class="metricline" style="margin-top:12px">
-      <span class="tiny">Waist Avg: <strong id="waistAverage" style="font-size:15px">--</strong></span>
-      <span class="tiny" style="opacity:.7">BF% and Hume metrics are entered above (not from waist)</span>
-    </div>
-    <div id="waistWarning" class="notice hidden"></div>
-    </details>
-    <button style="margin-top:12px" onclick="saveBody()">Save Body Check-In</button>
-    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border,#334155)">
-      <label class="tiny">Import Monthly Check-In JSON (from trainer)</label>
-      <textarea id="bodyJsonImportBox" rows="4" placeholder='[{"date":"2026-08-01","humeMetAge":32,"segArmRLean":6.9,"segArmLLean":7.6,"segTrunkLean":62.3,"segLegRLean":22.8,"segLegLLean":22.3,"segArmRFat":19.1,"segArmLFat":17.2,"segTrunkFat":19.3,"segLegRFat":13.0,"segLegLFat":13.7},{"date":"2026-11-06","weight":165.3,"waist":32.29,"humeBf":18.5,"visualBf":17.2,"humeHealthScore":652,"humeSubqFat":26.5,"segmental":{"lean":{"rightArm":7.2,"leftArm":7.5,"trunk":62.5,"rightLeg":22.9,"leftLeg":22.9},"fat":{"rightArm":18.7,"leftArm":18.3,"trunk":18.2,"rightLeg":13.0,"leftLeg":13.6}}}]' style="width:100%;margin-top:6px;font-family:ui-monospace,monospace;font-size:12px"></textarea>
-      <button class="secondary" style="margin-top:8px" onclick="importBodyJson()">Import Check-In JSON</button>
-    </div>
-  </div>
-  <div class="card" id="humeSegmentalCard">
-    <h2>Hume Segmental Breakdown</h2>
-    <p class="tiny" id="segCardSub">Start vs latest segmental scan — lean mass (lb) and fat (%).</p>
-    <div class="seg-baseline" id="segBaselineRow" hidden>
-      <label for="segBaselineSelect">Start scan</label>
-      <select id="segBaselineSelect" aria-label="Start scan for Start vs Current comparison" onchange="setSegmentalBaseline(this.value)"></select>
-    </div>
-    <div class="seg-badges" id="segBadges"></div>
-    <div class="seg-mode" role="group" aria-label="Segmental measurement">
-      <button type="button" id="segLeanMode" aria-pressed="true" onclick="setSegmentalView('lean')">Lean mass · lb</button>
-      <button type="button" id="segFatMode" aria-pressed="false" onclick="setSegmentalView('fat')">Body fat · %</button>
-    </div>
-    <p class="tiny">Front view · Your right is on the left of this diagram. Diff = Now − Start.</p>
-    <div id="segBodyMap" class="seg-map" aria-live="polite"></div>
-    <h3 style="font-size:14px;margin:14px 0 6px">Latest Extra Hume Metrics</h3>
-    <div class="seg-extra" id="segExtra"></div>
-  </div>
-  <div class="card"><h2>Weight Trend</h2><canvas id="weightChart" width="800" height="260"></canvas></div>
-  <div class="card"><h2>Waist Trend</h2><canvas id="waistChart" width="800" height="260"></canvas></div>
-  <div class="card"><h2>Hume Body Pod BF%</h2><canvas id="bodyFatChart" width="800" height="260"></canvas></div>
-  <div class="card"><h2>Trainer Visual Est. BF%</h2><canvas id="visualBfChart" width="800" height="260"></canvas></div>
-  <div class="card"><h2>Hume Fat Mass (lb)</h2><canvas id="humeFatMassChart" width="800" height="260"></canvas></div>
-  <div class="card"><h2>Hume Lean Mass (lb)</h2><canvas id="humeLeanMassChart" width="800" height="260"></canvas></div>
-  <div class="card"><h2>Hume Visceral Fat Index</h2><canvas id="humeVisceralChart" width="800" height="260"></canvas></div>
-  <div class="card"><h2>Hume Body Water %</h2><canvas id="humeWaterChart" width="800" height="260"></canvas></div>
-</section>
-
-<!-- ENHANCED DAILY FOOD JOURNAL WITH EDITABLE QUANTITIES -->
 <section id="nutrition" class="screen hidden">
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
@@ -483,31 +420,35 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     <div id="mealSlotsContainer"></div>
 
     <div class="row" style="margin-top:12px">
-      <div style="display:none"><label>Daily Steps (from Zepp)</label><input id="steps" type="hidden"><div class="hint" id="zeppStepsInfo"></div><button class="secondary" style="margin-top:6px" onclick="pullZeppSteps(false)">Pull Zepp Steps</button></div>
       <div><label>Nutrition Notes</label><input id="nutNotes" type="text" placeholder="Hydration, sodium, pumps..." oninput="autoSyncNutritionFields()"></div>
     </div>
     <p class="tiny" style="color:var(--muted);text-align:center;margin-top:8px">&#x2601;&#xFE0F; All changes automatically roll up and sync live in background.</p>
   </div>
 
-  <!-- Updated Pantry Library -->
+  <!-- Food Vault -->
   <div class="card">
-    <h2>My Pantry & Staples (One-Tap Add)</h2>
-    <div class="row" style="margin-bottom:10px">
+    <h2>Food Vault</h2>
+    <p class="tiny" style="margin:0 0 10px">Search your food library, then tap a card to scale that food's own serving and add it to today's journal. Light Cream is per tablespoon.</p>
+    <div class="vault-toolbar">
       <div>
-        <label>Add to Meal Slot:</label>
-        <select id="pantrySlotSelect">
+        <label>Search</label>
+        <input id="vaultSearch" type="search" placeholder="Search foods" oninput="renderVaultGrid()" autocomplete="off">
+      </div>
+      <div>
+        <label>Slot</label>
+        <select id="vaultSlotFilter" onchange="renderVaultGrid()">
+          <option value="All">All</option>
           <option value="Breakfast">Breakfast</option>
-          <option value="Lunch" selected>Lunch</option>
+          <option value="Lunch">Lunch</option>
           <option value="Dinner">Dinner</option>
           <option value="Snacks">Snacks</option>
         </select>
       </div>
-      <div>
-        <label>Portion / Scale Input:</label>
-        <input id="pantryPortion" type="number" step="0.1" value="100" placeholder="grams, tbsp, fl oz, or cakes">
-      </div>
     </div>
-    <div class="tiny" style="margin-bottom:10px;color:var(--muted)">Milk and Half &amp; Half scale per <b>fl oz</b>. Light Cream scales per <b>tbsp</b> (1 tbsp = 0.5 fl oz). Caramel Rice Cakes scale per <b>cake</b>. Solid foods scale per <b>gram (g)</b>. Adjust portion above before tapping.</div>
+    <div class="vault-actions">
+      <button type="button" onclick="openVaultEditor(-1)">+ Add New Food</button>
+      <span class="tiny" id="vaultCount" style="align-self:center"></span>
+    </div>
     <div class="pantryGrid" id="pantryGrid"></div>
   </div>
 
@@ -534,28 +475,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     </div>
     <button class="secondary" style="margin-top:10px" onclick="quickAddManualItem()">+ Add Item to Journal</button>
   </div>
-
-  <!-- AI JSON Paste Box -->
-  <div class="card">
-    <h2>Import AI JSON Macro</h2>
-    <label>Paste JSON snippet from Gemini:</label>
-    <textarea id="jsonImportBox" placeholder='{"meal":"Lunch","item":"Chicken & Rice Bowl","cal":520,"p":48,"c":60,"fiber":5,"fat":9}'></textarea>
-    <button class="secondary" style="margin-top:8px" onclick="importJsonItem()">Import Food Item</button>
-  </div>
 </section>
-
-<!-- DEDICATED TEMPLATE MANAGER TAB -->
-<section id="templates" class="screen hidden">
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-      <h2>Saved Day Templates</h2>
-      <button class="secondary" style="width:auto;font-size:12px;padding:6px 12px" onclick="showTab('nutrition', [...document.querySelectorAll('.tab')].find(t=>t.textContent.includes('Nutrition')))">+ Save Current Day</button>
-    </div>
-    <p class="tiny" style="color:var(--muted);margin-bottom:14px">Inspect the full meal itemization and total macros for every saved day template. Rename, delete, or apply templates directly to today.</p>
-    <div id="templatesListContainer"></div>
-  </div>
-</section>
-
 <section id="recovery" class="screen hidden">
   <div class="card"><h2>Last Night &amp; Today</h2>
     <div><label>Date</label><input id="recDate" type="date" onchange="renderRecovery()"></div>
@@ -570,33 +490,344 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   <div class="card"><h2>Resting HR &amp; HRV</h2><canvas id="recRhrChart" width="800" height="260" style="width:100%"></canvas><canvas id="recHrvChart" width="800" height="260" style="width:100%"></canvas></div>
   <div class="card"><h2>Steps by Day</h2><div style="overflow-x:auto"><table id="recTable"><thead><tr><th>Date</th><th>Asleep</th><th>Deep</th><th>REM</th><th>Awake</th><th>RHR</th><th>HRV</th><th>Watch</th><th>Phone</th><th>Official</th></tr></thead><tbody></tbody></table></div></div>
 </section>
-<section id="history" class="screen hidden">
+<section id="checkin" class="screen hidden">
   <div class="card">
-    <h2>Google Drive Cloud Sync</h2>
-    <div class="row" style="margin-bottom:10px">
-      <button class="greenbtn" onclick="syncToGoogleDrive(false)">&#x2601;&#xFE0F; Manual Force Sync</button>
-      <button class="secondary" onclick="restoreFromGoogleDrive()">&#x1F4E5; Restore from Google Drive</button>
+    <h2>Monthly Check-In</h2>
+    <div><label>Date</label><input id="checkInDate" type="date" onchange="onCheckInDateChange()"></div>
+    <div id="monthlyPrompt" class="notice goodnotice hidden" style="margin-top:10px"></div>
+    <div id="waistBox" style="margin-top:8px">
+    <div class="row3">
+      <div><input id="waist1" type="number" step="0.01" placeholder="Waist 1 (navel)" oninput="updateWaistAverage(); autoSaveBodyOnChange()"></div>
+      <div><input id="waist2" type="number" step="0.01" placeholder="Waist 2" oninput="updateWaistAverage(); autoSaveBodyOnChange()"></div>
+      <div><input id="waist3" type="number" step="0.01" placeholder="Waist 3" oninput="updateWaistAverage(); autoSaveBodyOnChange()"></div>
     </div>
-    <p class="tiny">Syncs your data directly with <code>bobs_corner_backup.json</code> on your Google Drive. Live background auto-sync is active.</p>
+    <div class="neck-hidden"><input id="neck" type="number" step="0.01" placeholder="Neck (optional)" oninput="autoSaveBodyOnChange()" tabindex="-1" aria-hidden="true"></div>
+    <div class="row" style="margin-top:10px">
+      <div><label>Hume Body Pod BF%</label><input id="humeBf" type="number" step="0.1" min="0" max="50" placeholder="e.g. 18.2" oninput="autoSaveBodyOnChange()"></div>
+      <div><label>Trainer Visual Est. BF%</label><input id="visualBf" type="number" step="0.1" min="0" max="50" placeholder="from photo check-in" oninput="autoSaveBodyOnChange()"></div>
+    </div>
+    <div class="row4" style="margin-top:10px">
+      <div><label>Fat mass (lb)</label><input id="humeFatMass" type="number" step="0.1" placeholder="29.8" oninput="autoSaveBodyOnChange()"></div>
+      <div><label>Lean mass (lb)</label><input id="humeLeanMass" type="number" step="0.1" placeholder="123.4" oninput="autoSaveBodyOnChange()"></div>
+      <div><label>Skeletal muscle (lb)</label><input id="humeSmm" type="number" step="0.1" placeholder="80.4" oninput="autoSaveBodyOnChange()"></div>
+      <div><label>Visceral fat index</label><input id="humeVisceral" type="number" step="1" placeholder="7" oninput="autoSaveBodyOnChange()"></div>
+    </div>
+    <div class="row4" style="margin-top:10px">
+      <div><label>Body water %</label><input id="humeWater" type="number" step="0.1" placeholder="59.6" oninput="autoSaveBodyOnChange()"></div>
+      <div><label>Resting HR</label><input id="humeRhr" type="number" step="1" placeholder="69" oninput="autoSaveBodyOnChange()"></div>
+      <div><label>BMR</label><input id="humeBmr" type="number" step="1" placeholder="1683" oninput="autoSaveBodyOnChange()"></div>
+      <div><label>Creatine</label><select id="humeCreatine" onchange="autoSaveBodyOnChange()"><option value="">--</option><option value="on">On</option><option value="off">Off</option></select></div>
+    </div>
+    <div class="row" style="margin-top:10px;gap:16px;align-items:center">
+      <label class="tiny" style="display:flex;gap:6px;align-items:center"><input id="humeFasted" type="checkbox" onchange="markBodyDirty(this); autoSaveBodyOnChange()"> Fasted</label>
+      <label class="tiny" style="display:flex;gap:6px;align-items:center"><input id="humePeed" type="checkbox" onchange="markBodyDirty(this); autoSaveBodyOnChange()"> Peed</label>
+      <span class="tiny" style="opacity:.7">Protocol flags (Sep 27 was off creatine)</span>
+    </div>
+    <details style="margin-top:10px"><summary class="tiny" style="cursor:pointer;font-weight:700;color:var(--blue)">Segmental Lean / Fat &amp; Extra Hume Metrics (optional)</summary>
+      <div class="row3" style="margin-top:10px">
+        <div><label>Health Score</label><input id="humeHealthScore" type="number" step="1" placeholder="652" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
+        <div><label>SubQ Fat (lb)</label><input id="humeSubqFat" type="number" step="0.1" placeholder="26.5" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
+        <div><label>A/G Ratio %</label><input id="humeAgRatio" type="number" step="0.1" placeholder="106.3" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
+      </div>
+      <div class="row3" style="margin-top:8px">
+        <div><label>Metabolic Age</label><input id="humeMetAge" type="number" step="1" placeholder="33" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
+        <div><label>Body Cell Mass (lb)</label><input id="humeCellMass" type="number" step="0.1" placeholder="88.4" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
+        <div><label>Bone / Skeletal Mass (lb)</label><input id="humeSkeletalMass" type="number" step="0.1" placeholder="23.2" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
+      </div>
+      <p class="tiny" style="margin:12px 0 4px;font-weight:800;color:var(--muted)">Segmental Lean Mass (lb)</p>
+      <div class="row" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));display:grid;gap:8px">
+        <div><label>Right Arm</label><input id="segArmRLean" type="number" step="0.1" placeholder="7.2" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
+        <div><label>Left Arm</label><input id="segArmLLean" type="number" step="0.1" placeholder="7.5" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
+        <div><label>Torso / Trunk</label><input id="segTrunkLean" type="number" step="0.1" placeholder="62.5" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
+        <div><label>Right Leg</label><input id="segLegRLean" type="number" step="0.1" placeholder="22.9" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
+        <div><label>Left Leg</label><input id="segLegLLean" type="number" step="0.1" placeholder="22.9" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
+      </div>
+      <p class="tiny" style="margin:12px 0 4px;font-weight:800;color:var(--muted)">Segmental Fat (%)</p>
+      <div class="row" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));display:grid;gap:8px">
+        <div><label>Right Arm</label><input id="segArmRFat" type="number" step="0.1" placeholder="18.7" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
+        <div><label>Left Arm</label><input id="segArmLFat" type="number" step="0.1" placeholder="18.3" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
+        <div><label>Torso / Trunk</label><input id="segTrunkFat" type="number" step="0.1" placeholder="18.2" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
+        <div><label>Right Leg</label><input id="segLegRFat" type="number" step="0.1" placeholder="13.0" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
+        <div><label>Left Leg</label><input id="segLegLFat" type="number" step="0.1" placeholder="13.6" oninput="markBodyDirty(this); autoSaveBodyOnChange()"></div>
+      </div>
+    </details>
+    <div class="metricline" style="margin-top:12px">
+      <span class="tiny">Waist Avg: <strong id="waistAverage" style="font-size:15px">--</strong></span>
+      <span class="tiny" style="opacity:.7">BF% and Hume metrics are entered above (not from waist)</span>
+    </div>
+    <div id="waistWarning" class="notice hidden"></div>
+    <button style="margin-top:12px" onclick="saveBody()">Save Body Check-In</button>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border,#334155)">
+      <label class="tiny">Import Monthly Check-In JSON (from trainer)</label>
+      <textarea id="bodyJsonImportBox" rows="4" placeholder='[{"date":"2026-08-01","humeMetAge":32,"segArmRLean":6.9,"segArmLLean":7.6,"segTrunkLean":62.3,"segLegRLean":22.8,"segLegLLean":22.3,"segArmRFat":19.1,"segArmLFat":17.2,"segTrunkFat":19.3,"segLegRFat":13.0,"segLegLFat":13.7},{"date":"2026-11-06","weight":165.3,"waist":32.29,"humeBf":18.5,"visualBf":17.2,"humeHealthScore":652,"humeSubqFat":26.5,"segmental":{"lean":{"rightArm":7.2,"leftArm":7.5,"trunk":62.5,"rightLeg":22.9,"leftLeg":22.9},"fat":{"rightArm":18.7,"leftArm":18.3,"trunk":18.2,"rightLeg":13.0,"leftLeg":13.6}}}]' style="width:100%;margin-top:6px;font-family:ui-monospace,monospace;font-size:12px"></textarea>
+      <button class="secondary" style="margin-top:8px" onclick="importBodyJson()">Import Check-In JSON</button>
+    </div>
+  </div>
+  
+  </div>
+  <div class="card" id="humeSegmentalCard">
+    <h2>Hume Segmental Breakdown</h2>
+    <p class="tiny" id="segCardSub">Start vs latest segmental scan — lean mass (lb) and fat (%).</p>
+    <div class="seg-baseline" id="segBaselineRow" hidden>
+      <label for="segBaselineSelect">Start scan</label>
+      <select id="segBaselineSelect" aria-label="Start scan for Start vs Current comparison" onchange="setSegmentalBaseline(this.value)"></select>
+    </div>
+    <div class="seg-badges" id="segBadges"></div>
+    <div class="seg-mode" role="group" aria-label="Segmental measurement">
+      <button type="button" id="segLeanMode" aria-pressed="true" onclick="setSegmentalView('lean')">Lean mass · lb</button>
+      <button type="button" id="segFatMode" aria-pressed="false" onclick="setSegmentalView('fat')">Body fat · %</button>
+    </div>
+    <p class="tiny">Front view · Your right is on the left of this diagram. Diff = Now − Start.</p>
+    <div id="segBodyMap" class="seg-map" aria-live="polite"></div>
+    <h3 style="font-size:14px;margin:14px 0 6px">Latest Extra Hume Metrics</h3>
+    <div class="seg-extra" id="segExtra"></div>
+  </div>
+  
+</section>
+<section id="more" class="screen hidden">
+  <div class="more-nav" id="moreNav">
+    <button type="button" class="active" data-more="progress" onclick="showMorePanel('progress',this)">Progress</button>
+    <button type="button" data-more="onerm" onclick="showMorePanel('onerm',this)">1RM</button>
+    <button type="button" data-more="templates" onclick="showMorePanel('templates',this)">Templates</button>
+    <button type="button" data-more="swaps" onclick="showMorePanel('swaps',this)">Swap list</button>
+    <button type="button" data-more="phase" onclick="showMorePanel('phase',this)">Phase</button>
+    <button type="button" data-more="sync" onclick="showMorePanel('sync',this)">Sync &amp; backup</button>
+    <button type="button" data-more="theme" onclick="showMorePanel('theme',this)">Theme</button>
+    <button type="button" data-more="rules" onclick="showMorePanel('rules',this)">Progression</button>
+    <button type="button" data-more="ai" onclick="showMorePanel('ai',this)">AI paste</button>
+    <button type="button" data-more="history" onclick="showMorePanel('history',this)">History</button>
+    <button type="button" data-more="danger" onclick="showMorePanel('danger',this)">Danger</button>
+  </div>
+
+  <div id="more-progress" class="more-panel">
+    
+    <div class="card">
+    <h2>Weight Progress</h2>
+    <div class="progressStats">
+      <div class="miniStat"><div class="label">Starting Weight</div><div class="value" id="pWeightStart">--</div></div>
+      <div class="miniStat"><div class="label">Current Weight</div><div class="value" id="pWeightCurrent">--</div></div>
+      <div class="miniStat"><div class="label">Total Weight Change</div><div class="value" id="pWeightTotalLost">--</div></div>
+      <div class="miniStat"><div class="label">Current 7-Day Avg</div><div class="value" id="pWeightAvg">--</div></div>
+      <div class="miniStat"><div class="label">Change in Last 7 Days</div><div class="value" id="pWeightWeekly">--</div></div>
+      <div class="miniStat"><div class="label">Weekly Rate (Phase)</div><div class="value" id="pWeightAvgRate">--</div></div>
+    </div>
+    <div class="legendRow">Blue = daily weight &bull; Green = 7-day average</div>
+    <canvas id="progressWeightChart" class="progressCanvas" width="900" height="340"></canvas>
+    <div id="progressWeightDetail" class="progressDetail">Tap a point for date, daily weight, and 7-day average.</div>
   </div>
   <div class="card">
-    <h2>Data Backup (File)</h2>
-    <div class="grid" style="margin-bottom:8px">
-      <button class="secondary" onclick="exportData()">Backup Everything (File)</button>
-      <button class="secondary" onclick="quickDownloadBackup()">Download Backup Copy</button>
-      <button class="secondary" onclick="importDataFromFile()">Restore from File</button>
-      <button class="danger" onclick="clearAll()">Clear All Data</button>
+    <h2>Waist & Body Fat Progress</h2>
+    <div class="progressStats">
+      <div class="miniStat"><div class="label">Starting Waist</div><div class="value" id="pWaistStart">--</div></div>
+      <div class="miniStat"><div class="label">Latest Waist Avg</div><div class="value" id="pWaistCurrent">--</div></div>
+      <div class="miniStat"><div class="label">Total Waist Lost</div><div class="value" id="pWaistLost">--</div></div>
+      <div class="miniStat"><div class="label">Starting Hume BF%</div><div class="value" id="pBfStart">--</div></div>
+      <div class="miniStat"><div class="label">Current Hume BF%</div><div class="value" id="pBfCurrent">--</div></div>
+      <div class="miniStat"><div class="label">Total BF Change</div><div class="value" id="pBfChange">--</div></div>
+    </div>
+    <canvas id="progressWaistChart" class="progressCanvas" width="900" height="340"></canvas>
+    <div id="progressWaistDetail" class="progressDetail">Tap a point for the exact date and waist average.</div>
+  </div>
+    <div class="card"><h2>Hume Body Pod BF%</h2><canvas id="bodyFatChart" width="800" height="260"></canvas></div>
+  <div class="card"><h2>Trainer Visual Est. BF%</h2><canvas id="visualBfChart" width="800" height="260"></canvas></div>
+  <div class="card"><h2>Hume Fat Mass (lb)</h2><canvas id="humeFatMassChart" width="800" height="260"></canvas></div>
+  <div class="card"><h2>Hume Lean Mass (lb)</h2><canvas id="humeLeanMassChart" width="800" height="260"></canvas></div>
+  <div class="card"><h2>Hume Visceral Fat Index</h2><canvas id="humeVisceralChart" width="800" height="260"></canvas></div>
+  <div class="card"><h2>Hume Body Water %</h2><canvas id="humeWaterChart" width="800" height="260"></canvas></div>
+
+
+  </div>
+
+  <div id="more-onerm" class="more-panel hidden">
+    <div class="card">
+    <h2>&#x1F3C6; Projected 1RM (Epley)</h2>
+    <p class="tiny">All-time projected 1RM from your logged sets using Epley: w &times; (1 + reps/30). Per-arm lifts are labeled. Dates show when each PR was set.</p>
+    <div class="onerm-summary" id="onermSummary"></div>
+    <div id="onermList"></div>
+  </div>
+  </div>
+
+  <div id="more-templates" class="more-panel hidden">
+    <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h2>Saved Day Templates</h2>
+      <button class="secondary" style="width:auto;font-size:12px;padding:6px 12px" onclick="showTab('nutrition', tabBtn('nutrition'))">+ Save Current Day</button>
+    </div>
+    <p class="tiny" style="color:var(--muted);margin-bottom:14px">Inspect the full meal itemization and total macros for every saved day template. Rename, delete, or apply templates directly to today.</p>
+    <div id="templatesListContainer"></div>
+  </div>
+  </div>
+
+  <div id="more-swaps" class="more-panel hidden">
+    <div class="card">
+      <h2>Swap list</h2>
+      <p class="tiny">These lifts stay in the swap list and keep their history. Use Swap on a Training card to switch a slot for the day.</p>
+      <div id="swapListBox"></div>
     </div>
   </div>
+
+  <div id="more-phase" class="more-panel hidden">
+    <div class="card">
+    <h2>Phase Setup & Target Benchmarks</h2>
+    <div class="row4">
+      <div><label>Phase Start Date</label><input id="cutStartDate" type="date" value="2026-08-13"></div>
+      <div><label>Target Finish Date</label><input id="targetEndDate" type="date" value="2026-11-06"></div>
+      <div><label>Goal Waist (in)</label><input id="goalWaist" type="number" step="0.05" value="31.25"></div>
+      <div><label>Goal Weight (lb)</label><input id="goalWeight" type="number" step="0.1" value="160.5"></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <div><label>Height (Inches)</label><input id="userHeight" type="number" step="0.5" value="68"></div>
+      <div><label>Target Weekly Loss/Gain</label><input id="plannedRate" type="number" step="0.1" value="0.3"></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <div><label>Carb step if week avg &le; (lb)</label><input id="carbStepWeekAvgMax" type="number" step="0.1" value="164.7"></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label class="tiny" style="display:flex;gap:8px;align-items:center">
+        <input id="showPhaseCards" type="checkbox" style="width:auto" onchange="savePhaseCardsPref()">
+        Show phase / milestone cards on Home (for the next cut)
+      </label>
+    </div>
+    <button class="secondary" style="margin-top:10px" onclick="saveCutSettings()">Save Phase & Target Settings</button>
+    <p class="tiny" id="dashCalorieBlurb">Configured for a dated calorie target toward 13.4% body fat (31.25" waist) by Nov 6, 2026 (Milestone 1).</p>
+  </div>
+
+  <div id="more-sync" class="more-panel hidden">
+    <div class="card">
+      <h2>Google Drive Cloud Sync</h2>
+      <div class="row" style="margin-bottom:10px">
+        <button class="greenbtn" onclick="syncToGoogleDrive(false)">&#x2601;&#xFE0F; Force Sync</button>
+        <button class="secondary" onclick="restoreFromGoogleDrive()">&#x1F4E5; Restore from Google Drive</button>
+      </div>
+      <p class="tiny">Syncs with <code>bobs_corner_backup.json</code> on Google Drive after you save, or when you tap Force Sync. Opening the app does not auto-upload. Uploads are blocked if Drive has entries this device does not (tap Restore first).</p>
+    </div>
+    <div class="card">
+      <h2>Data Backup (File)</h2>
+      <div class="row">
+        <button class="secondary" onclick="downloadBackup()">Download Backup</button>
+        <button class="secondary" onclick="importDataFromFile()">Restore from File</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="more-theme" class="more-panel hidden">
+    <div class="card">
+      <h2>Theme</h2>
+      <button class="theme-btn" onclick="toggleTheme()" id="themeToggleBtnMore">Toggle theme</button>
+    </div>
+  </div>
+
+  <div id="more-rules" class="more-panel hidden">
+    <div class="card">
+      <h2>Progression rules (JSON)</h2>
+      <p class="tiny">Edit the JSON used for weight jumps. Invalid JSON is rejected and nothing is saved.</p>
+      <button class="secondary" onclick="editProgressionRules()">Edit Progression Rules</button>
+    </div>
+  </div>
+
+  <div id="more-ai" class="more-panel hidden">
+    <!-- AI JSON Paste Box -->
   <div class="card">
+    <h2>Import AI JSON Macro</h2>
+    <label>Paste JSON snippet from Gemini:</label>
+    <textarea id="jsonImportBox" placeholder='{"meal":"Lunch","item":"Chicken & Rice Bowl","cal":520,"p":48,"c":60,"fiber":5,"fat":9}'></textarea>
+    <button class="secondary" style="margin-top:8px" onclick="importJsonItem()">Import Food Item</button>
+  </div>
+  </div>
+
+  <div id="more-history" class="more-panel hidden">
+    <div class="card">
     <h2>Recent History</h2>
     <div id="histCounts" class="hint" style="font-weight:800;margin-bottom:8px"></div><table id="histTable"><thead><tr><th>Date</th><th>Workout</th><th>Weight</th><th>Waist</th><th>Body Fat</th><th>Nutrition</th><th>Steps</th><th>Notes</th></tr></thead><tbody></tbody></table>
   </div>
-  <div class="card">
-    <h2>Version 3.17 Changelog <span class="versionchip">Bob's Corner</span></h2>
-    <div class="tiny">&bull; <b>Nov 27, 2026 — Reverse diet +75 kcal:</b> From Nov 27, 2026 the daily calorie target is 2,800 kcal, with the added energy all in carbs. Days from Nov 20 through Nov 26 stay at 2,725; days before Nov 20 stay at 2,650. Protein is still that day's weigh-in; fat stays 100 g. Carbs = round((kcal − protein×4 − 100×9) ÷ 4). At 164 lb: 164 P / 100 F / 311 C. Logged food and earlier days' history are unchanged.<br>&bull; <b>Nov 27, 2026 — Thursday kickbacks:</b> Thursday Upper slot 2 is now DB Kickback at 17.5 per arm, 3&times;10–15, using the same name and settings as Monday so the history links up. Neutral-Grip Close DB Press was removed from the Thursday default (it stays in the swap list and its Nov 26 log is kept). A stored Thursday list that still matches the previous official default is migrated; a custom list is left alone.<br>&bull; <b>Nov 25, 2026 — Heel-Elevated DB Squat:</b> Wednesday Legs slot 1 is now Heel-Elevated DB Squat (DBs at Sides): 4&times;10, 80 total, 3s lowering, 1s pause at the bottom, 1s up. Load is the total of both DBs. Cues: heels on a 2.5–5 lb plate, DBs at your sides turned front to back (or stand on plates if they hit the floor), neutral wrists, straps OK. Progression is +10 total after two clean 10/10/10/10 sessions, capped at 105 total; at the cap, go to 12–15 reps, then a longer pause. If the right elbow goes above 2, drop 20 total. Goblet Squat stays in the swap list and keeps its history. A stored Wednesday list that still matches the v3.34 default is migrated; a custom list is left alone.<br>&bull; <b>Nov 24, 2026 — Program load and template update:</b> All five training days get new default loads (totals unless marked per arm), rep ranges, and cues. The auto-injected Monday Chin-Up Test is off until further notice (one flag, <code>SHOW_MONDAY_CHINUP_TEST</code>); the lift, its code path, and past history stay in the app. Tuesday Pull slot 1 is One-Arm DB Row (Neutral) at 40 per arm; the V-handle pulldown stays in the swap list. Thursday Upper replaces DB Chest Fly with DB Lateral Raise (35, 12–20); the fly stays in the swap list. Tuesday and Thursday both use One-Arm DB Row (Neutral) under the same name, with per-day notes and loads (lats vs upper back); history is not renamed. Kickback is 17.5 per arm with a 10–15 rep range (cap 15). Hip thrust is 3 sets (a stored 4-set override is cleared once). New prescribed loads show as the starting target until the first log on or after Nov 24, 2026; older history is left as-is. A stored day template that still matches a previous official default is migrated; a custom list is left alone.<br>&bull; <b>Nov 23, 2026 — Push and Upper template update:</b> Monday Push no longer includes DB Overhead Triceps Extension (Two-Hand) in the default list; the lift stays in the swap list. Push is now Flat DB Bench Press, Incline DB Bench Press • Bench Position 3, DB Lateral Raise, and DB Kickback. Thursday Upper replaces Incline with Neutral-Grip Close DB Press (3 sets, 10–12 reps, load labeled total) right after Seated DB Shoulder Press. Upper is now Seated DB Shoulder Press • Bench Position 5, Neutral-Grip Close DB Press, One-Arm DB Row (Neutral), DB Chest Fly • Bench Position 2, and Slow DB Wrist Curl. Incline stays in Upper’s swap list; Close Press is in the swap list for both Push and Upper. DB Lateral Raise is 12–20 reps (an exception to the 10-rep cap). Kickback is unchanged (per arm, 10→15). A stored Push or Upper template that still matches the old default is migrated to the new one; a custom stored template is left alone. Logged sessions and the backup format are unchanged.<br>&bull; <b>Nov 21, 2026 — Granola bar and Psyllium husk presets:</b> Added a Granola bar button (1 bar = 100 kcal, 1 P, 3 F, 18 C, 1 g fiber; 4 bars scale to 400 / 4 / 12 / 72 / 4). Added Psyllium husk (Nutricost, unflavored) after it: 7 g = 0 kcal, 0 P, 0 F, 7 C (all fiber), 7 g fiber, scaling by gram (14 g = 0 kcal / 14 C / 14 fiber). Calories use the label 0, so logging it does not change the daily kcal total. If a saved pantry list is present, each is added only when missing; logged food is unchanged.<br>&bull; <b>Nov 21, 2026 — Carb step threshold 164.7:</b> <code>CARB_STEP_WEEK_AVG_MAX</code> and the Phase Setup default are 164.7, so the full Sat–Fri average (including trip days) can allow a 0.25 lb weekly gain. A stored v3.30 default of 164.0 is migrated once to 164.7; a later custom value is left alone.<br>&bull; <b>Nov 21, 2026 — Sat–Fri week average:</b> Dashboard adds a This week (Sat–Fri) average next to the rolling 7-day average. It averages only days with a weigh-in, shows the count, last week's average, and the change from last week. The week resets each Saturday. A "Carb step if ≤ …" line uses <code>CARB_STEP_WEEK_AVG_MAX</code> (default 164.0), also editable in Phase Setup. The rolling 7-day average and calorie targets are unchanged.<br>&bull; <b>Nov 20, 2026 — Reverse diet +75 kcal:</b> Daily calories come from a dated schedule (<code>CALORIE_STEPS</code> / <code>kcalForDate</code>). From Nov 20, 2026 the target is 2,725 kcal, with the added energy all in carbs. Protein is still that day's weigh-in; fat stays 100 g. Carbs = round((kcal − protein×4 − 100×9) ÷ 4). At 163 lb: 163 P / 100 F / 293 C. Days before Nov 20 keep the previous step. A future +50–75 kcal change is one added line in <code>CALORIE_STEPS</code>. Logged food is unchanged.<br>&bull; <b>Nov 16, 2026 — Weight decimal fix:</b> Protein is Math.round(that day's weigh-in). The weight field accepts a comma or a dot (166,2 or 166.2) and keeps the decimal. A stored body weight over 400 lb that becomes plausible when divided by 10 (100–400) is repaired on load and import (1662 → 166.2) and that corrected value is what syncs. Example: 166.2 lb → 166 P / 100 F / 272 C.<br>&bull; <b>Nov 15, 2026 — Segmental May 27 baseline:</b> Hume Segmental card now includes an idempotent 2026-05-27 scan (earliest start). Start vs Current defaults to May 27 → latest (Nov 6). A small Start scan selector also offers Aug 1. Existing Aug 1 / Nov 6 seeds and imports are unchanged.<br>&bull; <b>Nov 13, 2026 — Macro targets:</b> Protein target is exactly that day's weigh-in in grams (no 180 g range). Fat target is 100 g on every day. Carbs = round((daily kcal − protein×4 − 100×9) ÷ 4). Calories used the daily target in effect at that time. Example at that target: 164 lb → 164 P / 100 F / 274 C; fallback 165 lb → 165 / 100 / 273.<br>&bull; <b>Nov 13, 2026 — Zero Sugar Creamer preset:</b> Added Zero Sugar Creamer after Creamer: 1 tablespoon (15 ml) = 10 kcal, 0P, 1F, 0C, 0 fiber. Scaling is off 15 ml (30 ml = 20 kcal / 2 g fat). If a saved pantry list is present, it is added only when missing; other entries and logged food are unchanged.<br>&bull; <b>Nov 13, 2026 — Dynamic nutrition targets:</b> Daily calories used the target in effect at that time. Protein floor is that day's morning weigh-in in lb (nearest gram), shown as a range up to 180 g (e.g. 164–180 g). Fat stays 80 g; carbs = round((daily kcal − protein×4 − 80×9) ÷ 4). If no weigh-in that day, the most recent earlier weight is used; if none exist, 165 lb. History and past journal days use that date's weight, never today's. A note shows which weight and date were used.<br>&bull; <b>Nov 13, 2026 — Creamer 15 g:</b> Creamer serving corrected to 1 tbsp (15 g) = 30 kcal, 0P, 5C, 0 fiber, 1F. Gram scaling is off 15 g (30 g = 2 tbsp = 60 kcal). A saved v3.22 Creamer pantry entry is updated in place; logged food history is not changed.<br>&bull; <b>Nov 13, 2026 — Creamer pantry preset:</b> Added Creamer (1 tbsp / 30 g = 30 kcal, 0P, 5C, 0 fiber, 1F) alongside existing pantry staples, with the same gram scaling as Butter. If a saved pantry list is present, Creamer is added only when missing.<br>&bull; <b>Nov 9, 2026 — Bench positions (v3.21):</b> Robert's bench setups applied on Kickback (Pos 3, chest-supported face-down, both arms), Hip Thrust (flat, upper back), One-Arm DB Row (flat, hand+knee brace), Chest-Supported Row (Pos 3, face down), Wrist Curl (flat, forearm braced), Bulgarian Split Squat (flat, rear foot). Kickback stays <b>per arm</b> with per-arm progression (10→15, 52.5 cap); no weight conversion.<br>&bull; <b>Nov 9, 2026 — Bench &amp; Load labels:</b> Every Training card shows bench setup (position + usage) when a bench is used, and an explicit Load label (<b>per arm</b> or <b>total</b>) on the card, weight column, placeholder, and 1RM tab. Flip any lift via optional <code>loadLabel</code> on the exercise object.<br>&bull; <b>Nov 6, 2026 — Hume Segmental:</b> Segmental lean/fat + extra Hume metrics on Body check-in, dedicated Hume Segmental Breakdown card (Start→Current + Diff, arms/legs symmetry, 5-region total lean), idempotent seed for 2026-08-01 &amp; 2026-11-06, and one-paste JSON import for arrays / nested segmental / no-weight entries.<br>&bull; <b>Nov 6, 2026 — Body save safety:</b> Untouched blank inputs never wipe existing Hume/segmental fields; Dashboard/Progress ignore empty-weight body rows.<br>&bull; <b>Nov 6, 2026 — Progression:</b> Target now requires 2 consecutive clean full sessions (all prescribed sets at the same weight hitting the rep ceiling) before suggesting a weight increase; mid-session logging no longer counts as a prior session.<br>&bull; <b>Nov 6, 2026 — Est. 1RM:</b> Epley projected 1RM on every Training card plus a dedicated &#x1F3C6; 1RM tab (all-time PR + latest session, date stamped, per-arm vs total).<br>&bull; <b>Nov 6, 2026 — Body charts:</b> Every Body/Recovery chart shows Start, Current, and signed Diff (with dates). Hume Body Pod BF% and Trainer Visual Est. BF% each get their own chart (never mixed).<br>&bull; <b>Nov 6, 2026 — DB cap:</b> Progression never suggests past 52.5 lb per dumbbell / 105 lb total; at the cap after 2 clean sessions it says add reps or slower tempo.<br>&bull; Calf Raise set-count migration: stale 4-set override cleared so Standing DB Calf Raise defaults to the new 2&times;20 prescription.<br>&bull; Templates "+ Save Current Day" no longer depends on a fragile tab index.<br>&bull; Prior: Monday Pre-Workout Fresh Chin-Up Test; Light Cream 1 Tbsp; DB Chest Fly history aliases; Stable Waist Pacing.</div>
+  
+    <div class="card">
+    <details>
+    <summary style="cursor:pointer"><h2 style="display:inline">Version 3.17 Changelog</h2> <span class="versionchip">Bob's Corner</span></summary>
+    <div class="tiny"><b>Nov 29, 2026 — Food Vault:</b> The Food tab now has a searchable Food Vault (49 baked foods from Bob's Macro Vault plus pantry staples). Tap a food to scale it by its own serving and add it to today's journal. You can add, edit, or delete library foods. They back up with the existing Drive / file backup as <code>vaultFoods</code>. The standalone Vault app is no longer needed. Quick Add, day templates, and the More-tab JSON import stay.<br>&bull; <b>Nov 29, 2026 — v3.38 layout cleanup:</b> New Home (weigh-in, today's macros vs dated target, steps, both weight averages, workout button). Tabs are Home, Train, Food, Recovery, Check-In, and More. Milestone / phase cards come off Home but can be turned back on in Phase Setup. Duplicate sync/backup buttons merged, All-Dumbbell trial banner removed, Neck hidden on the monthly form (old neck data kept), Daily Steps block removed from Food, Clear All Data requires typing DELETE, changelog collapsed here. Bugs: humeFasted/humePeed no longer write false on daily weigh-ins (existing false values left in place); junk zeppVitals key Date ignored; Snack slot normalized to Snacks. Optional elbow rating (0–10) saved on the workout entry.<br>&bull; <b>Nov 27, 2026 — Reverse diet +75 kcal:</b> From Nov 27, 2026 the daily calorie target is 2,800 kcal, with the added energy all in carbs. Days from Nov 20 through Nov 26 stay at 2,725; days before Nov 20 stay at 2,650. Protein is still that day's weigh-in; fat stays 100 g. Carbs = round((kcal − protein×4 − 100×9) ÷ 4). At 164 lb: 164 P / 100 F / 311 C. Logged food and earlier days' history are unchanged.<br>&bull; <b>Nov 27, 2026 — Thursday kickbacks:</b> Thursday Upper slot 2 is now DB Kickback at 17.5 per arm, 3&times;10–15, using the same name and settings as Monday so the history links up. Neutral-Grip Close DB Press was removed from the Thursday default (it stays in the swap list and its Nov 26 log is kept). A stored Thursday list that still matches the previous official default is migrated; a custom list is left alone.<br>&bull; <b>Nov 25, 2026 — Heel-Elevated DB Squat:</b> Wednesday Legs slot 1 is now Heel-Elevated DB Squat (DBs at Sides): 4&times;10, 80 total, 3s lowering, 1s pause at the bottom, 1s up. Load is the total of both DBs. Cues: heels on a 2.5–5 lb plate, DBs at your sides turned front to back (or stand on plates if they hit the floor), neutral wrists, straps OK. Progression is +10 total after two clean 10/10/10/10 sessions, capped at 105 total; at the cap, go to 12–15 reps, then a longer pause. If the right elbow goes above 2, drop 20 total. Goblet Squat stays in the swap list and keeps its history. A stored Wednesday list that still matches the v3.34 default is migrated; a custom list is left alone.<br>&bull; <b>Nov 24, 2026 — Program load and template update:</b> All five training days get new default loads (totals unless marked per arm), rep ranges, and cues. The auto-injected Monday Chin-Up Test is off until further notice (one flag, <code>SHOW_MONDAY_CHINUP_TEST</code>); the lift, its code path, and past history stay in the app. Tuesday Pull slot 1 is One-Arm DB Row (Neutral) at 40 per arm; the V-handle pulldown stays in the swap list. Thursday Upper replaces DB Chest Fly with DB Lateral Raise (35, 12–20); the fly stays in the swap list. Tuesday and Thursday both use One-Arm DB Row (Neutral) under the same name, with per-day notes and loads (lats vs upper back); history is not renamed. Kickback is 17.5 per arm with a 10–15 rep range (cap 15). Hip thrust is 3 sets (a stored 4-set override is cleared once). New prescribed loads show as the starting target until the first log on or after Nov 24, 2026; older history is left as-is. A stored day template that still matches a previous official default is migrated; a custom list is left alone.<br>&bull; <b>Nov 23, 2026 — Push and Upper template update:</b> Monday Push no longer includes DB Overhead Triceps Extension (Two-Hand) in the default list; the lift stays in the swap list. Push is now Flat DB Bench Press, Incline DB Bench Press • Bench Position 3, DB Lateral Raise, and DB Kickback. Thursday Upper replaces Incline with Neutral-Grip Close DB Press (3 sets, 10–12 reps, load labeled total) right after Seated DB Shoulder Press. Upper is now Seated DB Shoulder Press • Bench Position 5, Neutral-Grip Close DB Press, One-Arm DB Row (Neutral), DB Chest Fly • Bench Position 2, and Slow DB Wrist Curl. Incline stays in Upper’s swap list; Close Press is in the swap list for both Push and Upper. DB Lateral Raise is 12–20 reps (an exception to the 10-rep cap). Kickback is unchanged (per arm, 10→15). A stored Push or Upper template that still matches the old default is migrated to the new one; a custom stored template is left alone. Logged sessions and the backup format are unchanged.<br>&bull; <b>Nov 21, 2026 — Granola bar and Psyllium husk presets:</b> Added a Granola bar button (1 bar = 100 kcal, 1 P, 3 F, 18 C, 1 g fiber; 4 bars scale to 400 / 4 / 12 / 72 / 4). Added Psyllium husk (Nutricost, unflavored) after it: 7 g = 0 kcal, 0 P, 0 F, 7 C (all fiber), 7 g fiber, scaling by gram (14 g = 0 kcal / 14 C / 14 fiber). Calories use the label 0, so logging it does not change the daily kcal total. If a saved pantry list is present, each is added only when missing; logged food is unchanged.<br>&bull; <b>Nov 21, 2026 — Carb step threshold 164.7:</b> <code>CARB_STEP_WEEK_AVG_MAX</code> and the Phase Setup default are 164.7, so the full Sat–Fri average (including trip days) can allow a 0.25 lb weekly gain. A stored v3.30 default of 164.0 is migrated once to 164.7; a later custom value is left alone.<br>&bull; <b>Nov 21, 2026 — Sat–Fri week average:</b> Dashboard adds a This week (Sat–Fri) average next to the rolling 7-day average. It averages only days with a weigh-in, shows the count, last week's average, and the change from last week. The week resets each Saturday. A "Carb step if ≤ …" line uses <code>CARB_STEP_WEEK_AVG_MAX</code> (default 164.0), also editable in Phase Setup. The rolling 7-day average and calorie targets are unchanged.<br>&bull; <b>Nov 20, 2026 — Reverse diet +75 kcal:</b> Daily calories come from a dated schedule (<code>CALORIE_STEPS</code> / <code>kcalForDate</code>). From Nov 20, 2026 the target is 2,725 kcal, with the added energy all in carbs. Protein is still that day's weigh-in; fat stays 100 g. Carbs = round((kcal − protein×4 − 100×9) ÷ 4). At 163 lb: 163 P / 100 F / 293 C. Days before Nov 20 keep the previous step. A future +50–75 kcal change is one added line in <code>CALORIE_STEPS</code>. Logged food is unchanged.<br>&bull; <b>Nov 16, 2026 — Weight decimal fix:</b> Protein is Math.round(that day's weigh-in). The weight field accepts a comma or a dot (166,2 or 166.2) and keeps the decimal. A stored body weight over 400 lb that becomes plausible when divided by 10 (100–400) is repaired on load and import (1662 → 166.2) and that corrected value is what syncs. Example: 166.2 lb → 166 P / 100 F / 272 C.<br>&bull; <b>Nov 15, 2026 — Segmental May 27 baseline:</b> Hume Segmental card now includes an idempotent 2026-05-27 scan (earliest start). Start vs Current defaults to May 27 → latest (Nov 6). A small Start scan selector also offers Aug 1. Existing Aug 1 / Nov 6 seeds and imports are unchanged.<br>&bull; <b>Nov 13, 2026 — Macro targets:</b> Protein target is exactly that day's weigh-in in grams (no 180 g range). Fat target is 100 g on every day. Carbs = round((daily kcal − protein×4 − 100×9) ÷ 4). Calories used the daily target in effect at that time. Example at that target: 164 lb → 164 P / 100 F / 274 C; fallback 165 lb → 165 / 100 / 273.<br>&bull; <b>Nov 13, 2026 — Zero Sugar Creamer preset:</b> Added Zero Sugar Creamer after Creamer: 1 tablespoon (15 ml) = 10 kcal, 0P, 1F, 0C, 0 fiber. Scaling is off 15 ml (30 ml = 20 kcal / 2 g fat). If a saved pantry list is present, it is added only when missing; other entries and logged food are unchanged.<br>&bull; <b>Nov 13, 2026 — Dynamic nutrition targets:</b> Daily calories used the target in effect at that time. Protein floor is that day's morning weigh-in in lb (nearest gram), shown as a range up to 180 g (e.g. 164–180 g). Fat stays 80 g; carbs = round((daily kcal − protein×4 − 80×9) ÷ 4). If no weigh-in that day, the most recent earlier weight is used; if none exist, 165 lb. History and past journal days use that date's weight, never today's. A note shows which weight and date were used.<br>&bull; <b>Nov 13, 2026 — Creamer 15 g:</b> Creamer serving corrected to 1 tbsp (15 g) = 30 kcal, 0P, 5C, 0 fiber, 1F. Gram scaling is off 15 g (30 g = 2 tbsp = 60 kcal). A saved v3.22 Creamer pantry entry is updated in place; logged food history is not changed.<br>&bull; <b>Nov 13, 2026 — Creamer pantry preset:</b> Added Creamer (1 tbsp / 30 g = 30 kcal, 0P, 5C, 0 fiber, 1F) alongside existing pantry staples, with the same gram scaling as Butter. If a saved pantry list is present, Creamer is added only when missing.<br>&bull; <b>Nov 9, 2026 — Bench positions (v3.21):</b> Robert's bench setups applied on Kickback (Pos 3, chest-supported face-down, both arms), Hip Thrust (flat, upper back), One-Arm DB Row (flat, hand+knee brace), Chest-Supported Row (Pos 3, face down), Wrist Curl (flat, forearm braced), Bulgarian Split Squat (flat, rear foot). Kickback stays <b>per arm</b> with per-arm progression (10→15, 52.5 cap); no weight conversion.<br>&bull; <b>Nov 9, 2026 — Bench &amp; Load labels:</b> Every Training card shows bench setup (position + usage) when a bench is used, and an explicit Load label (<b>per arm</b> or <b>total</b>) on the card, weight column, placeholder, and 1RM tab. Flip any lift via optional <code>loadLabel</code> on the exercise object.<br>&bull; <b>Nov 6, 2026 — Hume Segmental:</b> Segmental lean/fat + extra Hume metrics on Body check-in, dedicated Hume Segmental Breakdown card (Start→Current + Diff, arms/legs symmetry, 5-region total lean), idempotent seed for 2026-08-01 &amp; 2026-11-06, and one-paste JSON import for arrays / nested segmental / no-weight entries.<br>&bull; <b>Nov 6, 2026 — Body save safety:</b> Untouched blank inputs never wipe existing Hume/segmental fields; Dashboard/Progress ignore empty-weight body rows.<br>&bull; <b>Nov 6, 2026 — Progression:</b> Target now requires 2 consecutive clean full sessions (all prescribed sets at the same weight hitting the rep ceiling) before suggesting a weight increase; mid-session logging no longer counts as a prior session.<br>&bull; <b>Nov 6, 2026 — Est. 1RM:</b> Epley projected 1RM on every Training card plus a dedicated &#x1F3C6; 1RM tab (all-time PR + latest session, date stamped, per-arm vs total).<br>&bull; <b>Nov 6, 2026 — Body charts:</b> Every Body/Recovery chart shows Start, Current, and signed Diff (with dates). Hume Body Pod BF% and Trainer Visual Est. BF% each get their own chart (never mixed).<br>&bull; <b>Nov 6, 2026 — DB cap:</b> Progression never suggests past 52.5 lb per dumbbell / 105 lb total; at the cap after 2 clean sessions it says add reps or slower tempo.<br>&bull; Calf Raise set-count migration: stale 4-set override cleared so Standing DB Calf Raise defaults to the new 2&times;20 prescription.<br>&bull; Templates "+ Save Current Day" no longer depends on a fragile tab index.<br>&bull; Prior: Monday Pre-Workout Fresh Chin-Up Test; Light Cream 1 Tbsp; DB Chest Fly history aliases; Stable Waist Pacing.</div>
+      </details>
+  </div>
+  </div>
+
+  <div id="more-danger" class="more-panel hidden">
+    <div class="card danger-zone">
+      <h2>Clear All Data</h2>
+      <p class="tiny">This permanently deletes all workouts, body logs, food, and settings stored in this browser. Download a backup first. Type <b>DELETE</b> to confirm.</p>
+      <input id="clearAllConfirm" type="text" placeholder="Type DELETE" autocomplete="off" autocapitalize="off">
+      <button class="danger" style="margin-top:10px" onclick="clearAll()">Clear All Data</button>
+    </div>
   </div>
 </section>
+
+<div id="vaultSheet" class="vault-sheet hidden" onclick="if(event.target===this) closeVaultSheet()">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="vaultSheetTitle">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <h2 id="vaultSheetTitle" style="margin:0">Scale food</h2>
+      <button type="button" class="secondary" style="width:auto;padding:6px 10px" onclick="closeVaultSheet()">Close</button>
+    </div>
+    <div id="vaultScaleView">
+      <p class="tiny" id="vaultScaleName" style="margin:8px 0 0;font-weight:800"></p>
+      <p class="tiny" id="vaultScaleBase"></p>
+      <div class="row">
+        <div><label>Amount</label><input id="vaultScaleQty" type="number" step="any" min="0" inputmode="decimal" oninput="updateVaultScalePreview()"></div>
+        <div><label>Unit</label><select id="vaultScaleUnit" onchange="onVaultScaleUnitChange()"></select></div>
+      </div>
+      <div><label>Add to slot</label>
+        <select id="vaultScaleSlot">
+          <option value="Breakfast">Breakfast</option>
+          <option value="Lunch">Lunch</option>
+          <option value="Dinner">Dinner</option>
+          <option value="Snacks">Snacks</option>
+        </select>
+      </div>
+      <div class="vault-preview">
+        <div class="stat"><div class="label">Calories</div><div class="value" id="vsCal">0</div></div>
+        <div class="stat"><div class="label">Protein</div><div class="value" id="vsPro">0g</div></div>
+        <div class="stat"><div class="label">Total Carbs</div><div class="value" id="vsCarb">0g</div></div>
+        <div class="stat"><div class="label">Fiber</div><div class="value" id="vsFib">0g</div></div>
+        <div class="stat"><div class="label">Fat</div><div class="value" id="vsFat">0g</div></div>
+      </div>
+      <p class="tiny" id="vaultScalePortion"></p>
+      <button type="button" onclick="addVaultScaledToJournal()">Add to today's journal</button>
+      <button type="button" class="secondary" style="margin-top:8px" onclick="openVaultEditor(activeVaultIndex)">Edit this food</button>
+    </div>
+    <div id="vaultEditView" class="hidden">
+      <div><label>Name</label><input id="vaultEditName" placeholder="Food name"></div>
+      <div class="row">
+        <div><label>Base amount</label><input id="vaultEditQty" type="number" step="any" min="0" inputmode="decimal"></div>
+        <div><label>Unit</label>
+          <select id="vaultEditUnit">
+            <option value="g">g</option>
+            <option value="oz">oz (dry)</option>
+            <option value="fl oz">fl oz</option>
+            <option value="tbsp">tbsp</option>
+            <option value="ml">ml</option>
+            <option value="bar">bar</option>
+            <option value="cake">cake</option>
+            <option value="serving">serving</option>
+          </select>
+        </div>
+      </div>
+      <div><label>Default slot</label>
+        <select id="vaultEditSlot">
+          <option value="Breakfast">Breakfast</option>
+          <option value="Lunch">Lunch</option>
+          <option value="Dinner">Dinner</option>
+          <option value="Snacks">Snacks</option>
+        </select>
+      </div>
+      <div class="row5" style="margin-top:8px">
+        <div><label>Calories</label><input id="vaultEditCal" type="number" step="any"></div>
+        <div><label>Protein (g)</label><input id="vaultEditP" type="number" step="0.1"></div>
+        <div><label>Carbs (g)</label><input id="vaultEditC" type="number" step="0.1"></div>
+        <div><label>Fat (g)</label><input id="vaultEditF" type="number" step="0.1"></div>
+        <div><label>Fiber (g)</label><input id="vaultEditFib" type="number" step="0.1"></div>
+      </div>
+      <div><label>Serving label (optional)</label><input id="vaultEditLabel" placeholder="e.g. 1 bar, 1 tbsp (15 g)"></div>
+      <button type="button" style="margin-top:12px" onclick="saveVaultFood()">Save to Food Vault</button>
+    </div>
+  </div>
+</div>
 </main>
 
 <script>
@@ -616,10 +847,9 @@ function toggleTheme(){
   renderAll();
 }
 function updateThemeBtn(){
-  const btn=document.getElementById("themeToggleBtn");
-  if(!btn) return;
   const isLight=document.body.classList.contains("light-theme");
-  btn.textContent=isLight?"\uD83C\uDF19 Dark Mode":"\u2600\uFE0F Light Mode";
+  const label=isLight?"\uD83C\uDF19 Dark Mode":"\u2600\uFE0F Light Mode";
+  document.querySelectorAll(".theme-btn").forEach(btn=>{ btn.textContent=label; });
 }
 
 /* DEBOUNCED LIVE AUTO-SYNC ENGINE */
@@ -702,7 +932,7 @@ function restoreFromGoogleDrive() {
       seedCheckInBaselines();
       seedChinUpTestSession();
       persistBodyWeightNormalization();
-      migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateHipThrustSetCount();
+      migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
       loadBodyForDate();
       renderAll();
       loadJournalForDate();
@@ -870,27 +1100,552 @@ function journalTargetDate(){
 }
 
 // CUSTOMIZED PANTRY STAPLES
-const pantryItems = [
-  {name:"Cooked Chicken Breast", unit:"g", baseQty:100, cal:165, p:31.0, c:0.0, fib:0.0, f:3.6, defSlot:"Lunch"},
-  {name:"Cooked Chicken Thighs", unit:"g", baseQty:100, cal:209, p:24.7, c:0.0, fib:0.0, f:10.9, defSlot:"Dinner"},
-  {name:"Cooked White Rice", unit:"g", baseQty:100, cal:130, p:2.7, c:28.2, fib:0.4, f:0.3, defSlot:"Lunch"},
-  {name:"Cooked Pasta", unit:"g", baseQty:100, cal:158, p:5.8, c:30.9, fib:1.8, f:0.9, defSlot:"Dinner"},
-  {name:"1% Low-Fat Milk", unit:"fl oz", baseQty:1, cal:13, p:1.0, c:1.5, fib:0.0, f:0.3, defSlot:"Breakfast"},
-  {name:"2% Reduced-Fat Milk", unit:"fl oz", baseQty:1, cal:15, p:1.0, c:1.5, fib:0.0, f:0.6, defSlot:"Breakfast"},
-  {name:"Half and Half", unit:"fl oz", baseQty:1, cal:39, p:0.9, c:1.3, fib:0.0, f:3.5, defSlot:"Breakfast"},
-  {name:"Light Cream", unit:"tbsp", baseQty:1, cal:29, p:0.4, c:0.6, fib:0.0, f:2.9, defSlot:"Breakfast"},
-  {name:"Butter", unit:"g", baseQty:7, cal:51, p:0.1, c:0, fib:0, f:5.8, defSlot:"Breakfast"},
-  {name:"Creamer", unit:"g", baseQty:15, cal:30, p:0, c:5, fib:0, f:1, defSlot:"Breakfast", servingLabel:"1 tbsp (15 g)"},
-  {name:"Zero Sugar Creamer", unit:"ml", baseQty:15, cal:10, p:0, c:0, fib:0, f:1, defSlot:"Breakfast", servingLabel:"1 tablespoon (15 ml)"},
-  {name:"Granola bar", unit:"bar", baseQty:1, cal:100, p:1, c:18, fib:1, f:3, defSlot:"Snacks", servingLabel:"1 bar"},
-  {name:"Psyllium husk", unit:"g", baseQty:7, cal:0, p:0, c:7, fib:7, f:0, defSlot:"Breakfast", servingLabel:"7 g"},
-  {name:"PB2 & Jelly Sandwich", unit:"g", baseQty:100, cal:138, p:15.0, c:24.2, fib:14.2, f:2.5, defSlot:"Snacks"},
-  {name:"Baked Sweet Potato", unit:"g", baseQty:100, cal:90, p:2.0, c:20.7, fib:3.3, f:0.1, defSlot:"Dinner"},
-  {name:"Greek Yogurt Dip", unit:"g", baseQty:100, cal:60, p:10.0, c:4.0, fib:0.0, f:0.3, defSlot:"Snacks"},
-  {name:"PICS Semi-Sweet Chocolate Chips", unit:"g", baseQty:15, cal:70, p:0.5, c:10.0, fib:1.0, f:4.0, defSlot:"Snacks"},
-  {name:"PICS Caramel Rice Cake", unit:"cake", baseQty:1, cal:50, p:0.5, c:11.0, fib:0.0, f:0.0, defSlot:"Snacks"}
+const VAULT_FOODS_SEED = [
+  {
+    "name": "Tortilla Chips",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 500,
+    "p": 7,
+    "c": 63,
+    "fib": 5,
+    "f": 24,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Buffalo Chicken Dip",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 190,
+    "p": 12.7,
+    "c": 1.3,
+    "fib": 0,
+    "f": 15,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Pumpkin Pie",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 243,
+    "p": 4.4,
+    "c": 32,
+    "fib": 1.9,
+    "f": 10.5,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Gravy",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 60,
+    "p": 1.5,
+    "c": 5,
+    "fib": 0.2,
+    "f": 3.5,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Sausage Stuffing Mom's",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 200,
+    "p": 7,
+    "c": 20,
+    "fib": 1.5,
+    "f": 7.4,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Turkey Breast Skinless",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 147,
+    "p": 30,
+    "c": 0,
+    "fib": 0,
+    "f": 2,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Low Carb Wrap",
+    "unit": "serving",
+    "baseQty": 1,
+    "cal": 60,
+    "p": 4,
+    "c": 13,
+    "fib": 12,
+    "f": 1.5,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Jersey Mike's Wheat Turkey X meat ,no Chse/Sauce",
+    "unit": "serving",
+    "baseQty": 1,
+    "cal": 550,
+    "p": 48,
+    "c": 68,
+    "fib": 5,
+    "f": 9,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Starbucks Turkey Bacon Eggwhite Cheddar Sandwich",
+    "unit": "serving",
+    "baseQty": 1,
+    "cal": 230,
+    "p": 17,
+    "c": 28,
+    "fib": 5,
+    "f": 3,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "McDonald's Double Quarter Pounder Q Cheese",
+    "unit": "serving",
+    "baseQty": 1,
+    "cal": 740,
+    "p": 48,
+    "c": 43,
+    "fib": 2,
+    "f": 42,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "93 Turkey Rinsed",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 190,
+    "p": 27,
+    "c": 0,
+    "fib": 0,
+    "f": 8,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Wendy's Double Stack",
+    "unit": "serving",
+    "baseQty": 1,
+    "cal": 410,
+    "p": 24,
+    "c": 26,
+    "fib": 1,
+    "f": 23,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Burger King Double Cheeseburger",
+    "unit": "serving",
+    "baseQty": 1,
+    "cal": 390,
+    "p": 21,
+    "c": 32,
+    "fib": 1,
+    "f": 21,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "McDonald's Mcdouble",
+    "unit": "serving",
+    "baseQty": 1,
+    "cal": 400,
+    "p": 22,
+    "c": 33,
+    "fib": 2,
+    "f": 20,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Buffalo Ranch Protein Sauce",
+    "unit": "g",
+    "baseQty": 70,
+    "cal": 45,
+    "p": 5.3,
+    "c": 5.5,
+    "fib": 0.3,
+    "f": 0.3,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Non Fat Plain Greek Yogurt",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 59,
+    "p": 10,
+    "c": 3.6,
+    "fib": 0,
+    "f": 0,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "King Arthur Bread Flour",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 360,
+    "p": 13,
+    "c": 73,
+    "fib": 2.5,
+    "f": 1.5,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Polly O Ricotta Part Skim",
+    "unit": "g",
+    "baseQty": 63,
+    "cal": 90,
+    "p": 8,
+    "c": 3,
+    "fib": 0,
+    "f": 5,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Pb2 and Fluff Sandwich",
+    "unit": "serving",
+    "baseQty": 1,
+    "cal": 160,
+    "p": 15,
+    "c": 31.5,
+    "fib": 21,
+    "f": 3.5,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Milk Skim",
+    "unit": "fl oz",
+    "baseQty": 8,
+    "cal": 90,
+    "p": 8,
+    "c": 13,
+    "fib": 0,
+    "f": 0,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Baked Potato",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 95,
+    "p": 2.5,
+    "c": 21,
+    "fib": 2.2,
+    "f": 0.1,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Granola bar",
+    "unit": "bar",
+    "baseQty": 1,
+    "cal": 100,
+    "p": 1,
+    "c": 18,
+    "fib": 1,
+    "f": 3,
+    "defSlot": "Snacks",
+    "servingLabel": "1 bar"
+  },
+  {
+    "name": "Ground Turkey Cooked",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 130,
+    "p": 28,
+    "c": 0,
+    "fib": 0,
+    "f": 2,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Lauren Homemade Rice and Beans",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 140,
+    "p": 5,
+    "c": 25,
+    "fib": 3,
+    "f": 2.5,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Homemade Meat Lasagna",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 150,
+    "p": 9,
+    "c": 14,
+    "fib": 1,
+    "f": 7,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Nacho Dip",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 231,
+    "p": 9,
+    "c": 8.7,
+    "fib": 1.4,
+    "f": 18,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Canned Chunk Chicken Breast",
+    "unit": "g",
+    "baseQty": 224,
+    "cal": 240,
+    "p": 44,
+    "c": 4,
+    "fib": 0,
+    "f": 4,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Great Value Long Grain Rice Pouch (Coconut)",
+    "unit": "g",
+    "baseQty": 240,
+    "cal": 360,
+    "p": 7,
+    "c": 72,
+    "fib": 3,
+    "f": 6,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Butter",
+    "unit": "g",
+    "baseQty": 7,
+    "cal": 51,
+    "p": 0.1,
+    "c": 0,
+    "fib": 0,
+    "f": 5.8,
+    "defSlot": "Breakfast"
+  },
+  {
+    "name": "Jersey Mike's #7 Turkey & Provolone (Regular, No Oil/Mayo)",
+    "unit": "serving",
+    "baseQty": 1,
+    "cal": 530,
+    "p": 39,
+    "c": 66,
+    "fib": 3,
+    "f": 11.5,
+    "defSlot": "Lunch"
+  },
+  {
+    "name": "Toaster Pastries",
+    "unit": "g",
+    "baseQty": 96,
+    "cal": 350,
+    "p": 3,
+    "c": 62,
+    "fib": 1,
+    "f": 8,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "1% Low-Fat Milk",
+    "unit": "fl oz",
+    "baseQty": 1,
+    "cal": 13,
+    "p": 1.0,
+    "c": 1.5,
+    "fib": 0.0,
+    "f": 0.3,
+    "defSlot": "Breakfast"
+  },
+  {
+    "name": "2% Reduced-Fat Milk",
+    "unit": "fl oz",
+    "baseQty": 1,
+    "cal": 15,
+    "p": 1.0,
+    "c": 1.5,
+    "fib": 0.0,
+    "f": 0.6,
+    "defSlot": "Breakfast"
+  },
+  {
+    "name": "PICS Caramel Rice Cake",
+    "unit": "cake",
+    "baseQty": 1,
+    "cal": 50,
+    "p": 0.5,
+    "c": 11.0,
+    "fib": 0.0,
+    "f": 0.0,
+    "defSlot": "Snacks"
+  },
+  {
+    "name": "PICS Semi-Sweet Chocolate Chips",
+    "unit": "g",
+    "baseQty": 15,
+    "cal": 70,
+    "p": 0.5,
+    "c": 10.0,
+    "fib": 1.0,
+    "f": 4.0,
+    "defSlot": "Snacks"
+  },
+  {
+    "name": "PB2 & Jelly Sandwich",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 138,
+    "p": 15.0,
+    "c": 24.2,
+    "fib": 14.2,
+    "f": 2.5,
+    "defSlot": "Snacks"
+  },
+  {
+    "name": "Triple PB2 & J Sandwich Stack",
+    "unit": "serving",
+    "baseQty": 3,
+    "cal": 495,
+    "p": 54,
+    "c": 87,
+    "fib": 51,
+    "f": 9,
+    "defSlot": "Lunch"
+  },
+  {
+    "name": "Cooked Pasta",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 158,
+    "p": 5.8,
+    "c": 30.9,
+    "fib": 1.8,
+    "f": 0.9,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Cooked Chicken Breast",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 165,
+    "p": 31.0,
+    "c": 0.0,
+    "fib": 0.0,
+    "f": 3.6,
+    "defSlot": "Lunch"
+  },
+  {
+    "name": "Cooked Chicken Thighs",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 209,
+    "p": 24.7,
+    "c": 0.0,
+    "fib": 0.0,
+    "f": 10.9,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Cooked White Rice",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 130,
+    "p": 2.7,
+    "c": 28.2,
+    "fib": 0.4,
+    "f": 0.3,
+    "defSlot": "Lunch"
+  },
+  {
+    "name": "Baked Sweet Potato",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 90,
+    "p": 2.0,
+    "c": 20.7,
+    "fib": 3.3,
+    "f": 0.1,
+    "defSlot": "Dinner"
+  },
+  {
+    "name": "Greek Yogurt Dip",
+    "unit": "g",
+    "baseQty": 100,
+    "cal": 60,
+    "p": 10.0,
+    "c": 4.0,
+    "fib": 0.0,
+    "f": 0.3,
+    "defSlot": "Snacks"
+  },
+  {
+    "name": "Light Cream",
+    "unit": "tbsp",
+    "baseQty": 1,
+    "cal": 29,
+    "p": 0.4,
+    "c": 0.6,
+    "fib": 0.0,
+    "f": 2.9,
+    "defSlot": "Breakfast"
+  },
+  {
+    "name": "Premier Protein Shake",
+    "unit": "serving",
+    "baseQty": 1,
+    "cal": 160,
+    "p": 30,
+    "c": 3,
+    "fib": 1,
+    "f": 3,
+    "defSlot": "Snacks"
+  },
+  {
+    "name": "Half and Half",
+    "unit": "fl oz",
+    "baseQty": 1,
+    "cal": 39,
+    "p": 0.9,
+    "c": 1.3,
+    "fib": 0.0,
+    "f": 3.5,
+    "defSlot": "Breakfast"
+  },
+  {
+    "name": "Creamer",
+    "unit": "g",
+    "baseQty": 15,
+    "cal": 30,
+    "p": 0,
+    "c": 5,
+    "fib": 0,
+    "f": 1,
+    "defSlot": "Breakfast",
+    "servingLabel": "1 tbsp (15 g)"
+  },
+  {
+    "name": "Zero Sugar Creamer",
+    "unit": "ml",
+    "baseQty": 15,
+    "cal": 10,
+    "p": 0,
+    "c": 0,
+    "fib": 0,
+    "f": 1,
+    "defSlot": "Breakfast",
+    "servingLabel": "1 tablespoon (15 ml)"
+  },
+  {
+    "name": "Psyllium husk",
+    "unit": "g",
+    "baseQty": 7,
+    "cal": 0,
+    "p": 0,
+    "c": 7,
+    "fib": 7,
+    "f": 0,
+    "defSlot": "Breakfast",
+    "servingLabel": "7 g"
+  }
 ];
-
+/* Hardcoded pantryItems retired; the Food Vault seeds from VAULT_FOODS_SEED into data().vaultFoods. */
 // WORKOUTS: ALL-DUMBBELL 4-WEEK TRIAL (Oct 22, 2026). Removed machine/cable moves keep their history in the backup.
 // WORKOUTS: WEEKLY SPLIT (Oct 27, 2026). Removed exercises keep their history in the backup.
 const EXTRA_EXERCISES=[
@@ -943,14 +1698,14 @@ let lastKnownToday=null;
 function midnightWatch(){
   const t=today();
   if(lastKnownToday && t!==lastKnownToday){
-    ["workDate","bodyDate","nutDate"].forEach(id=>{const el=document.getElementById(id);if(el.value===lastKnownToday)el.value=t;});
+    ["workDate","bodyDate","nutDate","checkInDate","recDate"].forEach(id=>{const el=document.getElementById(id);if(el && el.value===lastKnownToday)el.value=t;});
     renderWorkout(); if(typeof loadJournalForDate==="function") loadJournalForDate(); renderAll();
   }
   lastKnownToday=t;
 }
 setInterval(midnightWatch,30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)midnightWatch()});
-["workDate","bodyDate","nutDate"].forEach(id=>document.getElementById(id).value=today());
+["workDate","bodyDate","nutDate","checkInDate","recDate"].forEach(id=>{const el=document.getElementById(id); if(el) el.value=today();});
 const workType=document.getElementById("workType");
 Object.keys(workouts).forEach(k=>{let o=document.createElement("option");o.textContent=k;workType.appendChild(o)});
 
@@ -988,6 +1743,7 @@ function data(){
   d.foodLogs=d.foodLogs||{};
   d.dayTemplates=d.dayTemplates||{};
   try{(Array.isArray(d.workouts)?d.workouts:[]).forEach(w=>{if(!w||w.date!=="2026-10-21"||!Array.isArray(w.ex))return;w.ex.forEach(e=>{if(e&&/Hip Thrust|Glute Bridge/.test(String(e.name))&&Array.isArray(e.sets))e.sets.forEach(x=>{if(x&&String(x.weight)==="52.2")x.weight="52.5";});});});}catch(err){}
+  try{ensureVaultFoods(d);}catch(err){}
   return d;
 }
 function save(d){
@@ -995,16 +1751,44 @@ function save(d){
   renderAll();
   triggerAutoSync();
 }
+function tabBtn(id){
+  const mapped=MORE_TAB_IDS.has(id)?"more":(id==="home"?"dash":id);
+  return document.querySelector('.tab[data-tab="'+mapped+'"]');
+}
+const MORE_TAB_IDS=new Set(["progress","onerm","templates","swaps","phase","sync","theme","rules","ai","history","danger","more"]);
 function showTab(id,btn){
+  if(id==="home"||id==="dashboard") id="dash";
+  if(id==="body") id="checkin";
+  let morePanel=null;
+  if(MORE_TAB_IDS.has(id) && id!=="more"){ morePanel=id; id="more"; }
+  const screen=document.getElementById(id);
+  if(!screen){ console.warn("showTab: missing screen", id); return; }
   document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));
-  document.getElementById(id).classList.remove("hidden");
+  screen.classList.remove("hidden");
   document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
-  if(btn) btn.classList.add("active");
+  const tab=btn||tabBtn(id);
+  if(tab) tab.classList.add("active");
+  if(id==="more") showMorePanel(morePanel||window._morePanel||"progress");
   renderAll();
-  if(id==="templates") renderTemplateManager();
+  if(id==="nutrition" || morePanel==="templates") renderTemplateManager();
+  if(id==="nutrition") renderVaultGrid();
   if(id==="recovery") renderRecovery();
-  if(id==="onerm") renderOneRM();
+  if(id==="more" && (morePanel==="onerm" || window._morePanel==="onerm")) renderOneRM();
   if(id==="train") renderWorkout();
+  if(id==="checkin"||id==="dash") loadBodyForDate();
+}
+function showMorePanel(name,btn){
+  const id=name||"progress";
+  window._morePanel=id;
+  document.querySelectorAll(".more-panel").forEach(p=>p.classList.add("hidden"));
+  const panel=document.getElementById("more-"+id);
+  if(panel) panel.classList.remove("hidden");
+  document.querySelectorAll("#moreNav button").forEach(b=>b.classList.toggle("active", b.dataset.more===id));
+  if(btn) btn.classList.add("active");
+  if(id==="templates") renderTemplateManager();
+  if(id==="onerm") renderOneRM();
+  if(id==="swaps") renderSwapList();
+  if(id==="progress"){ try{ renderProgress(); }catch(e){} try{ renderAll(); }catch(e){} }
 }
 const CHINUP_TEST={name:"Pre-Workout Fresh Chin-Up Test",target:"Monday test \u2022 1 set \u2022 fresh \u2022 max reps",rest:120,defaultTempo:3,defaultUp:1,defaultHold:1,sets:1,defaultWeight:"BW",loadLabel:"total"};
 /* Flip to true to put the Monday pre-workout chin-up test back on the Push card. History stays either way. */
@@ -1474,7 +2258,7 @@ function setDisplay(set){
 function recoveryFlags(date){
   const d=data(), sl=(d.zeppSleep||{})[date], vt=(d.zeppVitals||{})[date], out=[];
   const sa=sleepAsleep(d,date); if(sa && sa.min<360) out.push(`Short sleep: ${fmtMin(sa.min)} (under 6h)${sa.fixed?' (your correction)':''}`);
-  const hist=Object.entries(d.zeppVitals||{}).filter(([k,v])=>k<date&&v.restingHR).sort().slice(-14).map(([k,v])=>v.restingHR);
+  const hist=Object.entries(d.zeppVitals||{}).filter(([k,v])=>isVitalsDateKey(k)&&k<date&&v.restingHR).sort().slice(-14).map(([k,v])=>v.restingHR);
   const base=hist.length>=3?hist.reduce((a,b)=>a+b,0)/hist.length:55;
   if(vt && vt.restingHR && vt.restingHR>=base+5) out.push(`Resting HR ${vt.restingHR} is ${Math.round(vt.restingHR-base)} above your normal (~${Math.round(base)})`);
   return out;
@@ -1551,6 +2335,11 @@ function renderWorkout(){
   box.appendChild(div);
   checkPR(i, ex.name);
  });
+ const elbowEl=document.getElementById("workElbow");
+ if(elbowEl){
+   const ev=currentWorkoutEntry && currentWorkoutEntry.elbow;
+   elbowEl.value=(ev!==undefined && ev!==null && ev!=="")?ev:"";
+ }
 }
 
 function checkPR(exIndex, exName) {
@@ -1869,8 +2658,13 @@ function autoSaveWorkoutDraft(){
   }).filter(e=>e.sets.length);
   const existingIdx = d.workouts.findIndex(w=>w.date===curDate && w.type===type);
   const notes=val("workNotes");
-  if(!ex.length && !notes){ if(existingIdx!==-1){d.workouts.splice(existingIdx,1);save(d);} return; }
+  const elbowEl=document.getElementById("workElbow");
+  const elbowRaw=elbowEl?String(elbowEl.value).trim():"";
+  const elbowN=numeric(elbowRaw);
+  const hasElbow=elbowN!==null && elbowN>=0 && elbowN<=10;
+  if(!ex.length && !notes && !hasElbow){ if(existingIdx!==-1){d.workouts.splice(existingIdx,1);save(d);} return; }
   const wEntry = {date:curDate, type, ex, notes};
+  if(hasElbow) wEntry.elbow=elbowN;
   if(existingIdx !== -1) d.workouts[existingIdx] = wEntry;
   else d.workouts.push(wEntry);
   save(d);
@@ -1921,8 +2715,19 @@ function pickCheckField(id, prev){
   if(el.dataset.dirty!=="1" && prev[id]!==undefined) return !!prev[id];
   return !!el.checked;
 }
+function pickOptionalCheckField(id, prev){
+  const el=document.getElementById(id);
+  if(el && el.dataset.dirty==="1") return el.checked ? true : undefined;
+  if(prev && Object.prototype.hasOwnProperty.call(prev, id)) return prev[id];
+  return undefined;
+}
 function loadBodyForDate(){
-  const d=data(), curDate=val("bodyDate")||today();
+  const d=data();
+  const bodyEl=document.getElementById("bodyDate");
+  const checkEl=document.getElementById("checkInDate");
+  let curDate=(bodyEl && bodyEl.value) || today();
+  if(bodyEl && !bodyEl.value) bodyEl.value=curDate;
+  if(checkEl && checkEl.value!==curDate) checkEl.value=curDate;
   const b=(d.body||[]).find(x=>x.date===curDate);
   const set=(id,v)=>{const el=document.getElementById(id); if(el){ el.value=(v!==undefined&&v!==null&&v!=="")?v:""; delete el.dataset.dirty; }};
   const setCheck=(id,v)=>{const el=document.getElementById(id); if(el){ el.checked=!!v; delete el.dataset.dirty; }};
@@ -1976,15 +2781,19 @@ function autoSaveBodyOnChange(){
     waist3: completeWaist?waistValues[2]:(anyWaist&&waistValues[2]!==null?waistValues[2]:(prev.waist3||"")),
     neck: neckVal!==null?neckVal:(prev.neck||""),
     bodyfat: prev.bodyfat||"",
-    humeCreatine: pickSelectField("humeCreatine", prev),
-    humeFasted: pickCheckField("humeFasted", prev),
-    humePeed: pickCheckField("humePeed", prev)
+    humeCreatine: pickSelectField("humeCreatine", prev)
   };
+  const fasted=pickOptionalCheckField("humeFasted", prev);
+  const peed=pickOptionalCheckField("humePeed", prev);
+  if(fasted!==undefined) bEntry.humeFasted=fasted;
+  if(peed!==undefined) bEntry.humePeed=peed;
   HUME_NUM_FIELDS.forEach(k=>{ bEntry[k]=pickNumField(k, prev); });
   HUME_EXTRA_FIELDS.forEach(k=>{ bEntry[k]=pickNumField(k, prev); });
   SEG_ALL_FIELDS.forEach(k=>{ bEntry[k]=pickNumField(k, prev); });
   // Preserve any other prior keys we don't manage in the form
   const merged = Object.assign({}, prev, bEntry);
+  if(fasted===undefined) delete merged.humeFasted;
+  if(peed===undefined) delete merged.humePeed;
   if(existingIdx !== -1) d.body[existingIdx] = merged;
   else d.body.push(merged);
   save(d);
@@ -2150,6 +2959,11 @@ function renderSegmentalCard(){
 
 /* --- FOOD JOURNAL & AUTO-ROLLUP ENGINE --- */
 const MEAL_SLOTS = ["Breakfast", "Lunch", "Dinner", "Snacks"];
+function normalizeMealSlot(slot){
+  if(slot==null||slot==="") return slot;
+  return String(slot).trim().toLowerCase()==="snack" ? "Snacks" : String(slot).trim();
+}
+function slotMatches(item, slot){ return normalizeMealSlot(item && item.slot) === slot; }
 
 function loadJournalForDate(){
   const curDate = val("nutDate") || today();
@@ -2174,7 +2988,7 @@ function renderMealSlots(items){
   const container = document.getElementById("mealSlotsContainer");
   container.innerHTML = "";
   MEAL_SLOTS.forEach(slot=>{
-    const slotItems = (items||[]).filter(i=>i.slot === slot);
+    const slotItems = (items||[]).filter(i=>slotMatches(i, slot));
     const box = document.createElement("div");
     box.className = "mealBox";
     
@@ -2243,7 +3057,7 @@ function autoSyncNutritionRollup(){
   const totalPro = Math.round(items.reduce((a,b)=>a+(numeric(b.p)||0),0));
   const totalCarb = Math.round(items.reduce((a,b)=>a+(numeric(b.c)||0),0));
   const totalFat = Math.round(items.reduce((a,b)=>a+(numeric(b.f)||0),0));
-  const stepsVal = val("steps") || "";
+  const stepsEl=document.getElementById("steps"); const stepsVal = (stepsEl && stepsEl.value) || "";
   const notesVal = val("nutNotes") || "";
 
   const existingIdx = d.nutrition.findIndex(n=>n.date === curDate);
@@ -2271,6 +3085,7 @@ function addFoodToJournal(foodObj){
   const d = data();
   d.foodLogs = d.foodLogs || {};
   d.foodLogs[curDate] = d.foodLogs[curDate] || {items:[]};
+  if(foodObj) foodObj.slot = normalizeMealSlot(foodObj.slot) || foodObj.slot;
   d.foodLogs[curDate].items.push(foodObj);
   localStorage.setItem(STORE_KEY, JSON.stringify(d));
   loadJournalForDate();
@@ -2283,8 +3098,8 @@ function editJournalItemQuantity(slot, slotIndex){
   const items = d.foodLogs[curDate]?.items || [];
   let currentSlotCount = -1;
   const globalIndex = items.findIndex(item => {
-    if(item.slot === slot) currentSlotCount++;
-    return item.slot === slot && currentSlotCount === slotIndex;
+    if(slotMatches(item, slot)) currentSlotCount++;
+    return slotMatches(item, slot) && currentSlotCount === slotIndex;
   });
   if(globalIndex === -1) return;
 
@@ -2322,8 +3137,8 @@ function deleteJournalItem(slot, slotIndex){
   const items = d.foodLogs[curDate]?.items || [];
   let currentSlotCount = -1;
   const globalIndex = items.findIndex(item => {
-    if(item.slot === slot) currentSlotCount++;
-    return item.slot === slot && currentSlotCount === slotIndex;
+    if(slotMatches(item, slot)) currentSlotCount++;
+    return slotMatches(item, slot) && currentSlotCount === slotIndex;
   });
   if(globalIndex !== -1){
     const item = items[globalIndex];
@@ -2541,41 +3356,271 @@ function importJsonItem(){
   }
 }
 
-function renderPantryGrid(){
-  const grid = document.getElementById("pantryGrid");
-  grid.innerHTML = "";
-  pantryItems.forEach((item, idx)=>{
-    const btn = document.createElement("div");
-    btn.className = "pantryBtn";
-    btn.onclick = ()=>addPantryItem(idx);
-    btn.innerHTML = `
-      <div>
-        <strong>${item.name}</strong>
-        <small>${item.cal} kcal / ${item.servingLabel || (item.baseQty + " " + item.unit)}</small>
+function foodNameKey(n){return String(n||"").trim().toLowerCase()}
+function vaultEsc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function isDryOzUnit(u){const x=String(u||"").trim().toLowerCase();return x==="oz"||x==="dry oz"||x==="oz (dry)"}
+function isGramUnit(u){return String(u||"").trim().toLowerCase()==="g"}
+const DRY_OZ_G=28.35;
+function convertGOz(qty, from, to){
+  if(isGramUnit(from)&&isDryOzUnit(to)) return qty/DRY_OZ_G;
+  if(isDryOzUnit(from)&&isGramUnit(to)) return qty*DRY_OZ_G;
+  return qty;
+}
+function vaultNormFood(p){
+  if(!p||!p.name) return null;
+  const item={name:p.name,unit:p.unit||"g",baseQty:p.baseQty,cal:p.cal,p:p.p,c:p.c,fib:p.fib,f:p.f,defSlot:normalizeMealSlot(p.defSlot||p.slot)||"Dinner"};
+  if(p.servingLabel) item.servingLabel=p.servingLabel;
+  return item;
+}
+function ensureVaultFoods(d){
+  d=d||{};
+  let changed=false;
+  if(!Array.isArray(d.vaultFoods) || d.vaultFoods.length===0){
+    d.vaultFoods=JSON.parse(JSON.stringify(VAULT_FOODS_SEED));
+    changed=true;
+  }
+  const have=new Set(d.vaultFoods.map(x=>foodNameKey(x&&x.name)));
+  const leftovers=[].concat(Array.isArray(d.pantryItems)?d.pantryItems:[], (d.settings&&Array.isArray(d.settings.pantryItems))?d.settings.pantryItems:[]);
+  leftovers.forEach(p=>{
+    const item=vaultNormFood(p);
+    if(!item) return;
+    if(have.has(foodNameKey(item.name))) return;
+    d.vaultFoods.push(item);
+    have.add(foodNameKey(item.name));
+    changed=true;
+  });
+  if(changed){
+    try{localStorage.setItem(STORE_KEY,JSON.stringify(d));}catch(e){}
+  }
+  return d;
+}
+
+function getVaultFoods(){
+  const d=data();
+  return Array.isArray(d.vaultFoods)?d.vaultFoods:[];
+}
+function renderPantryGrid(){ renderVaultGrid(); }
+function addPantryItem(index){ openVaultScale(index); }
+
+function renderVaultGrid(){
+  const grid=document.getElementById("pantryGrid");
+  if(!grid) return;
+  const q=((document.getElementById("vaultSearch")||{}).value||"").trim().toLowerCase();
+  const slot=((document.getElementById("vaultSlotFilter")||{}).value||"All");
+  const foods=getVaultFoods();
+  const matches=foods.map((item,idx)=>({item,idx})).filter(({item})=>{
+    if(!item) return false;
+    const name=String(item.name||"").toLowerCase();
+    const unit=String(item.unit||"").toLowerCase();
+    const okSearch=!q || name.includes(q) || unit.includes(q);
+    const def=normalizeMealSlot(item.defSlot||"")||item.defSlot;
+    const okSlot=slot==="All" || def===slot;
+    return okSearch && okSlot;
+  });
+  const countEl=document.getElementById("vaultCount");
+  if(countEl) countEl.textContent = matches.length+" of "+foods.length+" foods";
+  grid.innerHTML="";
+  if(!matches.length){
+    const empty=document.createElement("div");
+    empty.className="tiny";
+    empty.textContent="No foods match that search.";
+    grid.appendChild(empty);
+    return;
+  }
+  matches.forEach(({item,idx})=>{
+    const btn=document.createElement("div");
+    btn.className="pantryBtn";
+    btn.setAttribute("role","button");
+    btn.tabIndex=0;
+    const base=item.servingLabel || (item.baseQty+" "+item.unit);
+    btn.innerHTML=`<div>
+        <strong>${vaultEsc(item.name)}</strong>
+        <small>${item.cal} kcal / ${vaultEsc(base)}</small>
       </div>
-      <span class="tiny" style="color:var(--muted);margin-top:6px">P:${item.p}g &bull; C:${item.c}g &bull; F:${item.f}g</span>
-    `;
+      <span class="tiny" style="color:var(--muted);margin-top:6px">P:${item.p}g &bull; C:${item.c}g &bull; Fib:${item.fib||0}g &bull; F:${item.f}g</span>
+      <div class="vault-card-actions">
+        <button type="button" class="secondary" data-edit="${idx}">Edit</button>
+        <button type="button" class="secondary" data-del="${idx}">Delete</button>
+      </div>`;
+    btn.addEventListener("click", (ev)=>{
+      if(ev.target && ev.target.closest && ev.target.closest("[data-edit]")){ ev.stopPropagation(); openVaultEditor(idx); return; }
+      if(ev.target && ev.target.closest && ev.target.closest("[data-del]")){ ev.stopPropagation(); deleteVaultFood(idx); return; }
+      openVaultScale(idx);
+    });
     grid.appendChild(btn);
   });
 }
 
-function addPantryItem(index){
-  const item = pantryItems[index];
-  const portionInput = numeric(val("pantryPortion")) || item.baseQty;
-  const slot = val("pantrySlotSelect") || item.defSlot;
-  const multiplier = portionInput / item.baseQty;
-  
-  const scaled = {
-    slot,
-    name: item.name,
-    portion: (item.servingLabel && Number(portionInput)===Number(item.baseQty)) ? item.servingLabel : `${portionInput} ${item.unit}`,
-    cal: Math.round(item.cal * multiplier),
-    p: +(item.p * multiplier).toFixed(1),
-    c: +(item.c * multiplier).toFixed(1),
-    fib: +(item.fib * multiplier).toFixed(1),
-    f: +(item.f * multiplier).toFixed(1)
+let activeVaultIndex=-1;
+let vaultScalePrevUnit="";
+
+function closeVaultSheet(){
+  const el=document.getElementById("vaultSheet");
+  if(el) el.classList.add("hidden");
+}
+function showVaultSheet(mode){
+  const sheet=document.getElementById("vaultSheet");
+  if(!sheet) return;
+  const scale=document.getElementById("vaultScaleView");
+  const edit=document.getElementById("vaultEditView");
+  const title=document.getElementById("vaultSheetTitle");
+  if(scale) scale.classList.toggle("hidden", mode!=="scale");
+  if(edit) edit.classList.toggle("hidden", mode!=="edit");
+  if(title) title.textContent = mode==="edit" ? (activeVaultIndex>=0?"Edit food":"Add New Food") : "Scale food";
+  sheet.classList.remove("hidden");
+}
+
+function vaultUnitOptions(current){
+  const units=["g","oz","fl oz","tbsp","ml","bar","cake","serving"];
+  const cur=String(current||"g");
+  if(cur && !units.includes(cur)) units.unshift(cur);
+  return units.map(u=>{
+    const label=u==="oz"?"oz (dry)":u;
+    return `<option value="${vaultEsc(u)}"${u===cur?" selected":""}>${vaultEsc(label)}</option>`;
+  }).join("");
+}
+
+function openVaultScale(index){
+  const item=getVaultFoods()[index];
+  if(!item) return;
+  activeVaultIndex=index;
+  vaultScalePrevUnit=item.unit||"g";
+  document.getElementById("vaultScaleName").textContent=item.name;
+  document.getElementById("vaultScaleBase").textContent="Base: "+(item.servingLabel || (item.baseQty+" "+item.unit))+"  •  "+item.cal+" kcal";
+  const qty=document.getElementById("vaultScaleQty");
+  const unit=document.getElementById("vaultScaleUnit");
+  const slot=document.getElementById("vaultScaleSlot");
+  qty.value=item.baseQty;
+  unit.innerHTML=vaultUnitOptions(item.unit||"g");
+  unit.value=item.unit||"g";
+  const def=normalizeMealSlot(item.defSlot)||item.defSlot||"Dinner";
+  slot.value=MEAL_SLOTS.includes(def)?def:"Dinner";
+  showVaultSheet("scale");
+  updateVaultScalePreview();
+}
+
+function onVaultScaleUnitChange(){
+  const unitEl=document.getElementById("vaultScaleUnit");
+  const qtyEl=document.getElementById("vaultScaleQty");
+  const next=unitEl.value;
+  const prev=vaultScalePrevUnit;
+  const qty=numeric(qtyEl.value);
+  if(qty!==null && ((isGramUnit(prev)&&isDryOzUnit(next))||(isDryOzUnit(prev)&&isGramUnit(next)))){
+    const conv=convertGOz(qty, prev, next);
+    qtyEl.value=+(conv.toFixed(4));
+  }
+  vaultScalePrevUnit=next;
+  updateVaultScalePreview();
+}
+
+function currentVaultScale(){
+  const item=getVaultFoods()[activeVaultIndex];
+  if(!item) return null;
+  const inputQty=numeric(val("vaultScaleQty"));
+  const inputUnit=val("vaultScaleUnit")||item.unit;
+  if(inputQty===null || !(item.baseQty>0)) return null;
+  let qtyInBase=inputQty;
+  if(isGramUnit(inputUnit)&&isDryOzUnit(item.unit)) qtyInBase=convertGOz(inputQty, inputUnit, item.unit);
+  else if(isDryOzUnit(inputUnit)&&isGramUnit(item.unit)) qtyInBase=convertGOz(inputQty, inputUnit, item.unit);
+  const multiplier=qtyInBase / Number(item.baseQty);
+  const sameBase=Math.abs(Number(inputQty)-Number(item.baseQty))<1e-9 && String(inputUnit)===String(item.unit);
+  const portion=(sameBase && item.servingLabel) ? item.servingLabel : `${inputQty} ${inputUnit}`;
+  return {
+    item,
+    multiplier,
+    portion,
+    slot: normalizeMealSlot(val("vaultScaleSlot")||item.defSlot)||item.defSlot||"Dinner",
+    cal: Math.round(Number(item.cal)*multiplier),
+    p: +(Number(item.p)*multiplier).toFixed(1),
+    c: +(Number(item.c)*multiplier).toFixed(1),
+    fib: +(Number(item.fib||0)*multiplier).toFixed(1),
+    f: +(Number(item.f)*multiplier).toFixed(1)
   };
-  addFoodToJournal(scaled);
+}
+
+function updateVaultScalePreview(){
+  const s=currentVaultScale();
+  if(!s){
+    ["vsCal","vsPro","vsCarb","vsFib","vsFat"].forEach(id=>{const el=document.getElementById(id); if(el) el.textContent="--";});
+    return;
+  }
+  document.getElementById("vsCal").textContent=s.cal;
+  document.getElementById("vsPro").textContent=s.p+"g";
+  document.getElementById("vsCarb").textContent=s.c+"g";
+  document.getElementById("vsFib").textContent=s.fib+"g";
+  document.getElementById("vsFat").textContent=s.f+"g";
+  const p=document.getElementById("vaultScalePortion");
+  if(p) p.textContent="Portion: "+s.portion;
+}
+
+function addVaultScaledToJournal(){
+  const s=currentVaultScale();
+  if(!s){ alert("Enter a portion amount first."); return; }
+  addFoodToJournal({slot:s.slot, name:s.item.name, portion:s.portion, cal:s.cal, p:s.p, c:s.c, fib:s.fib, f:s.f});
+  closeVaultSheet();
+}
+
+function openVaultEditor(index){
+  activeVaultIndex = (index===undefined||index===null)?-1:index;
+  const item = activeVaultIndex>=0 ? getVaultFoods()[activeVaultIndex] : null;
+  const set=(id,v)=>{const el=document.getElementById(id); if(el) el.value=v??"";};
+  set("vaultEditName", item?item.name:"");
+  set("vaultEditQty", item?item.baseQty:100);
+  const unitEl=document.getElementById("vaultEditUnit");
+  if(unitEl){
+    const u=item?item.unit:"g";
+    if(u && ![...unitEl.options].some(o=>o.value===u)){
+      const opt=document.createElement("option"); opt.value=u; opt.textContent=u; unitEl.appendChild(opt);
+    }
+    unitEl.value=u||"g";
+  }
+  set("vaultEditSlot", (item && (normalizeMealSlot(item.defSlot)||item.defSlot)) || "Dinner");
+  set("vaultEditCal", item?item.cal:"");
+  set("vaultEditP", item?item.p:"");
+  set("vaultEditC", item?item.c:"");
+  set("vaultEditF", item?item.f:"");
+  set("vaultEditFib", item?item.fib:"");
+  set("vaultEditLabel", item&&item.servingLabel?item.servingLabel:"");
+  showVaultSheet("edit");
+}
+
+function saveVaultFood(){
+  const name=val("vaultEditName").trim();
+  const baseQty=numeric(val("vaultEditQty"));
+  if(!name){ alert("Enter a food name."); return; }
+  if(baseQty===null || !(baseQty>0)){ alert("Enter a base amount greater than 0."); return; }
+  const item={
+    name,
+    unit: val("vaultEditUnit")||"g",
+    baseQty,
+    cal: numeric(val("vaultEditCal"))||0,
+    p: numeric(val("vaultEditP"))||0,
+    c: numeric(val("vaultEditC"))||0,
+    fib: numeric(val("vaultEditFib"))||0,
+    f: numeric(val("vaultEditF"))||0,
+    defSlot: normalizeMealSlot(val("vaultEditSlot"))||"Dinner"
+  };
+  const label=val("vaultEditLabel").trim();
+  if(label) item.servingLabel=label;
+  const d=data();
+  d.vaultFoods=Array.isArray(d.vaultFoods)?d.vaultFoods:[];
+  if(activeVaultIndex>=0 && d.vaultFoods[activeVaultIndex]) d.vaultFoods[activeVaultIndex]=item;
+  else d.vaultFoods.push(item);
+  save(d);
+  renderVaultGrid();
+  closeVaultSheet();
+}
+
+function deleteVaultFood(index){
+  const item=getVaultFoods()[index];
+  if(!item) return;
+  if(!confirm('Remove "'+item.name+'" from the Food Vault? Logged journal items are not changed.')) return;
+  const d=data();
+  if(!Array.isArray(d.vaultFoods) || !d.vaultFoods[index]) return;
+  d.vaultFoods.splice(index,1);
+  save(d);
+  renderVaultGrid();
+  closeVaultSheet();
 }
 
 function val(id){return document.getElementById(id).value}
@@ -2598,10 +3643,12 @@ function saveCutSettings(){
     goalWeight: numeric(val("goalWeight")) || 160.5,
     plannedRate: numeric(val("plannedRate")) || 0.3,
     height: numeric(val("userHeight")) || 68,
-    carbStepWeekAvgMax: (numeric(val("carbStepWeekAvgMax"))!==null?numeric(val("carbStepWeekAvgMax")):CARB_STEP_WEEK_AVG_MAX)
+    carbStepWeekAvgMax: (numeric(val("carbStepWeekAvgMax"))!==null?numeric(val("carbStepWeekAvgMax")):CARB_STEP_WEEK_AVG_MAX),
+    showPhaseCards: !!(document.getElementById("showPhaseCards")&&document.getElementById("showPhaseCards").checked)
   };
   save(d);
-  alert("Milestone 1 settings and target dates saved & synced!");
+  applyPhaseCardsPref(d);
+  alert("Phase and target settings saved.");
 }
 
 function loadCutSettings(){
@@ -2614,6 +3661,9 @@ function loadCutSettings(){
   document.getElementById("userHeight").value = s.height || 68;
   const stepEl=document.getElementById("carbStepWeekAvgMax");
   if(stepEl) stepEl.value = (numeric(s.carbStepWeekAvgMax)!==null?s.carbStepWeekAvgMax:CARB_STEP_WEEK_AVG_MAX);
+  const phaseEl=document.getElementById("showPhaseCards");
+  if(phaseEl) phaseEl.checked=!!s.showPhaseCards;
+  applyPhaseCardsPref({settings:s});
 }
 
 function dateDiffDays(a,b){return Math.floor((new Date(a+"T12:00:00")-new Date(b+"T12:00:00"))/86400000)}
@@ -2726,7 +3776,9 @@ function renderDash(){
   pacingEl.className = `value ${pace.color}`;
   document.getElementById("dPacingSub").innerHTML = pace.sub;
 
-  document.getElementById("coachRead").textContent=makeRead();
+  const coachEl=document.getElementById("coachRead"); if(coachEl) coachEl.textContent=makeRead();
+  applyPhaseCardsPref(d);
+  renderHomeToday(d);
 }
 
 function makeRead(){
@@ -2994,7 +4046,7 @@ function deleteWorkout(date,type){
 }
 function editWorkout(date,type){
   document.getElementById("workDate").value=date; workType.value=type;
-  showTab("train",[...document.querySelectorAll(".tab")].find(t=>t.textContent.includes("Training")));
+  showTab("train", tabBtn("train"));
   renderWorkout();
 }
 
@@ -3010,7 +4062,7 @@ function pullZeppSteps(silent){
     if(resp&&resp.v===2){
       d.zeppSleep=d.zeppSleep||{}; d.zeppVitals=d.zeppVitals||{};
       Object.entries(resp.sleep||{}).forEach(([date,z])=>{d.zeppSleep[date]={start:z.start,end:z.end,asleep:z.light+z.deep+z.rem,light:z.light,deep:z.deep,rem:z.rem,awake:z.awake};});
-      Object.entries(resp.vitals||{}).forEach(([date,z])=>{d.zeppVitals[date]=z;});
+      Object.entries(resp.vitals||{}).forEach(([date,z])=>{if(isVitalsDateKey(date)) d.zeppVitals[date]=z;});
     }
     Object.entries(rows||{}).forEach(([date,r])=>{
       const watch=r.watch.length?Math.max(...r.watch):null, phone=r.phone.length?Math.max(...r.phone):null;
@@ -3044,7 +4096,8 @@ const _ljfd=loadJournalForDate; loadJournalForDate=function(){_ljfd();showZeppIn
 function sleepAsleep(d,date){const fix=(d.sleepFixes||{})[date];if(fix)return {min:Math.round(fix*60),fixed:true};const z=(d.zeppSleep||{})[date];return z?{min:z.asleep,fixed:false}:null}
 function saveSleepFix(){const h=parseFloat(val("recSleepFix"));if(!(h>0&&h<16)){alert("Enter hours asleep, like 6.5");return}const d=data(),date=val("recDate")||today();d.sleepFixes=d.sleepFixes||{};d.sleepFixes[date]=h;save(d);renderRecovery();renderWorkout()}
 function clearSleepFix(){const d=data(),date=val("recDate")||today();if(d.sleepFixes)delete d.sleepFixes[date];save(d);renderRecovery();renderWorkout()}
-function rhrNormal(d,date){const h=Object.entries(d.zeppVitals||{}).filter(([k,v])=>k<date&&v.restingHR).sort().slice(-14).map(([k,v])=>v.restingHR);return h.length>=3?h.reduce((a,b)=>a+b,0)/h.length:55}
+function isVitalsDateKey(k){return /^\d{4}-\d{2}-\d{2}$/.test(k)}
+function rhrNormal(d,date){const h=Object.entries(d.zeppVitals||{}).filter(([k,v])=>isVitalsDateKey(k)&&k<date&&v.restingHR).sort().slice(-14).map(([k,v])=>v.restingHR);return h.length>=3?h.reduce((a,b)=>a+b,0)/h.length:55}
 function renderRecovery(){
   const el=document.getElementById("recDate"); if(!el)return; if(!el.value)el.value=today();
   const d=data(), date=el.value, z=(d.zeppSleep||{})[date], a=sleepAsleep(d,date), vt=(d.zeppVitals||{})[date], st=(d.zeppSteps||{})[date];
@@ -3058,7 +4111,7 @@ function renderRecovery(){
     stat("Steps",st?st.official.toLocaleString():"--",st?`watch ${st.watch??"--"} \u2022 phone ${st.phone??"--"}`:"");
   const rf=recoveryFlags(date);
   document.getElementById("recFlag").innerHTML=rf.length?`<div class="stat" style="border-color:var(--orange)"><b style="color:var(--orange)">\u26A0\uFE0F Recovery flag</b><br>${rf.join("<br>")}<br>No extra sets and no grinding reps today.</div>`:`<div class="stat" style="border-color:var(--green)"><b style="color:var(--green)">\u2705 Recovered</b> \u2022 train as planned</div>`;
-  const dates=[...new Set([...Object.keys(d.zeppSleep||{}),...Object.keys(d.zeppVitals||{}),...Object.keys(d.zeppSteps||{}),...Object.keys(d.sleepFixes||{})])].filter(x=>x<=date).sort();
+  const dates=[...new Set([...Object.keys(d.zeppSleep||{}),...Object.keys(d.zeppVitals||{}).filter(isVitalsDateKey),...Object.keys(d.zeppSteps||{}),...Object.keys(d.sleepFixes||{})])].filter(x=>isVitalsDateKey(x)&&x<=date).sort();
   const last7=dates.slice(-7), sl=last7.map(x=>sleepAsleep(d,x)).filter(Boolean).map(x=>x.min);
   const rh=last7.map(x=>(d.zeppVitals||{})[x]?.restingHR).filter(Boolean), hv=last7.map(x=>(d.zeppVitals||{})[x]?.hrv).filter(Boolean);
   const av=a=>a.length?a.reduce((p,c)=>p+c,0)/a.length:null, norm=rhrNormal(d,date);
@@ -3094,7 +4147,7 @@ function importDataFromFile(){
       seedCheckInBaselines();
       seedChinUpTestSession();
       persistBodyWeightNormalization();
-      migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateHipThrustSetCount();
+      migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
       loadBodyForDate();
       renderAll(); loadJournalForDate(); renderTemplateManager();
       alert("Backup loaded into the app.");
@@ -3103,9 +4156,151 @@ function importDataFromFile(){
   input.click();
 }
 function quickDownloadBackup(){downloadBackup()}
-function clearAll(){if(confirm("Clear all saved data? Make sure you exported a backup first.")){localStorage.removeItem(STORE_KEY);renderAll()}}
+function clearAll(){
+  const typed=(document.getElementById("clearAllConfirm")||{}).value;
+  if(String(typed||"").trim()!=="DELETE"){ alert("Type DELETE in the box to confirm. Nothing was cleared."); return; }
+  if(!confirm("This will erase all data in this browser. A file backup is not created automatically. Continue?")) return;
+  localStorage.removeItem(STORE_KEY);
+  const box=document.getElementById("clearAllConfirm"); if(box) box.value="";
+  renderAll();
+}
 
-function renderAll(){try{persistBodyWeightNormalization();}catch(e){} try{setTimeout(updateWeight7,0);}catch(e){}
+
+function applyPhaseCardsPref(d){
+  d=d||data();
+  const on=!!(d.settings&&d.settings.showPhaseCards);
+  const box=document.getElementById("homePhaseCards");
+  if(box) box.classList.toggle("hidden", !on);
+}
+function savePhaseCardsPref(){
+  const d=data();
+  d.settings=d.settings||{};
+  d.settings.showPhaseCards=!!(document.getElementById("showPhaseCards")&&document.getElementById("showPhaseCards").checked);
+  localStorage.setItem(STORE_KEY, JSON.stringify(d));
+  applyPhaseCardsPref(d);
+}
+function onHomeDateChange(){
+  const v=val("bodyDate")||today();
+  const c=document.getElementById("checkInDate"); if(c) c.value=v;
+  loadBodyForDate();
+  renderAll();
+}
+function onCheckInDateChange(){
+  const v=val("checkInDate")||today();
+  const b=document.getElementById("bodyDate"); if(b) b.value=v;
+  loadBodyForDate();
+  renderAll();
+}
+function officialStepsFor(d, date){
+  const z=(d.zeppSteps||{})[date]||{};
+  const watch=Number.isFinite(Number(z.watch))?Number(z.watch):null;
+  const phone=Number.isFinite(Number(z.phone))?Number(z.phone):null;
+  const nums=[watch,phone].filter(n=>n!==null);
+  const official=nums.length?Math.max(...nums):(Number.isFinite(Number(z.official))?Number(z.official):null);
+  return {watch, phone, official};
+}
+function renderHomeToday(d){
+  d=d||data();
+  const date=(document.getElementById("bodyDate")&&document.getElementById("bodyDate").value)||today();
+  const tg=targetsForDate(date, d);
+  const items=((d.foodLogs||{})[date]||{}).items||[];
+  const tCal=Math.round(items.reduce((a,b)=>a+(numeric(b.cal)||0),0));
+  const tPro=Math.round(items.reduce((a,b)=>a+(numeric(b.p)||0),0));
+  const tCarb=Math.round(items.reduce((a,b)=>a+(numeric(b.c)||0),0));
+  const tFib=Math.round(items.reduce((a,b)=>a+(numeric(b.fib)||0),0));
+  const tFat=Math.round(items.reduce((a,b)=>a+(numeric(b.f)||0),0));
+  const set=(id,v)=>{const el=document.getElementById(id); if(el) el.textContent=v;};
+  const title=document.getElementById("homeMacroTitle");
+  if(title) title.textContent = (date===today() ? "Today's Macros" : "Macros for "+date);
+  const tgt=document.getElementById("homeMacroTarget");
+  if(tgt) tgt.textContent = "Target: "+Number(tg.calories).toLocaleString("en-US")+" kcal  •  "+tg.protein+"g protein  •  "+tg.fat+"g fat  •  "+tg.carbs+"g total carbs  •  "+tg.fiber+"g+ fiber";
+  set("hCal", tCal);
+  set("hCalSub", "/ "+tg.calories+" ("+(tg.calories-tCal)+" left)");
+  set("hPro", tPro+"g");
+  set("hProSub", "/ "+tg.protein+"g ("+(tg.protein-tPro)+"g left)");
+  set("hFat", tFat+"g");
+  set("hFatSub", "/ "+tg.fat+"g ("+(tg.fat-tFat)+"g left)");
+  set("hCarb", tCarb+"g");
+  set("hCarbSub", "/ "+tg.carbs+"g ("+(tg.carbs-tCarb)+"g left)");
+  set("hFiber", tFib+"g");
+  set("hFiberSub", "Goal: "+tg.fiber+"g ("+Math.max(0,tg.fiber-tFib)+"g left)");
+  const stepDate=date;
+  const st=officialStepsFor(d, stepDate);
+  const fmt=n=>n!==null?Math.round(n).toLocaleString():"--";
+  set("homeWatch", fmt(st.watch));
+  set("homePhone", fmt(st.phone));
+  set("homeOfficial", fmt(st.official));
+  const note=document.getElementById("homeOfficialNote");
+  if(note){
+    if(st.official===null) note.textContent="No steps yet for this date";
+    else if(st.watch!==null && st.phone!==null && st.watch===st.official && st.phone===st.official) note.textContent="Watch and phone matched";
+    else if(st.official===st.watch) note.textContent="Official is the watch (higher than phone)";
+    else if(st.official===st.phone) note.textContent="Official is the phone (higher than watch)";
+    else note.textContent="Higher of watch and phone";
+  }
+  const stepEl=document.getElementById("steps");
+  if(stepEl && st.official!==null) stepEl.value=String(st.official);
+}
+function goToTodayWorkout(){
+  const ds=today();
+  const wd=document.getElementById("workDate"); if(wd) wd.value=ds;
+  const map={1:"Push",2:"Pull",3:"Legs",4:"Upper",5:"Lower"};
+  const dow=new Date(ds+"T12:00:00").getDay();
+  const type=map[dow]||"Push";
+  if(typeof workType!=="undefined" && workType) workType.value=type;
+  document.querySelectorAll(".day").forEach(el=>{
+    el.classList.toggle("active", (el.textContent||"").toUpperCase().includes(type.toUpperCase()) || (el.querySelector("small")||{}).textContent===type);
+  });
+  showTab("train", tabBtn("train"));
+  renderWorkout();
+}
+function renderSwapList(){
+  const box=document.getElementById("swapListBox"); if(!box) return;
+  const extras=(typeof EXTRA_EXERCISES!=="undefined"?EXTRA_EXERCISES:[]);
+  if(!extras.length){ box.innerHTML='<p class="tiny">No extra lifts in the swap list.</p>'; return; }
+  box.innerHTML=extras.map(ex=>'<div class="stat" style="margin-bottom:8px"><div class="label">'+ex.name+'</div><div class="tiny">'+(ex.target||"")+(ex.loadLabel?(" • Load: "+ex.loadLabel):"")+'</div></div>').join("");
+}
+function migrateSnackSlots(){
+  try{
+    const raw=localStorage.getItem(STORE_KEY); if(!raw) return;
+    const d=JSON.parse(raw);
+    let changed=false;
+    const fix=items=>{
+      (items||[]).forEach(it=>{
+        if(it && typeof it.slot==="string" && it.slot.trim().toLowerCase()==="snack" && it.slot!=="Snacks"){
+          it.slot="Snacks"; changed=true;
+        }
+      });
+    };
+    Object.values(d.foodLogs||{}).forEach(log=>fix(log && (log.items||log)));
+    Object.values(d.dayTemplates||{}).forEach(items=>fix(Array.isArray(items)?items:[]));
+    if(changed) localStorage.setItem(STORE_KEY, JSON.stringify(d));
+  }catch(e){}
+}
+function migrate2650DayTemplates(){
+  try{
+    const raw=localStorage.getItem(STORE_KEY); if(!raw) return;
+    const d=JSON.parse(raw);
+    const t=d.dayTemplates||{};
+    const used=new Set(Object.keys(t));
+    let changed=false;
+    Object.keys(t).forEach(old=>{
+      if(!/2,?650/.test(old)) return;
+      let neu=String(old).replace(/\s*[\(\[]?\s*2,?650\s*(kcal|cal|calories)?[\)\]]?\s*/ig," ").replace(/[-–—:|]+\s*$/,"").replace(/^\s+[-–—:|]+/,"").replace(/\s{2,}/g," ").trim();
+      if(!neu) neu="Daily meal plan";
+      if(neu===old) return;
+      let name=neu, n=2;
+      while(used.has(name)){ name=neu+" "+n; n++; }
+      t[name]=t[old];
+      delete t[old];
+      used.delete(old); used.add(name);
+      changed=true;
+    });
+    if(changed){ d.dayTemplates=t; localStorage.setItem(STORE_KEY, JSON.stringify(d)); }
+  }catch(e){}
+}
+
+function renderAll(){try{persistBodyWeightNormalization();}catch(e){} try{setTimeout(updateWeight7,0);}catch(e){} try{renderVaultGrid();}catch(e){}
   loadCutSettings();
   renderDash();
   try{
@@ -3124,9 +4319,7 @@ function renderAll(){try{persistBodyWeightNormalization();}catch(e){} try{setTim
   const byDate={};
   [...dAll.body].sort((a,b)=>a.date.localeCompare(b.date)).forEach(x=>{byDate[x.date]=x;});
   const b=Object.values(byDate).filter(x=>x.date>=phaseStart).sort((a,b)=>a.date.localeCompare(b.date));
-  drawChart("weightChart",b,"weight","Weight");
-  drawChart("waistChart",b,"waist","Belly Button Waist");
-  // Hume and Visual BF% stay completely separate — never mix methods
+  // Weight and waist use the Progress charts (once each, with Start/Current/net). Hume charts stay separate.
   const humeBfSeries=b.filter(x=>numeric(x.humeBf)!==null).map(x=>({date:x.date,humeBf:numeric(x.humeBf)}));
   const visualBfSeries=b.filter(x=>numeric(x.visualBf)!==null).map(x=>({date:x.date,visualBf:numeric(x.visualBf)}));
   drawChart("bodyFatChart",humeBfSeries,"humeBf","Hume BF%");
@@ -3135,7 +4328,7 @@ function renderAll(){try{persistBodyWeightNormalization();}catch(e){} try{setTim
   drawChart("humeLeanMassChart",b,"humeLeanMass","Lean Mass");
   drawChart("humeVisceralChart",b,"humeVisceral","Visceral Index");
   drawChart("humeWaterChart",b,"humeWater","Body Water %");
-  try{ if(!document.getElementById("onerm").classList.contains("hidden")) renderOneRM(); }catch(e){}
+  try{ if(window._morePanel==="onerm" && !document.getElementById("more").classList.contains("hidden")) renderOneRM(); }catch(e){}
   try{ renderSegmentalCard(); }catch(e){}
 }
 
@@ -3218,7 +4411,7 @@ lastKnownToday=today();
 seedChinUpTestSession();
 seedCheckInBaselines();
 persistBodyWeightNormalization();
-migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateHipThrustSetCount();
+migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
 loadBodyForDate();
 setTimeout(()=>{pullZeppSteps(true);showZeppInfo();},800);
 renderWorkout();
@@ -3401,7 +4594,8 @@ function importBodyJson(){
   normalizeBodyWeights(d);
   save(d);
   const latest=imported.slice().sort().at(-1);
-  document.getElementById("bodyDate").value=latest;
+  if(document.getElementById("bodyDate")) document.getElementById("bodyDate").value=latest;
+  if(document.getElementById("checkInDate")) document.getElementById("checkInDate").value=latest;
   loadBodyForDate();
   document.getElementById("bodyJsonImportBox").value="";
   alert("✅ Imported "+imported.length+" check-in date(s): "+imported.join(", "));
