@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Bob's Tracker"/>
 <meta name="theme-color" content="#070b12"/>
-<title>Bob's Corner v3.45</title>
+<title>Bob's Corner v3.46</title>
 <style>
 :root{
   --bg:#070b12;--panel:#111827;--panel2:#0b1220;--soft:#1f2937;--line:#2f3a4c;
@@ -224,7 +224,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   <div class="header-top">
     <div>
       <h1>Bob's Corner &#x1F9EA;</h1>
-      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.45</div>
+      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.46</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span id="syncStatusBadge" class="sync-indicator synced">&#x2601;&#xFE0F; Synced</span>
@@ -233,6 +233,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   </div>
   <div class="tabs">
     <button class="tab active" data-tab="dash" onclick="showTab('dash',this)">&#x1F3E0; Home</button>
+    <button class="tab" data-tab="cut" onclick="showTab('cut',this)">&#x1F4C9; Cut</button>
     <button class="tab" data-tab="train" onclick="showTab('train',this)">&#x1F3CB;&#xFE0F; Train</button>
     <button class="tab" data-tab="nutrition" onclick="showTab('nutrition',this)">&#x1F957; Food</button>
     <button class="tab" data-tab="recovery" onclick="showTab('recovery',this)">&#x1F634; Recovery</button>
@@ -347,6 +348,31 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   </div>
   </div>
 </section>
+<section id="cut" class="screen hidden">
+  <div class="card">
+    <h2 id="cutTitle">Cut</h2>
+    <p class="tiny" id="cutSub"></p>
+    <div class="progressStats" id="cutStats"></div>
+    <div class="tiny" id="cutPartial" style="margin-top:6px"></div>
+  </div>
+  <div class="card">
+    <h2>Weight Graph</h2>
+    <div class="legendRow"><span style="color:#3b82f6">&#9632; Daily weight</span><span style="color:#22c55e">&#9632; Rolling 7-day average</span><span style="color:#f59e0b">&#9670; Sat&ndash;Fri average</span></div>
+    <canvas id="cutChart" class="progressCanvas" width="900" height="380"></canvas>
+    <div id="cutChartDetail" class="progressDetail">Tap a point for date, daily weight, and rolling 7-day average.</div>
+  </div>
+  <div class="card">
+    <h2>Sat&ndash;Fri Weekly Averages</h2>
+    <p class="tiny">Official weekly number. Newest first; each week runs Saturday to Friday.</p>
+    <div id="cutWeeks"></div>
+  </div>
+  <div class="card">
+    <h2>Hume Body Composition</h2>
+    <div class="progressStats" id="cutHume"></div>
+    <div class="tiny" id="cutHumeNote"></div>
+  </div>
+</section>
+
 <section id="train" class="screen hidden">
   <div id="timer" class="timer hidden" onclick="cancelTimer()" style="cursor:pointer">Rest: <span id="timeLeft">90</span>s <small style="display:block;font-size:11px;font-weight:normal;opacity:0.8">(tap to skip)</small></div>
   <div class="card">
@@ -1852,6 +1878,7 @@ function showTab(id,btn){
   if(id==="recovery") renderRecovery();
   if(id==="more" && (morePanel==="onerm" || window._morePanel==="onerm")) renderOneRM();
   if(id==="train") renderWorkout();
+  if(id==="cut") renderCut();
   if(id==="checkin"||id==="dash") loadBodyForDate();
 }
 function showMorePanel(name,btn){
@@ -4136,6 +4163,210 @@ function drawProgressWaist(){
  body.forEach((p,i)=>{ctx.beginPath();ctx.arc(X(i),Y(numeric(p.waist)),5,0,Math.PI*2);ctx.fillStyle="#22c55e";ctx.fill()});
  c._points=body.map((p,i)=>({x:X(i),date:p.date,waist:numeric(p.waist)}));
 }
+
+/* ===== Cut tab (v3.46) =====
+   Everything is read from existing body/check-in data. Anchor = settings.cutTargetsFrom (fallback CUT_TARGETS_FROM).
+   Nothing is stored; no new backup keys. */
+function cutAnchorDate(d){
+  const a=d&&d.settings&&d.settings.cutTargetsFrom;
+  return (typeof a==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(a))?a:CUT_TARGETS_FROM;
+}
+function cutFmtDay(ds){
+  if(!ds) return "\u2014";
+  const m=String(ds).split("-").map(Number);
+  const mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m[1]-1];
+  return mon?(mon+" "+m[2]):String(ds);
+}
+function cutFmtRange(a,b){ return cutFmtDay(a)+"\u2013"+cutFmtDay(b); }
+function cutFmtLb(n,dec){ return (n===null||n===undefined||!Number.isFinite(n))?"\u2014":Number(n).toFixed(dec==null?1:dec)+" lb"; }
+function cutFmtLost(n){
+  if(n===null||n===undefined||!Number.isFinite(n)) return "\u2014";
+  const r=Number(n.toFixed(1));
+  if(r===0) return "0.0 lb";
+  return Math.abs(r).toFixed(1)+" lb "+(r>0?"lost":"gained");
+}
+function cutBodyByDate(d){
+  const by={};
+  [...((d&&d.body)||[])].filter(b=>b&&b.date).sort((a,b)=>String(a.date).localeCompare(String(b.date))).forEach(b=>{by[b.date]=Object.assign({},by[b.date]||{},Object.fromEntries(Object.entries(b).filter(([k,v])=>v!==undefined&&v!==null&&v!=="")));});
+  return Object.values(by).sort((a,b)=>a.date.localeCompare(b.date));
+}
+function cutScan(d,fieldFn,anchor){
+  const rows=cutBodyByDate(d).filter(b=>fieldFn(b)!==null);
+  const startRow=[...rows].filter(b=>b.date<=anchor).at(-1)||null;
+  const curRow=rows.at(-1)||null;
+  return {start:startRow,current:curRow};
+}
+function cutHumeValues(d,row,mapWeights){
+  // returns {bf, lean, leanCalc, weight}
+  if(!row) return null;
+  const bf=numeric(row.humeBf);
+  let lean=numeric(row.humeLeanMass), leanCalc=false, w=null;
+  if(lean===null && bf!==null){
+    w=numeric(normalizeBodyWeightValue(row.weight));
+    if(w===null){ const ds=Object.keys(mapWeights).filter(x=>x<=row.date).sort().at(-1); w=ds?mapWeights[ds]:null; }
+    if(w!==null){ lean=w*(1-bf/100); leanCalc=true; }
+  }
+  return {bf,lean,leanCalc,date:row.date};
+}
+function cutData(d,todayStr){
+  d=d||{body:[]};
+  todayStr=todayStr||today();
+  const anchor=cutAnchorDate(d);
+  const map=dayWeightMap(d);
+  const dates=Object.keys(map).sort();
+  const out={anchor,todayStr,map};
+  // start weight
+  const sd=map[anchor]!=null?anchor:(dates.filter(x=>x<anchor).at(-1)||null);
+  out.start=sd?{date:sd,weight:map[sd],exact:sd===anchor}:null;
+  const cd=dates.at(-1)||null;
+  out.current=cd?{date:cd,weight:map[cd]}:null;
+  out.lostDaily=(out.start&&out.current)?(out.start.weight-out.current.weight):null;
+  // Sat-Fri weeks. Baseline = Sat-Fri week ending on the anchor (previous week if the anchor is not a Friday).
+  const aw=weekRangeSatFri(anchor);
+  const baseEnd=aw.end===anchor?aw.end:addDaysKey(aw.start,-1);
+  out.baseline=satFriWeekStats(d,baseEnd);
+  out.currentWeek=satFriWeekStats(d,todayStr);
+  const weeks=[];
+  for(let st=addDaysKey(baseEnd,1); st<out.currentWeek.start; st=addDaysKey(st,7)) weeks.push(satFriWeekStats(d,st));
+  out.pastWeeks=weeks.reverse();
+  const cw=out.currentWeek;
+  cw.complete=(cw.end<todayStr)||(cw.end===todayStr&&map[cw.end]!=null);
+  const cands=[...(cw.complete&&cw.start>baseEnd?[cw]:[]),...out.pastWeeks].filter(w=>w.count>0);
+  out.lastComplete=cands[0]||null;
+  out.lostWeekly=(out.lastComplete&&out.baseline.mean!==null)?(out.baseline.mean-out.lastComplete.mean):null;
+  out.partial=(!cw.complete&&cw.start>baseEnd&&cw.count>0&&out.baseline.mean!==null)?{week:cw,lost:out.baseline.mean-cw.mean}:null;
+  // rolling 7 (existing rollingAverageSeries: last 7 weigh-ins), computed over all weigh-ins so the first cut days have history
+  const series=rollingAverageSeries(dates.map(x=>({date:x,weight:map[x]})),"weight",7);
+  out.series=series;
+  out.rolling=series.length?series.at(-1):null;
+  out.rollingCount=Math.min(7,series.length);
+  out.graph=series.filter(x=>x.date>=anchor);
+  // weekly average points for the graph (baseline + every cut week with weigh-ins)
+  const wk=[];
+  if(out.baseline.count) wk.push({week:out.baseline,date:anchor<=baseEnd?anchor:baseEnd,partial:false,baseline:true});
+  for(let st=addDaysKey(baseEnd,1); st<=cw.end; st=addDaysKey(st,7)){
+    const w=satFriWeekStats(d,st); if(!w.count) continue;
+    const last=dates.filter(x=>x>=w.start&&x<=w.end).at(-1);
+    wk.push({week:w,date:(w.end<=todayStr&&(w.end<todayStr||map[w.end]!=null))?w.end:last,partial:!(w.end<todayStr||(w.end===todayStr&&map[w.end]!=null))});
+  }
+  out.weekPoints=wk;
+  // Hume
+  const bf=cutScan(d,b=>numeric(b.humeBf),anchor);
+  const ln=cutScan(d,b=>(numeric(b.humeLeanMass)!==null?1:(numeric(b.humeBf)!==null?1:null)),anchor);
+  out.hume={bfStart:cutHumeValues(d,bf.start,map),bfCur:cutHumeValues(d,bf.current,map),leanStart:cutHumeValues(d,ln.start,map),leanCur:cutHumeValues(d,ln.current,map)};
+  return out;
+}
+function cutStat(label,value,hint){
+  return '<div class="miniStat"><div class="label">'+label+'</div><div class="value">'+value+'</div>'+(hint?'<div class="tiny">'+hint+'</div>':'')+'</div>';
+}
+function renderCut(){
+  const host=document.getElementById("cut"); if(!host) return;
+  const d=data(), c=cutData(d), A=cutFmtDay(c.anchor);
+  const t=document.getElementById("cutTitle"); if(t) t.textContent="Cut since "+A;
+  const sub=document.getElementById("cutSub"); if(sub) sub.textContent="Anchored to the "+A+" monthly check-in (cut start). Read from your logged weigh-ins and Hume check-ins.";
+  const st=[];
+  st.push(cutStat("Start weight",c.start?cutFmtLb(c.start.weight):"\u2014",c.start?(c.start.exact?(A+" check-in"):("No weigh-in on "+A+"; nearest before: "+cutFmtDay(c.start.date))):("No weigh-in on or before "+A)));
+  st.push(cutStat("Current weight",c.current?cutFmtLb(c.current.weight):"\u2014",c.current?("Latest weigh-in, "+cutFmtDay(c.current.date)):"No weigh-ins yet"));
+  st.push(cutStat("Lost since start",cutFmtLost(c.lostDaily),"Start weight \u2212 current weight"));
+  const cw=c.currentWeek;
+  st.push(cutStat("This week Sat\u2013Fri average",cw.count?cutFmtLb(cw.mean):"\u2014",cutFmtRange(cw.start,cw.end)+" \u00b7 "+formatWeighInCount(cw.count)+(cw.count&&!cw.complete?" (in progress)":"")));
+  st.push(cutStat("Rolling 7-day average",c.rolling?cutFmtLb(c.rolling.rolling):"\u2014",c.rolling?("Last "+c.rollingCount+" weigh-in"+(c.rollingCount===1?"":"s")+" through "+cutFmtDay(c.rolling.date)+". Different from Sat\u2013Fri."):"No weigh-ins yet"));
+  const bl=c.baseline;
+  st.push(cutStat("Lost, Sat\u2013Fri basis",cutFmtLost(c.lostWeekly),
+    bl.count?(c.lastComplete?("Baseline "+cutFmtRange(bl.start,bl.end)+" ("+bl.mean.toFixed(1)+") \u2212 last complete week "+cutFmtRange(c.lastComplete.start,c.lastComplete.end)+" ("+c.lastComplete.mean.toFixed(1)+")"):("Baseline "+cutFmtRange(bl.start,bl.end)+" is "+bl.mean.toFixed(1)+" lb. First complete cut week ends "+cutFmtDay(addDaysKey(addDaysKey(bl.end,1),6)))):("No baseline: no weigh-ins "+cutFmtRange(bl.start,bl.end))));
+  document.getElementById("cutStats").innerHTML=st.join("");
+  const pe=document.getElementById("cutPartial");
+  if(pe) pe.textContent=c.partial?("In progress: "+cutFmtRange(c.partial.week.start,c.partial.week.end)+" so far "+c.partial.week.mean.toFixed(1)+" lb ("+formatWeighInCount(c.partial.week.count)+") \u2192 "+cutFmtLost(c.partial.lost)+" vs baseline. Not final until the week is complete."):"";
+  // weeks list
+  let html='';
+  const all=[];
+  if(c.currentWeek.start>c.baseline.end) all.push({w:c.currentWeek,tag:c.currentWeek.complete?"":"this week (in progress)"});
+  c.pastWeeks.forEach(w=>all.push({w,tag:""}));
+  all.push({w:c.baseline,tag:"baseline (week ending "+cutFmtDay(c.baseline.end)+")"});
+  html='<table><thead><tr><th>Week (Sat\u2013Fri)</th><th>Average</th><th>Weigh-ins</th><th>Change</th></tr></thead><tbody>';
+  all.forEach((r,i)=>{
+    const nxt=all[i+1]; const prevMean=nxt?nxt.w.mean:null;
+    const delta=(r.w.mean!==null&&prevMean!==null)?(r.w.mean-prevMean):null;
+    html+='<tr><td>'+cutFmtRange(r.w.start,r.w.end)+(r.tag?'<div class="tiny">'+r.tag+'</div>':'')+'</td><td><b>'+(r.w.count?r.w.mean.toFixed(1)+' lb':'\u2014')+'</b></td><td>'+r.w.count+'</td><td>'+(delta===null?'\u2014':formatWeekAvgChange(delta))+'</td></tr>';
+  });
+  html+='</tbody></table>';
+  document.getElementById("cutWeeks").innerHTML=html;
+  // hume
+  const h=c.hume, hs=[];
+  const pct=v=>(v&&v.bf!==null)?v.bf.toFixed(1)+"%":"\u2014";
+  const leanTxt=v=>(v&&v.lean!==null)?v.lean.toFixed(1)+" lb"+(v.leanCalc?" (calculated)":""):"\u2014";
+  const sameBf=h.bfStart&&h.bfCur&&h.bfStart.date===h.bfCur.date, sameLean=h.leanStart&&h.leanCur&&h.leanStart.date===h.leanCur.date;
+  hs.push(cutStat("Start BF%",pct(h.bfStart),h.bfStart?(h.bfStart.date===c.anchor?(A+" check-in"):("No scan on "+A+"; nearest before: "+cutFmtDay(h.bfStart.date))):("No Hume BF% on or before "+A)));
+  hs.push(cutStat("Current BF%",pct(h.bfCur),h.bfCur?("Latest check-in, "+cutFmtDay(h.bfCur.date)+(sameBf?" (no newer scan yet)":"")):"No Hume BF% logged"));
+  const bfd=(h.bfStart&&h.bfCur&&h.bfStart.bf!==null&&h.bfCur.bf!==null&&!sameBf)?(h.bfCur.bf-h.bfStart.bf):null;
+  hs.push(cutStat("BF% change",bfd===null?"\u2014":((bfd>0?"+":bfd<0?"\u2212":"")+Math.abs(bfd).toFixed(1)+"%"),bfd===null?"Needs a second Hume check-in":""));
+  hs.push(cutStat("Start lean mass",leanTxt(h.leanStart),h.leanStart?(h.leanStart.leanCalc?"weight \u00d7 (1 \u2212 BF%), "+cutFmtDay(h.leanStart.date):("Hume lean mass, "+cutFmtDay(h.leanStart.date))):"No lean mass or BF% on or before "+A));
+  hs.push(cutStat("Current lean mass",leanTxt(h.leanCur),h.leanCur?((h.leanCur.leanCalc?"weight \u00d7 (1 \u2212 BF%), ":"Hume lean mass, ")+cutFmtDay(h.leanCur.date)+(sameLean?" (no newer scan yet)":"")):"No Hume check-in logged"));
+  const ld=(h.leanStart&&h.leanCur&&h.leanStart.lean!==null&&h.leanCur.lean!==null&&!sameLean)?(h.leanCur.lean-h.leanStart.lean):null;
+  hs.push(cutStat("Lean mass change",ld===null?"\u2014":((ld>0?"+":ld<0?"\u2212":"")+Math.abs(ld).toFixed(1)+" lb"),ld===null?"Needs a second Hume check-in":((h.leanStart.leanCalc||h.leanCur.leanCalc)?"Includes a calculated value":""))); 
+  document.getElementById("cutHume").innerHTML=hs.join("");
+  const hn=document.getElementById("cutHumeNote");
+  if(hn) hn.textContent="Lean mass uses the Hume lean-mass value when logged; otherwise it is calculated as weight \u00d7 (1 \u2212 BF%) and labelled.";
+  drawCutChart(c);
+  attachCutInteractions();
+}
+function drawCutChart(c){
+  const cv=document.getElementById("cutChart"); if(!cv) return;
+  const ctx=cv.getContext("2d"), W=cv.width, H=cv.height;
+  ctx.clearRect(0,0,W,H);
+  const isLight=document.body.classList.contains("light-theme");
+  const muted=isLight?"#64748b":"#94a3b8", grid=isLight?"#e2e8f0":"#263244", ink=isLight?"#0f172a":"#e5e7eb";
+  const g=c.graph||[];
+  cv._points=[]; cv._weeks=[];
+  if(!g.length){ ctx.fillStyle=muted; ctx.font="26px system-ui"; ctx.fillText("No weigh-ins from "+cutFmtDay(c.anchor)+" yet",35,H/2); return; }
+  const wp=(c.weekPoints||[]).filter(p=>p.date&&p.week.mean!==null);
+  const vals=[...g.map(x=>numeric(x.weight)),...g.map(x=>x.rolling),...wp.map(p=>p.week.mean)].filter(Number.isFinite);
+  const {lo,hi}=progressBounds(vals);
+  const L=82,R=W-40,T=34,B=H-62;
+  const t0=dateDiffDays(c.anchor,"2000-01-01"), t1=Math.max(dateDiffDays(g.at(-1).date,"2000-01-01"),t0+6);
+  const X=ds=>L+((dateDiffDays(ds,"2000-01-01")-t0)/(t1-t0))*(R-L), Y=v=>B-((v-lo)/(hi-lo))*(B-T);
+  ctx.strokeStyle=grid; ctx.lineWidth=1.5;
+  for(let i=0;i<5;i++){const y=T+i*(B-T)/4; ctx.beginPath(); ctx.moveTo(L,y); ctx.lineTo(R,y); ctx.stroke();}
+  ctx.fillStyle=muted; ctx.font="22px system-ui"; ctx.textAlign="right";
+  for(let i=0;i<5;i++){const v=hi-i*(hi-lo)/4; ctx.fillText(v.toFixed(1),L-10,T+i*(B-T)/4+8);}
+  // x labels
+  ctx.textAlign="center";
+  const span=t1-t0, step=span<=8?1:span<=16?2:span<=40?7:14;
+  for(let k=0;k<=span;k+=step){ const ds=addDaysKey(c.anchor,k); const x=X(ds); ctx.fillStyle=muted; ctx.fillText(cutFmtDay(ds),Math.min(R-10,Math.max(L+10,x)),H-22); }
+  ctx.textAlign="left";
+  // daily line
+  ctx.strokeStyle="#3b82f6"; ctx.lineWidth=4; ctx.beginPath();
+  g.forEach((p,i)=>{const x=X(p.date),y=Y(numeric(p.weight)); i?ctx.lineTo(x,y):ctx.moveTo(x,y);}); ctx.stroke();
+  g.forEach(p=>{ctx.beginPath(); ctx.arc(X(p.date),Y(numeric(p.weight)),6,0,Math.PI*2); ctx.fillStyle="#3b82f6"; ctx.fill();});
+  // rolling line
+  ctx.strokeStyle="#22c55e"; ctx.lineWidth=5; ctx.beginPath();
+  g.forEach((p,i)=>{const x=X(p.date),y=Y(p.rolling); i?ctx.lineTo(x,y):ctx.moveTo(x,y);}); ctx.stroke();
+  // Sat-Fri average points
+  ctx.font="bold 22px system-ui";
+  wp.forEach(p=>{
+    const x=X(p.date), y=Y(p.week.mean), r=11;
+    ctx.beginPath(); ctx.moveTo(x,y-r); ctx.lineTo(x+r,y); ctx.lineTo(x,y+r); ctx.lineTo(x-r,y); ctx.closePath();
+    if(p.partial){ ctx.lineWidth=3; ctx.strokeStyle="#f59e0b"; ctx.stroke(); } else { ctx.fillStyle="#f59e0b"; ctx.fill(); }
+    const lbl=p.week.mean.toFixed(1); ctx.fillStyle=ink;
+    const tw=ctx.measureText(lbl).width; ctx.fillText(lbl,Math.min(R-tw,Math.max(L,x-tw/2)),y-r-8);
+    cv._weeks.push({x,date:p.date,mean:p.week.mean,start:p.week.start,end:p.week.end,count:p.week.count,partial:p.partial,baseline:!!p.baseline});
+  });
+  cv._points=g.map(p=>({x:X(p.date),date:p.date,weight:numeric(p.weight),avg:p.rolling}));
+}
+function attachCutInteractions(){
+  const cv=document.getElementById("cutChart"); if(!cv||cv.dataset.bound) return;
+  cv.addEventListener("click",e=>{
+    const rect=cv.getBoundingClientRect(), px=(e.clientX-rect.left)*(cv.width/rect.width), pts=cv._points||[];
+    const out=document.getElementById("cutChartDetail"); if(!out||!pts.length) return;
+    const p=pts.reduce((a,b)=>Math.abs(b.x-px)<Math.abs(a.x-px)?b:a,pts[0]);
+    let txt=cutFmtDay(p.date)+" \u2022 Daily "+p.weight.toFixed(1)+" lb \u2022 Rolling 7-day "+p.avg.toFixed(1)+" lb";
+    const wk=(cv._weeks||[]).find(w=>w.start<=p.date&&p.date<=w.end);
+    if(wk) txt+=" \u2022 Sat\u2013Fri "+cutFmtRange(wk.start,wk.end)+" avg "+wk.mean.toFixed(1)+" lb"+(wk.partial?" (in progress)":"");
+    out.textContent=txt;
+  });
+  cv.dataset.bound="1";
+}
+
 function nearestProgressPoint(canvas,event){
  const rect=canvas.getBoundingClientRect(),px=(event.clientX-rect.left)*(canvas.width/rect.width),pts=canvas._points||[];
  if(!pts.length)return null; return pts.reduce((a,b)=>Math.abs(b.x-px)<Math.abs(a.x-px)?b:a,pts[0]);
@@ -4538,6 +4769,7 @@ function renderAll(){try{persistBodyWeightNormalization();}catch(e){} try{setTim
   }catch(e){}
   renderHistory();
   renderProgress();
+  try{ renderCut(); }catch(e){ console.warn("renderCut", e); }
   const dAll=data();
   const phaseStart=(dAll.settings&&dAll.settings.cutStartDate)||"2026-08-13";
   // Deduplicate body entries by date (keep last) then filter to phase window for Body charts
