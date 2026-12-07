@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Bob's Tracker"/>
 <meta name="theme-color" content="#070b12"/>
-<title>Bob's Corner v3.46</title>
+<title>Bob's Corner v3.47</title>
 <style>
 :root{
   --bg:#070b12;--panel:#111827;--panel2:#0b1220;--soft:#1f2937;--line:#2f3a4c;
@@ -224,7 +224,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   <div class="header-top">
     <div>
       <h1>Bob's Corner &#x1F9EA;</h1>
-      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.46</div>
+      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.47</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span id="syncStatusBadge" class="sync-indicator synced">&#x2601;&#xFE0F; Synced</span>
@@ -357,9 +357,9 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   </div>
   <div class="card">
     <h2>Weight Graph</h2>
-    <div class="legendRow"><span style="color:#3b82f6">&#9632; Daily weight</span><span style="color:#22c55e">&#9632; Rolling 7-day average</span><span style="color:#f59e0b">&#9670; Sat&ndash;Fri average</span></div>
+    <div class="legendRow"><span style="color:#3b82f6">&#9632; Daily weight</span><span style="color:#22c55e">&#9632; Rolling 7-day average</span><span style="color:#f59e0b">&#9473;&#9679; Sat&ndash;Fri avg (week to date)</span></div>
     <canvas id="cutChart" class="progressCanvas" width="900" height="380"></canvas>
-    <div id="cutChartDetail" class="progressDetail">Tap a point for date, daily weight, and rolling 7-day average.</div>
+    <div id="cutChartDetail" class="progressDetail">Tap a point for date, daily weight, rolling 7-day average, and Sat&ndash;Fri week-to-date average.</div>
   </div>
   <div class="card">
     <h2>Sat&ndash;Fri Weekly Averages</h2>
@@ -4241,15 +4241,14 @@ function cutData(d,todayStr){
   out.rolling=series.length?series.at(-1):null;
   out.rollingCount=Math.min(7,series.length);
   out.graph=series.filter(x=>x.date>=anchor);
-  // weekly average points for the graph (baseline + every cut week with weigh-ins)
-  const wk=[];
-  if(out.baseline.count) wk.push({week:out.baseline,date:anchor<=baseEnd?anchor:baseEnd,partial:false,baseline:true});
-  for(let st=addDaysKey(baseEnd,1); st<=cw.end; st=addDaysKey(st,7)){
-    const w=satFriWeekStats(d,st); if(!w.count) continue;
-    const last=dates.filter(x=>x>=w.start&&x<=w.end).at(-1);
-    wk.push({week:w,date:(w.end<=todayStr&&(w.end<todayStr||map[w.end]!=null))?w.end:last,partial:!(w.end<todayStr||(w.end===todayStr&&map[w.end]!=null))});
-  }
-  out.weekPoints=wk;
+  // Sat-Fri week-to-date running average: one point per weigh-in day from the anchor on, averaging that Sat-Fri week's weigh-ins so far.
+  // Each week is its own segment (resets Saturday); days without a weigh-in are skipped. Earlier days of the anchor's week count even though they are off-chart.
+  const wtd=[];
+  dates.filter(x=>x>=anchor).forEach(ds=>{
+    const wr=weekRangeSatFri(ds), ws=dates.filter(x=>x>=wr.start&&x<=ds).map(x=>map[x]);
+    wtd.push({date:ds,start:wr.start,end:wr.end,count:ws.length,mean:ws.reduce((a,b)=>a+b,0)/ws.length});
+  });
+  out.wtd=wtd;
   // Hume
   const bf=cutScan(d,b=>numeric(b.humeBf),anchor);
   const ln=cutScan(d,b=>(numeric(b.humeLeanMass)!==null?1:(numeric(b.humeBf)!==null?1:null)),anchor);
@@ -4317,10 +4316,10 @@ function drawCutChart(c){
   const isLight=document.body.classList.contains("light-theme");
   const muted=isLight?"#64748b":"#94a3b8", grid=isLight?"#e2e8f0":"#263244", ink=isLight?"#0f172a":"#e5e7eb";
   const g=c.graph||[];
-  cv._points=[]; cv._weeks=[];
+  cv._points=[]; cv._wtd=[];
   if(!g.length){ ctx.fillStyle=muted; ctx.font="26px system-ui"; ctx.fillText("No weigh-ins from "+cutFmtDay(c.anchor)+" yet",35,H/2); return; }
-  const wp=(c.weekPoints||[]).filter(p=>p.date&&p.week.mean!==null);
-  const vals=[...g.map(x=>numeric(x.weight)),...g.map(x=>x.rolling),...wp.map(p=>p.week.mean)].filter(Number.isFinite);
+  const wp=c.wtd||[];
+  const vals=[...g.map(x=>numeric(x.weight)),...g.map(x=>x.rolling),...wp.map(p=>p.mean)].filter(Number.isFinite);
   const {lo,hi}=progressBounds(vals);
   const L=82,R=W-40,T=34,B=H-62;
   const t0=dateDiffDays(c.anchor,"2000-01-01"), t1=Math.max(dateDiffDays(g.at(-1).date,"2000-01-01"),t0+6);
@@ -4341,16 +4340,16 @@ function drawCutChart(c){
   // rolling line
   ctx.strokeStyle="#22c55e"; ctx.lineWidth=5; ctx.beginPath();
   g.forEach((p,i)=>{const x=X(p.date),y=Y(p.rolling); i?ctx.lineTo(x,y):ctx.moveTo(x,y);}); ctx.stroke();
-  // Sat-Fri average points
-  ctx.font="bold 22px system-ui";
-  wp.forEach(p=>{
-    const x=X(p.date), y=Y(p.week.mean), r=11;
-    ctx.beginPath(); ctx.moveTo(x,y-r); ctx.lineTo(x+r,y); ctx.lineTo(x,y+r); ctx.lineTo(x-r,y); ctx.closePath();
-    if(p.partial){ ctx.lineWidth=3; ctx.strokeStyle="#f59e0b"; ctx.stroke(); } else { ctx.fillStyle="#f59e0b"; ctx.fill(); }
-    const lbl=p.week.mean.toFixed(1); ctx.fillStyle=ink;
-    const tw=ctx.measureText(lbl).width; ctx.fillText(lbl,Math.min(R-tw,Math.max(L,x-tw/2)),y-r-8);
-    cv._weeks.push({x,date:p.date,mean:p.week.mean,start:p.week.start,end:p.week.end,count:p.week.count,partial:p.partial,baseline:!!p.baseline});
+  // Sat-Fri week-to-date line: separate segment per week, never joined across weeks
+  const segs=[]; wp.forEach(p=>{ const last=segs.at(-1); if(last&&last[0].start===p.start) last.push(p); else segs.push([p]); });
+  ctx.strokeStyle="#f59e0b"; ctx.fillStyle="#f59e0b"; ctx.lineWidth=8; ctx.lineJoin="round"; ctx.lineCap="round";
+  segs.forEach(seg=>{
+    if(seg.length>1){ ctx.beginPath(); seg.forEach((p,i)=>{const x=X(p.date),y=Y(p.mean); i?ctx.lineTo(x,y):ctx.moveTo(x,y);}); ctx.stroke(); }
+    seg.forEach(p=>{p.x=X(p.date); p.y=Y(p.mean); ctx.beginPath(); ctx.arc(X(p.date),Y(p.mean),11,0,Math.PI*2); ctx.fillStyle="#f59e0b"; ctx.fill(); ctx.lineWidth=3; ctx.strokeStyle=isLight?"#ffffff":"#0b1220"; ctx.stroke(); ctx.strokeStyle="#f59e0b"; ctx.lineWidth=8;});
   });
+  ctx.font="bold 22px system-ui"; ctx.fillStyle=ink;
+  segs.forEach(seg=>{ const p=seg.at(-1), x=X(p.date), y=Y(p.mean), lbl=p.mean.toFixed(1), tw=ctx.measureText(lbl).width; ctx.fillText(lbl,Math.min(R-tw,Math.max(L,x-tw/2)),y-16); });
+  cv._wtd=wp;
   cv._points=g.map(p=>({x:X(p.date),date:p.date,weight:numeric(p.weight),avg:p.rolling}));
 }
 function attachCutInteractions(){
@@ -4360,8 +4359,8 @@ function attachCutInteractions(){
     const out=document.getElementById("cutChartDetail"); if(!out||!pts.length) return;
     const p=pts.reduce((a,b)=>Math.abs(b.x-px)<Math.abs(a.x-px)?b:a,pts[0]);
     let txt=cutFmtDay(p.date)+" \u2022 Daily "+p.weight.toFixed(1)+" lb \u2022 Rolling 7-day "+p.avg.toFixed(1)+" lb";
-    const wk=(cv._weeks||[]).find(w=>w.start<=p.date&&p.date<=w.end);
-    if(wk) txt+=" \u2022 Sat\u2013Fri "+cutFmtRange(wk.start,wk.end)+" avg "+wk.mean.toFixed(1)+" lb"+(wk.partial?" (in progress)":"");
+    const wk=(cv._wtd||[]).find(w=>w.date===p.date);
+    if(wk) txt+=" \u2022 Sat\u2013Fri week to date "+wk.mean.toFixed(1)+" lb ("+formatWeighInCount(wk.count)+", "+cutFmtRange(wk.start,wk.end)+")";
     out.textContent=txt;
   });
   cv.dataset.bound="1";
