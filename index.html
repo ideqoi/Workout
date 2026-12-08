@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Bob's Tracker"/>
 <meta name="theme-color" content="#070b12"/>
-<title>Bob's Corner v3.47</title>
+<title>Bob's Corner v3.48</title>
 <style>
 :root{
   --bg:#070b12;--panel:#111827;--panel2:#0b1220;--soft:#1f2937;--line:#2f3a4c;
@@ -224,7 +224,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   <div class="header-top">
     <div>
       <h1>Bob's Corner &#x1F9EA;</h1>
-      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.47</div>
+      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.48</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span id="syncStatusBadge" class="sync-indicator synced">&#x2601;&#xFE0F; Synced</span>
@@ -973,7 +973,7 @@ function restoreFromGoogleDrive() {
       seedCheckInBaselines();
       seedChinUpTestSession();
       persistBodyWeightNormalization();
-      migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
       loadBodyForDate();
       renderAll();
       loadJournalForDate();
@@ -1750,45 +1750,49 @@ const VAULT_FOODS_SEED = [
 /* Hardcoded pantryItems retired; the Food Vault seeds from VAULT_FOODS_SEED into data().vaultFoods. */
 // WORKOUTS: ALL-DUMBBELL 4-WEEK TRIAL (Oct 22, 2026). Removed machine/cable moves keep their history in the backup.
 // WORKOUTS: WEEKLY SPLIT (Oct 27, 2026). Removed exercises keep their history in the backup.
+// WORKOUTS: ALL-BOTH-SIDES DAYS (Mind Pump, Dec 8, 2026). v3.48: EVERY dumbbell weight is the weight of ONE dumbbell (per DB).
+// Removed/replaced lifts stay in EXTRA_EXERCISES (swap list) and keep their history.
 const EXTRA_EXERCISES=[
  {name:"Neutral-Grip V-Handle Pulldown",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 straps, V-handle, 3s lowering",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"100"},
- {name:"DB Chest Fly \u2022 Bench Position 2",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 soft elbows, deep stretch, bench position 2",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"50"},
- {name:"DB Overhead Triceps Extension (Two-Hand)",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 one DB held in both hands, deep long-head stretch",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"30",loadLabel:"total"},
- {name:"Goblet Squat",target:"4 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 1s pause at the bottom; heels on a plate OK",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:4,defaultWeight:"52.5",loadLabel:"total"},
- {name:"Neutral-Grip Close DB Press",target:"3 sets \u2022 10-12 reps \u2022 1s up / 3s down \u2022 neutral close grip, log the total of both DBs",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"50",loadLabel:"total"}
+ {name:"DB Chest Fly \u2022 Bench Position 2",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 soft elbows, deep stretch, bench position 2, weight per DB",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"25"},
+ {name:"DB Overhead Triceps Extension (Two-Hand)",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 one DB held in both hands, deep long-head stretch",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"30",loadLabel:"single DB"},
+ {name:"Goblet Squat",target:"4 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 1s pause at the bottom; heels on a plate OK",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:4,defaultWeight:"52.5",loadLabel:"single DB"},
+ {name:"Neutral-Grip Close DB Press",target:"3 sets \u2022 10-12 reps \u2022 1s up / 3s down \u2022 neutral close grip, weight per DB",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"25",loadLabel:"per DB"},
+ {name:"DB Bulgarian Split Squat",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 per leg, rear foot on bench, DB in each hand (weight per DB)",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"17.5",loadLabel:"per DB"},
+ {name:"DB Reverse Lunge",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 per leg, DB in each hand (weight per DB)",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"20",loadLabel:"per DB"},
+ {name:"One-Arm DB Row (Neutral)",target:"3 sets \u2022 10 reps each arm \u2022 1s up / 3s down \u2022 straps OK, elbow to hip, lats",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"40",perArm:true,loadLabel:"per DB"}
 ];
 const workouts={
 "Push":[
- {name:"Flat DB Bench Press",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 dense mid/lower chest",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"90"},
- {name:"Incline DB Bench Press \u2022 Bench Position 3",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 upper chest, deep stretch",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"100"},
- {name:"DB Lateral Raise",target:"3 sets \u2022 12-20 reps \u2022 1s up / 3s down \u2022 lead with elbows",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"35"},
- {name:"DB Kickback",target:"3 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 upper arm pinned, squeeze at lockout",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"17.5",perArm:true,loadLabel:"per arm"}
+ {name:"Flat DB Bench Press",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 dense mid/lower chest \u2022 50s earned (up from 45s)",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"50",loadLabel:"per DB"},
+ {name:"Incline DB Bench Press \u2022 Bench Position 3",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 upper chest, deep stretch",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"50",loadLabel:"per DB"},
+ {name:"DB Lateral Raise",target:"3 sets \u2022 12-15 reps \u2022 1s up / 3s down \u2022 lead with elbows",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"17.5",loadLabel:"per DB"},
+ {name:"DB Kickback",target:"3 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 chest-supported, both arms at once, upper arms pinned, squeeze at lockout",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"17.5",loadLabel:"per DB"}
 ],
 "Pull":[
- {name:"One-Arm DB Row (Neutral)",target:"3 sets \u2022 10 reps each arm \u2022 1s up / 3s down \u2022 straps OK, elbow to hip, lats",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"40",perArm:true,loadLabel:"per arm"},
- {name:"Chest-Supported DB Row",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 chest on incline bench, drive elbows back",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"90",loadLabel:"total"},
- {name:"DB Rear Delt Fly",target:"3 sets \u2022 12-20 reps \u2022 1s up / 3s down \u2022 chest-supported 30-45\u00B0, 1-2s pause, 3s down",rest:60,defaultTempo:3,defaultUp:1,defaultHold:2,sets:3,defaultWeight:"25"},
- {name:"DB Hammer Curl",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 neutral grip",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"70"},
- {name:"Slow DB Wrist Curl",target:"2 sets \u2022 15 reps each arm \u2022 1s up / 4s down \u2022 forearm on bench, elbow-friendly, weight per arm",rest:45,defaultTempo:4,defaultUp:1,defaultHold:1,sets:2,defaultWeight:"10",perArm:true,loadLabel:"per arm"}
+ {name:"Bent-Over Two-DB Row",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 both arms at once, straps, flat back, elbows to hips",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"35",loadLabel:"per DB"},
+ {name:"Chest-Supported DB Row",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 chest on incline bench, drive elbows back",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"45",loadLabel:"per DB"},
+ {name:"DB Rear Delt Fly",target:"3 sets \u2022 12-20 reps \u2022 1s up / 3s down \u2022 chest-supported 30-45\u00B0, 1-2s pause, 3s down",rest:60,defaultTempo:3,defaultUp:1,defaultHold:2,sets:3,defaultWeight:"15",loadLabel:"per DB"},
+ {name:"DB Hammer Curl",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 neutral grip",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"35",loadLabel:"per DB"},
+ {name:"Slow DB Wrist Curl",target:"2 sets \u2022 15 reps \u2022 1s up / 4s down \u2022 both arms at once, forearms on bench, elbow-friendly",rest:45,defaultTempo:4,defaultUp:1,defaultHold:1,sets:2,defaultWeight:"12.5",loadLabel:"per DB"}
 ],
 "Legs":[
- {name:"Heel-Elevated DB Squat (DBs at Sides)",target:"4 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 1s pause at the bottom \u2022 heels on a 2.5–5 lb plate, DBs at your sides turned front to back (or stand on plates if they hit the floor), neutral wrists, straps OK",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:4,defaultWeight:"80",loadLabel:"total"},
- {name:"DB Bulgarian Split Squat",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 per leg, rear foot on bench, DB in each hand (log total)",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"35",loadLabel:"total"},
- {name:"Standing DB Calf Raise",target:"2 sets \u2022 20 reps \u2022 up 1 / hold 2 / down 2 / hold 2 \u2022 single 40 lb DB, set 1 left hand, set 2 right hand",rest:60,defaultTempo:2,defaultUp:1,defaultHold:2,sets:2,defaultWeight:"40",loadLabel:"per arm"},
- {name:"DB-on-Chest Floor Crunch",target:"3 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 DB held on chest",rest:75,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"25",loadLabel:"total"}
+ {name:"Heel-Elevated DB Squat (DBs at Sides)",target:"4 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 1s pause at the bottom \u2022 heels on a 2.5–5 lb plate, DBs at your sides turned front to back (or stand on plates if they hit the floor), neutral wrists, straps OK",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:4,defaultWeight:"40",loadLabel:"per DB"},
+ {name:"Standing DB Calf Raise",target:"2 sets \u2022 20 reps per side \u2022 up 1 / hold 2 / down 2 / hold 2 \u2022 one leg at a time, single 45 lb DB, set 1 left, set 2 right",rest:60,defaultTempo:2,defaultUp:1,defaultHold:2,sets:2,defaultWeight:"45",loadLabel:"single DB"},
+ {name:"DB-on-Chest Floor Crunch",target:"3 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 DB held on chest",rest:75,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"25",loadLabel:"single DB"}
 ],
 "Upper":[
- {name:"Seated DB Shoulder Press \u2022 Bench Position 5",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 75-80\u00B0 scapular plane",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"90"},
- {name:"DB Kickback",target:"3 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 upper arm pinned, squeeze at lockout",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"17.5",perArm:true,loadLabel:"per arm"},
- {name:"One-Arm DB Row (Neutral)",target:"3 sets \u2022 12 reps each arm \u2022 1s up / 3s down \u2022 elbow flared, pull to upper back, 1s squeeze",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"35",perArm:true,loadLabel:"per arm"},
- {name:"DB Lateral Raise",target:"3 sets \u2022 12-20 reps \u2022 1s up / 3s down \u2022 lead with elbows",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"35"},
- {name:"Slow DB Wrist Curl",target:"2 sets \u2022 15 reps each arm \u2022 1s up / 4s down \u2022 forearm on bench, elbow-friendly, weight per arm",rest:45,defaultTempo:4,defaultUp:1,defaultHold:1,sets:2,defaultWeight:"10",perArm:true,loadLabel:"per arm"}
+ {name:"Seated DB Shoulder Press \u2022 Bench Position 5",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 75-80\u00B0 scapular plane",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"45",loadLabel:"per DB"},
+ {name:"DB Kickback",target:"3 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 chest-supported, both arms at once, upper arms pinned, squeeze at lockout",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"17.5",loadLabel:"per DB"},
+ {name:"Chest-Supported DB Row (Elbows Flared)",target:"3 sets \u2022 12 reps \u2022 1s up / 3s down \u2022 both arms at once, elbows flared, pull to upper back, 1s squeeze",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"30",loadLabel:"per DB"},
+ {name:"DB Lateral Raise",target:"3 sets \u2022 12-15 reps \u2022 1s up / 3s down \u2022 lead with elbows",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"17.5",loadLabel:"per DB"},
+ {name:"Slow DB Wrist Curl",target:"2 sets \u2022 15 reps \u2022 1s up / 4s down \u2022 both arms at once, forearms on bench, elbow-friendly",rest:45,defaultTempo:4,defaultUp:1,defaultHold:1,sets:2,defaultWeight:"12.5",loadLabel:"per DB"}
 ],
 "Lower":[
- {name:"Romanian Deadlift",target:"4 sets \u2022 10-12 reps \u2022 1s up / 4s down \u2022 hamstring stretch, 4s lowering",rest:90,defaultTempo:4,defaultUp:1,defaultHold:1,sets:4,defaultWeight:"105"},
- {name:"DB Hip Thrust",target:"3 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 2s squeeze at the top",rest:90,defaultTempo:3,defaultUp:1,defaultHold:2,sets:3,defaultWeight:"52.5",loadLabel:"total"},
- {name:"DB Reverse Lunge",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 per leg, DB in each hand (log total)",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"40"},
- {name:"Standing DB Calf Raise",target:"2 sets \u2022 20 reps \u2022 up 1 / hold 2 / down 2 / hold 2 \u2022 single 40 lb DB, set 1 left hand, set 2 right hand",rest:60,defaultTempo:2,defaultUp:1,defaultHold:2,sets:2,defaultWeight:"40",loadLabel:"per arm"}
+ {name:"Romanian Deadlift",target:"4 sets \u2022 10 reps \u2022 1s up / 4s down \u2022 hamstring stretch, 4s lowering",rest:90,defaultTempo:4,defaultUp:1,defaultHold:1,sets:4,defaultWeight:"52.5",loadLabel:"per DB"},
+ {name:"DB Hip Thrust",target:"3 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 2s squeeze at the top \u2022 single DB",rest:90,defaultTempo:3,defaultUp:1,defaultHold:2,sets:3,defaultWeight:"52.5",loadLabel:"single DB"},
+ {name:"DB Sumo Squat (Single DB)",target:"3 sets \u2022 12-15 reps \u2022 1s up / 3s down \u2022 wide stance, toes out, one DB held by the head between the legs",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"52.5",loadLabel:"single DB"},
+ {name:"Standing DB Calf Raise",target:"2 sets \u2022 20 reps per side \u2022 up 1 / hold 2 / down 2 / hold 2 \u2022 one leg at a time, single 45 lb DB, set 1 left, set 2 right",rest:60,defaultTempo:2,defaultUp:1,defaultHold:2,sets:2,defaultWeight:"45",loadLabel:"single DB"}
 ]
 
 };
@@ -1899,6 +1903,78 @@ const CHINUP_TEST={name:"Pre-Workout Fresh Chin-Up Test",target:"Monday test \u2
 const SHOW_MONDAY_CHINUP_TEST=false;
 function isMonday(dateStr){return new Date(dateStr+"T12:00:00").getDay()===1}
 function mondayChinUpInjected(dateStr){return SHOW_MONDAY_CHINUP_TEST && isMonday(dateStr||today())}
+/* ===== v3.48 per-DB migration =====
+   Every dumbbell weight is the weight of ONE dumbbell. Two-DB lifts that were logged as the combined total
+   are halved once. Logs before PER_DB_CUTOVER were already entered per DB (the switch to totals happened the
+   week of Aug 24, 2026: lateral raise 17.5 -> 35, shoulder press 40 -> 80, incline 50 -> 100), so they are left alone.
+   Each converted set keeps origTotalWt and gets perDb:true. settings.perDbRev marks the dataset as converted, so
+   a reload, restore or import never halves twice. An imported/restored backup without the marker is converted once.
+   A copy of the raw data from just before the conversion is kept in localStorage under PER_DB_SNAPSHOT_KEY
+   (a separate browser key, not part of the backup file). */
+const PER_DB_REV=1;
+const PER_DB_CUTOVER="2026-08-24";
+const PER_DB_SNAPSHOT_KEY="recompCoach_prePerDb";
+const PER_DB_HALVE_NAMES=new Set([
+ "Flat DB Bench Press","Incline DB Bench Press","Seated DB Shoulder Press","DB Shoulder Press","DB Overhead Press",
+ "DB Lateral Raise","DB Rear Delt Fly","DB Chest Fly","Neutral-Grip Close DB Press",
+ "Chest-Supported DB Row","Chest Supported DB Row","Incline Bench DB Row",
+ "DB Hammer Curl","Standing DB Hammer Curl","DB Bicep Curl","Incline DB Curl","DB Shrugs","DB Farmers Carry",
+ "Romanian Deadlift","DB Romanian Deadlift","Heel-Elevated DB Squat (DBs at Sides)","DB Bulgarian Split Squat","DB Reverse Lunge","DB Step Up"
+]);
+function perDbClassName(name){
+  return String(name||"").replace(/\s*\u2193\d+s/g,"").replace(/\s*\u2022.*$/,"").trim();
+}
+function perDbHalf(v){
+  const n=numeric(v); if(n===null||n<=0) return null;
+  return String(Math.round(n/2*100)/100);
+}
+function applyPerDbMigration(d){
+  d.settings=d.settings||{};
+  if(Number(d.settings.perDbRev)>=PER_DB_REV) return null;
+  let sets=0, templates=0;
+  (d.workouts||[]).forEach(w=>{
+    if(!w||!w.date||w.date<PER_DB_CUTOVER||!Array.isArray(w.ex)) return;
+    w.ex.forEach(e=>{
+      if(!e||!Array.isArray(e.sets)||!PER_DB_HALVE_NAMES.has(perDbClassName(e.name))) return;
+      e.sets.forEach(st=>{
+        if(!st||st.perDb) return;
+        const key=st.weight!==undefined?"weight":(st.w!==undefined?"w":null); if(!key) return;
+        const h=perDbHalf(st[key]); if(h===null) return;
+        st.origTotalWt=st[key]; st[key]=h; st.perDb=true; sets++;
+      });
+    });
+  });
+  storedProgramMaps(d).forEach(map=>Object.keys(map).forEach(day=>{
+    if(!Array.isArray(map[day])) return;
+    map[day].forEach(item=>{
+      if(!item||typeof item!=="object"||item.perDb||!PER_DB_HALVE_NAMES.has(perDbClassName(item.name))) return;
+      const h=perDbHalf(item.defaultWeight); if(h===null) return;
+      item.origTotalWt=item.defaultWeight; item.defaultWeight=h; item.perDb=true;
+      if(item.loadLabel==="total"||item.loadLabel==="per arm") item.loadLabel="per DB";
+      templates++;
+    });
+  }));
+  const sp=d.settings.progression&&d.settings.progression.special;
+  if(sp&&typeof sp==="object") Object.values(sp).forEach(rule=>{
+    if(!rule||typeof rule!=="object") return;
+    if(rule.capPerDb==null&&numeric(rule.capTotal)!==null) rule.capPerDb=numeric(rule.capTotal)/2;
+    if(rule.stepPerDb==null&&numeric(rule.stepTotal)!==null) rule.stepPerDb=numeric(rule.stepTotal)/2;
+    if(rule.elbowDeload==="If the right elbow goes above 2, drop 20 total.") rule.elbowDeload="If the right elbow goes above 2, drop 10 per DB.";
+  });
+  d.settings.perDbRev=PER_DB_REV;
+  d.settings.perDbMigratedOn=(typeof today==="function")?today():"";
+  return {sets,templates};
+}
+/* Runs on load, after a Drive restore and after a file import. Saves locally only (no auto-upload). */
+function migratePerDb(){
+  const raw=localStorage.getItem(STORE_KEY);
+  const d=data();
+  if(Number((d.settings||{}).perDbRev)>=PER_DB_REV) return null;
+  if(raw && (d.workouts||[]).length){ try{ localStorage.setItem(PER_DB_SNAPSHOT_KEY, raw); }catch(e){ console.warn("per-DB snapshot not saved (storage full); originals stay on each set as origTotalWt", e); } }
+  const r=applyPerDbMigration(d);
+  localStorage.setItem(STORE_KEY, JSON.stringify(d));
+  return r;
+}
 /* Built-in defaults live in `workouts`. A copy may also be saved under
    settings.programWorkouts, settings.workouts, or programWorkouts. */
 const PREVIOUS_TEMPLATE_NAMES={
@@ -1907,15 +1983,18 @@ const PREVIOUS_TEMPLATE_NAMES={
     ["Flat DB Bench Press","Incline DB Bench Press","DB Lateral Raise","DB Kickback"]
   ],
   Pull:[
-    ["Neutral-Grip V-Handle Pulldown","Chest-Supported DB Row","DB Rear Delt Fly","DB Hammer Curl","Slow DB Wrist Curl"]
+    ["Neutral-Grip V-Handle Pulldown","Chest-Supported DB Row","DB Rear Delt Fly","DB Hammer Curl","Slow DB Wrist Curl"],
+    ["One-Arm DB Row (Neutral)","Chest-Supported DB Row","DB Rear Delt Fly","DB Hammer Curl","Slow DB Wrist Curl"]
   ],
   Legs:[
-    ["Goblet Squat","DB Bulgarian Split Squat","Standing DB Calf Raise","DB-on-Chest Floor Crunch"]
+    ["Goblet Squat","DB Bulgarian Split Squat","Standing DB Calf Raise","DB-on-Chest Floor Crunch"],
+    ["Heel-Elevated DB Squat (DBs at Sides)","DB Bulgarian Split Squat","Standing DB Calf Raise","DB-on-Chest Floor Crunch"]
   ],
   Upper:[
     ["Seated DB Shoulder Press","Neutral-Grip V-Handle Pulldown","Incline DB Bench Press","DB Chest Fly","Slow DB Wrist Curl"],
     ["Seated DB Shoulder Press","Neutral-Grip Close DB Press","One-Arm DB Row (Neutral)","DB Chest Fly","Slow DB Wrist Curl"],
-    ["Seated DB Shoulder Press","Neutral-Grip Close DB Press","One-Arm DB Row (Neutral)","DB Lateral Raise","Slow DB Wrist Curl"]
+    ["Seated DB Shoulder Press","Neutral-Grip Close DB Press","One-Arm DB Row (Neutral)","DB Lateral Raise","Slow DB Wrist Curl"],
+    ["Seated DB Shoulder Press","DB Kickback","One-Arm DB Row (Neutral)","DB Lateral Raise","Slow DB Wrist Curl"]
   ],
   Lower:[
     ["Romanian Deadlift","DB Hip Thrust","DB Reverse Lunge","Standing DB Calf Raise"]
@@ -1943,7 +2022,7 @@ function templateNamesMatch(a,b){
 function migrateProgramTemplates(){
   const d=data();
   d.settings=d.settings||{};
-  if(d.settings.programMigratedV336) return false;
+  if(d.settings.programMigratedV348) return false;
   const maps=storedProgramMaps(d);
   if(!maps.length) return false;
   let changed=false;
@@ -1957,9 +2036,8 @@ function migrateProgramTemplates(){
       }
     });
   });
-  d.settings.programMigratedV336=true;
+  d.settings.programMigratedV348=true;
   localStorage.setItem(STORE_KEY, JSON.stringify(d));
-  try{ triggerAutoSync(); }catch(e){}
   return changed;
 }
 /* One-time: clear a stored 4-set override so DB Hip Thrust uses the 3-set prescription. */
@@ -2023,19 +2101,26 @@ function exercisesFor(type,dateStr){
 /* Editable progression rules (stored in settings, synced with backup) */
 function progressionRules(){
   const d=data();
-  const def={repCeiling:10,holds:{"Cable Triceps Pushdown":"Hold weight (elbows). Slower lowering only.","Overhead Cable Triceps Extension":"Hold at 44, 4s lowering. Next step is a 4th set, not more weight."},dbSteps:"5,10,15,17.5,20,22.5,25,30,35,40,45,50,52.5",cableSteps:"8,20,32,44,56,68,80,85,90,95,100,105,110,115,120,125,130,135,140",special:{"Heel-Elevated DB Squat (DBs at Sides)":{capTotal:105,stepTotal:10,atCap:"At the cap, go to 12–15 reps, then a longer pause.",elbowDeload:"If the right elbow goes above 2, drop 20 total."}}};
+  const def={repCeiling:10,holds:{"Cable Triceps Pushdown":"Hold weight (elbows). Slower lowering only.","Overhead Cable Triceps Extension":"Hold at 44, 4s lowering. Next step is a 4th set, not more weight."},dbSteps:"5,10,15,17.5,20,22.5,25,30,35,40,45,50,52.5",cableSteps:"8,20,32,44,56,68,80,85,90,95,100,105,110,115,120,125,130,135,140",special:{"Heel-Elevated DB Squat (DBs at Sides)":{capPerDb:52.5,stepPerDb:5,atCap:"At the cap, go to 12–15 reps, then a longer pause.",elbowDeload:"If the right elbow goes above 2, drop 10 per DB."}}};
   return Object.assign(def,d.settings.progression||{});
 }
 function nextStep(cur,steps){const arr=String(steps).split(",").map(Number).filter(Number.isFinite).sort((a,b)=>a-b);return arr.find(x=>x>cur)??null}
 
-/* Display-only load label: "per arm" | "total". Does NOT change progression math.
-   Flip any lift by setting loadLabel:"per arm"|"total" on the exercise object. */
-function exerciseLoadLabel(exDef, base){
+/* v3.48 load label: every dumbbell weight is ONE dumbbell.
+   "per DB" = one DB in each hand (or one arm at a time), "single DB" = one DB for the whole lift,
+   "machine" = cable/machine stack, "BW" = bodyweight. Old stored labels "per arm"/"total" are mapped. */
+function exerciseLoadKind(exDef, base){
   const b = base || (exDef ? baseExerciseName(exDef.name||"") : "");
-  if(exDef && (exDef.loadLabel==="per arm" || exDef.loadLabel==="total")) return exDef.loadLabel;
-  if(exDef && exDef.perArm) return "per arm";
-  if(/One-Arm|Single-Arm|Wrist Curl|Kickback|Calf Raise/i.test(b)) return "per arm";
-  return "total";
+  if(b==="Pre-Workout Fresh Chin-Up Test" || (exDef && exDef.defaultWeight==="BW")) return "bw";
+  if(/Cable|Machine|Pulldown|Pec Deck/i.test(b)) return "machine";
+  if(exDef && exDef.loadLabel==="single DB") return "single";
+  if(exDef && exDef.loadLabel==="per DB") return "perdb";
+  if(/Goblet|Hip Thrust|Glute Bridge|Two-Hand|Floor Crunch|Calf Raise|Sumo|Single DB/i.test(b)) return "single";
+  return "perdb";
+}
+function exerciseLoadLabel(exDef, base){
+  const k=exerciseLoadKind(exDef, base);
+  return k==="perdb"?"per DB":k==="single"?"single DB":k==="machine"?"machine":"BW";
 }
 /* Bench setup from current app evidence only. Numeric positions never invented.
    Historical local copies only confirm Position 3/5/2 on Incline Press / Shoulder Press / Chest Fly.
@@ -2051,7 +2136,8 @@ const BENCH_SETUP = {
   "One-Arm DB Row (Neutral)": {position:"flat", usage:"braced with one hand and one knee", evidence:"Robert Nov 9, 2026"},
   "Chest-Supported DB Row": {position:"Bench Position 3", usage:"chest-supported (face down), both arms", evidence:"Robert Nov 9, 2026"},
   "DB Rear Delt Fly": {position:"30-45\u00B0", usage:"chest-supported, 1-2s pause", evidence:"trainer cue Nov 24, 2026"},
-  "Slow DB Wrist Curl": {position:"flat", usage:"forearm braced, one arm at a time", evidence:"Robert Nov 9, 2026"},
+  "Slow DB Wrist Curl": {position:"flat", usage:"forearms braced, both arms at once", evidence:"trainer Dec 8, 2026 (was one arm at a time)"},
+  "Chest-Supported DB Row (Elbows Flared)": {position:"Bench Position 3", usage:"chest-supported (face down), both arms, elbows flared", evidence:"same setup as Chest-Supported DB Row"},
   "DB Bulgarian Split Squat": {position:"flat", usage:"rear foot on bench, DB in each hand", evidence:"Robert Nov 9, 2026"}
 };
 function benchSetupFor(exDef){
@@ -2125,8 +2211,9 @@ function sessionIsClean(sess, targetW, effectiveSets, ceil){
   return sess.sets.every(s=>numeric(s.weight??s.w)===targetW && numeric(s.reps??s.r)>=ceil);
 }
 function isSingleDbExercise(exDef, base){
-  return isPerArmExercise(exDef, base) || /Goblet|Hip Thrust|Glute Bridge|Two-Hand|Floor Crunch|Calf Raise/i.test(base);
+  return exerciseLoadKind(exDef, base)==="single";
 }
+/* v3.48: "two-DB" lifts are now logged per DB (one dumbbell), never as the total. */
 function isTwoDbTotalExercise(exDef, base){
   if(/Cable|Machine|Pulldown/i.test(base)) return false;
   if(isSingleDbExercise(exDef, base)) return false;
@@ -2139,21 +2226,26 @@ function isHeelElevatedDbSquat(base){
 function heelElevatedSquatRule(r){
   const special=(r && r.special) || {};
   const rule=special["Heel-Elevated DB Squat (DBs at Sides)"] || special["Heel-Elevated DB Squat"];
-  return Object.assign({capTotal:105, stepTotal:10, atCap:"At the cap, go to 12–15 reps, then a longer pause.", elbowDeload:"If the right elbow goes above 2, drop 20 total."}, rule||{});
+  const out=Object.assign({capPerDb:52.5, stepPerDb:5, atCap:"At the cap, go to 12–15 reps, then a longer pause.", elbowDeload:"If the right elbow goes above 2, drop 10 per DB."}, rule||{});
+  // A stored pre-v3.48 rule (totals only) is read as per DB.
+  if(rule && rule.capPerDb==null && numeric(rule.capTotal)!==null) out.capPerDb=numeric(rule.capTotal)/2;
+  if(rule && rule.stepPerDb==null && numeric(rule.stepTotal)!==null) out.stepPerDb=numeric(rule.stepTotal)/2;
+  if(rule && rule.elbowDeload==="If the right elbow goes above 2, drop 20 total.") out.elbowDeload="If the right elbow goes above 2, drop 10 per DB.";
+  return out;
 }
 function heelElevatedNote(base, r){
   if(!isHeelElevatedDbSquat(base)) return "";
   const rule=heelElevatedSquatRule(r||progressionRules());
   return rule.elbowDeload ? " • "+rule.elbowDeload : "";
 }
-/** Never suggest past 52.5 lb single / 105 lb total for dumbbell lifts. */
+/** Never suggest past 52.5 lb per DB (the heaviest dumbbell). All DB weights are per DB. */
 function nextWeightForExercise(base, w, exDef){
   if(w===null) return {nextW:null, capped:false, capW:null, isSingle:false, isTwoDb:false, isCable:false};
   const r=progressionRules();
   if(isHeelElevatedDbSquat(base)){
     const rule=heelElevatedSquatRule(r);
-    const capW=Number(rule.capTotal)||105;
-    const step=Number(rule.stepTotal)||10;
+    const capW=Number(rule.capPerDb)||52.5;
+    const step=Number(rule.stepPerDb)||5;
     if(w >= capW - 1e-9) return {nextW:null, capped:true, capW, isSingle:false, isTwoDb:true, isCable:false};
     let nextW=w+step;
     if(nextW > capW + 1e-9) nextW=capW;
@@ -2162,7 +2254,7 @@ function nextWeightForExercise(base, w, exDef){
   const isCable=/Cable|Machine|Pulldown/i.test(base);
   const isSingle=isSingleDbExercise(exDef, base);
   const isTwoDb=!isCable && !isSingle && isTwoDbTotalExercise(exDef, base);
-  const DB_SINGLE_CAP=52.5, DB_TOTAL_CAP=105;
+  const DB_SINGLE_CAP=52.5, DB_TOTAL_CAP=52.5; // per DB since v3.48
   let nextW=null, capped=false, capW=null;
   if(isCable){
     nextW=nextStep(w, r.cableSteps);
@@ -2178,8 +2270,7 @@ function nextWeightForExercise(base, w, exDef){
     capW=DB_TOTAL_CAP;
     if(w >= DB_TOTAL_CAP - 1e-9){ capped=true; nextW=null; }
     else {
-      const n=nextStep(w/2, r.dbSteps);
-      nextW = n===null ? null : n*2;
+      nextW=nextStep(w, r.dbSteps);
       if(nextW!==null && nextW > DB_TOTAL_CAP + 1e-9) nextW=DB_TOTAL_CAP;
       if(nextW!==null && nextW <= w + 1e-9){ nextW=null; capped=true; }
     }
@@ -2200,7 +2291,7 @@ function exerciseRepCeiling(exDef, base){
   return r.repCeiling;
 }
 /* New program loads apply to sessions on or after this date until the first log under the prescription. */
-const PRESCRIPTION_EFFECTIVE_DATE="2026-11-24";
+const PRESCRIPTION_EFFECTIVE_DATE="2026-12-08"; // v3.48 Mind Pump templates (per DB)
 function prescribedWeight(ex){
   if(!ex) return null;
   const w=ex.defaultWeight;
@@ -2230,7 +2321,7 @@ function targetText(exName,prevSets,curDate,exDef,type){
   if(r.holds[base]) return "\uD83D\uDD12 "+r.holds[base];
   if(shouldUsePrescribedLoad(exDef||{name:exName}, type, before)){
     const dw=prescribedWeight(exDef);
-    const unit=exerciseLoadLabel(exDef, base)==="per arm"?" per arm":"";
+    const unit=" "+exerciseLoadLabel(exDef, base);
     const effectiveSets = exDef ? getExerciseSetCount(exDef) : 3;
     const ceil = exerciseRepCeiling(exDef, base);
     const goalStr = Array(effectiveSets).fill(ceil).join("/");
@@ -2267,9 +2358,9 @@ function targetText(exName,prevSets,curDate,exDef,type){
         const capLabel = step.capW!=null ? step.capW : w;
         if(isHeelElevatedDbSquat(base)){
           const rule=heelElevatedSquatRule(r);
-          return "\u2B06\uFE0F Target: max load ("+capLabel+" lb total cap) — "+(rule.atCap||"go to 12–15 reps, then a longer pause.")+heelElevatedNote(base,r);
+          return "\u2B06\uFE0F Target: max load ("+capLabel+" lb per DB cap) — "+(rule.atCap||"go to 12–15 reps, then a longer pause.")+heelElevatedNote(base,r);
         }
-        return "\u2B06\uFE0F Target: max DB weight ("+capLabel+" lb cap) — add reps or slower tempo";
+        return "\u2B06\uFE0F Target: max DB weight ("+capLabel+" lb per DB cap) — add reps or slower tempo";
       }
       if(step.nextW!=null) return "\u2B06\uFE0F Target: move up to "+step.nextW+heelElevatedNote(base,r);
       return "\u2B06\uFE0F Target: top of available weights, add reps/tempo";
@@ -2472,7 +2563,7 @@ function renderWorkout(){
     </div>
   </div>
   <div class="sets">
-  <div class="setrow"><span>Set</span><span>${loadLbl==="per arm"?"Wt/arm":"Weight"}</span><span>Reps</span><span>Tempo</span><span>Up</span><span>Hold</span><span>Done</span></div>
+  <div class="setrow"><span>Set</span><span>${loadLbl==="per DB"?"Wt/DB":loadLbl==="single DB"?"1 DB":"Weight"}</span><span>Reps</span><span>Tempo</span><span>Up</span><span>Hold</span><span>Done</span></div>
   ${Array.from({length:effectiveSets},(_,idx)=>{
     const n=idx+1;
     const p=prevSets[idx]||{};
@@ -2490,7 +2581,7 @@ function renderWorkout(){
     const specificRest=(ex.setRests&&ex.setRests[idx]!==undefined)?ex.setRests[idx]:ex.rest;
     return `<div class="setrow">
       <input value="${setLabel}" disabled style="text-align:center;padding:10px 2px;font-size:10px">
-      <input id="w_${i}_${n}" type="text" value="${pw}" placeholder="${loadLbl==='per arm'?'lb per arm':'lb total/BW'}" oninput="checkPR(${i},'${ex.name}'); autoSaveWorkoutDraft()">
+      <input id="w_${i}_${n}" type="text" value="${pw}" placeholder="${loadLbl==='per DB'?'lb per DB':loadLbl==='single DB'?'lb (one DB)':'lb/BW'}" oninput="checkPR(${i},'${ex.name}'); autoSaveWorkoutDraft()">
       <input id="r_${i}_${n}" type="number" value="${pr}" placeholder="${prPh}" data-pre="${preR}" class="${preR?'prefill':''}" oninput="this.dataset.pre='';this.classList.remove('prefill');checkPR(${i},'${ex.name}'); autoSaveWorkoutDraft()">
       <input id="t_${i}_${n}" type="number" step="1" value="${pt}" placeholder="down" style="text-align:center" oninput="autoSaveWorkoutDraft()">
       <input id="u_${i}_${n}" type="number" step="1" value="${pu}" placeholder="up" style="text-align:center" oninput="autoSaveWorkoutDraft()">
@@ -2714,7 +2805,7 @@ function renderOneRM(){
   const rows=catalog.map(rec=>{
     const stats=exercise1RMStats(rec.ex.name, d.workouts);
     const unit=exerciseLoadLabel(rec.ex, rec.base);
-    const perArm=unit==="per arm";
+    const perArm=unit==="per DB";
     const isBW=rec.base==="Pre-Workout Fresh Chin-Up Test";
     let prText="--", setText="No sets logged yet", latestText="", fresh=false, sortKey=0;
     if(isBW){
@@ -2806,7 +2897,9 @@ function updateWaistAverage(){
 function autoSaveWorkoutDraft(){
   const d=data(), type=workType.value, curDate=val("workDate")||today();
   let totalTonnage = 0;
-  const ex=exercisesFor(type,curDate).map((e,i)=>{
+  const _oldRec=(d.workouts||[]).find(w=>w.date===curDate && w.type===type)||null;
+  const _cardList=exercisesFor(type,curDate);
+  const ex=_cardList.map((e,i)=>{
     const setCount = getExerciseSetCount(e);
     const sets = [];
     for(let idx=0; idx < setCount; idx++){
@@ -2817,7 +2910,10 @@ function autoSaveWorkoutDraft(){
       const rEl=document.getElementById(`r_${i}_${n}`);
       if (w && nr !== null && !(rEl && rEl.dataset.pre==="1")) {
         if(nw !== null) totalTonnage += (nw * nr);
-        sets.push({weight:w, reps:r, tempo:t, up:u, hold:h});
+        const ns={weight:w, reps:r, tempo:t, up:u, hold:h};
+        const oldS=(_oldRec&&Array.isArray(_oldRec.ex))?((_oldRec.ex.find(x=>baseExerciseName(x.name)===baseExerciseName(e.name))||{}).sets||[])[idx]:null;
+        if(oldS && oldS.perDb && String(oldS.weight??oldS.w)===String(w)){ ns.perDb=true; if(oldS.origTotalWt!==undefined) ns.origTotalWt=oldS.origTotalWt; }
+        sets.push(ns);
       }
     }
     const item={name:e.name, sets};
@@ -2825,6 +2921,11 @@ function autoSaveWorkoutDraft(){
     if(exElbow!==null) item.elbow=exElbow;
     return item;
   }).filter(e=>e.sets.length || e.elbow!==undefined);
+  // v3.48: never drop logged exercises that are not on today's card (e.g. lifts from an older template).
+  if(_oldRec && Array.isArray(_oldRec.ex)){
+    const onCard=new Set(_cardList.map(e=>baseExerciseName(e.name)));
+    _oldRec.ex.forEach(o=>{ if(o && !onCard.has(baseExerciseName(o.name))) ex.push(o); });
+  }
   const existingIdx = d.workouts.findIndex(w=>w.date===curDate && w.type===type);
   const notes=val("workNotes");
   const elbowStart=getElbowRating("elbowStartChips");
@@ -4568,7 +4669,7 @@ function importDataFromFile(){
       seedCheckInBaselines();
       seedChinUpTestSession();
       persistBodyWeightNormalization();
-      migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
       loadBodyForDate();
       renderAll(); loadJournalForDate(); renderTemplateManager();
       alert("Backup loaded into the app.");
@@ -4867,7 +4968,7 @@ lastKnownToday=today();
 seedChinUpTestSession();
 seedCheckInBaselines();
 persistBodyWeightNormalization();
-migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
 loadBodyForDate();
 setTimeout(()=>{pullZeppSteps(true);showZeppInfo();},800);
 renderWorkout();
