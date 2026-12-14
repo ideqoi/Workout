@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Bob's Tracker"/>
 <meta name="theme-color" content="#070b12"/>
-<title>Bob's Corner v3.51</title>
+<title>Bob's Corner v3.52</title>
 <style>
 :root{
   --bg:#070b12;--panel:#111827;--panel2:#0b1220;--soft:#1f2937;--line:#2f3a4c;
@@ -61,6 +61,7 @@ input.prefill{color:var(--muted,#888);font-style:italic}
 .sets{padding:10px}
 .setrow{display:grid;grid-template-columns:0.8fr 1.1fr 0.9fr 0.7fr 0.7fr 0.7fr 0.55fr;gap:5px;align-items:end;margin-bottom:7px}
 .setrow span{font-size:11px;color:var(--muted);padding-bottom:8px;text-align:center}
+.setrow.timed{grid-template-columns:0.8fr 1.1fr 1.1fr 0.55fr}.setrow.timed .tfield{display:none}
 .done{background:#064e3b!important;color:#bbf7d0!important;border:1px solid #15803d!important}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{color:var(--blue)}
 .hidden{display:none}.tiny{font-size:12px;color:var(--muted);line-height:1.35}
@@ -228,7 +229,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   <div class="header-top">
     <div>
       <h1>Bob's Corner &#x1F9EA;</h1>
-      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.51</div>
+      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.52</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span id="syncStatusBadge" class="sync-indicator synced">&#x2601;&#xFE0F; Synced</span>
@@ -806,7 +807,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     <div class="card">
     <details>
     <summary style="cursor:pointer"><h2 style="display:inline">Version 3.17 Changelog</h2> <span class="versionchip">Bob's Corner</span></summary>
-    <div class="tiny"><b>Dec 14, 2026 &mdash; v3.51 Train card cleanup + per-exercise rest:</b> (1) Removed the green "Target" line and the purple "Est. 1RM" line from the exercise card (progression, PR and Progress-tab calculations are unchanged). (2) The "Last Log" line is now a clean "Last time (Mon D)" block: one line per set from the most recent earlier log, weight per DB, no tempo marks. (3) The rest timer button shows each exercise's rest as m:ss (180s for heavy compounds, 120s, 90s for accessories; all other exercises unchanged), and a trainer plan can set it with an optional whole-number "rest" (0&ndash;900 seconds) per exercise; the Plan line shows "rest m:ss" when the plan sets one. No logged data was changed.</div>
+    <div class="tiny"><b>Dec 14, 2026 &mdash; v3.52 DB Farmer's Carry (timed):</b> New timed exercise "DB Farmer's Carry" on Fri Lower, after Standing DB Calf Raise (two dumbbells, weight per DB, 3 sets, default rest 1:30). Each set is logged in seconds in the existing reps slot and shown as "35 lb &times; 40 s" on the card, in Last time and in History; tempo, up and hold don't apply and are hidden. Timed sets are left out of Est. 1RM, rep PRs and volume (the 1RM tab shows the best weight and time instead) and still count as completed sets and workouts. It has the usual per-exercise elbow rating. Trainer plans accept the name, with "reps" as seconds ("30-40s", "40s", "40 s", or a plain number read as seconds); a straight apostrophe is now allowed in plan exercise names. A stored Fri Lower template that still matches a previous default gets the new exercise; a custom stored list gets it added after the calf raise and nothing is removed. No logged data was changed.<br>&bull; <b>Dec 14, 2026 &mdash; v3.51 Train card cleanup + per-exercise rest:</b> (1) Removed the green "Target" line and the purple "Est. 1RM" line from the exercise card (progression, PR and Progress-tab calculations are unchanged). (2) The "Last Log" line is now a clean "Last time (Mon D)" block: one line per set from the most recent earlier log, weight per DB, no tempo marks. (3) The rest timer button shows each exercise's rest as m:ss (180s for heavy compounds, 120s, 90s for accessories; all other exercises unchanged), and a trainer plan can set it with an optional whole-number "rest" (0&ndash;900 seconds) per exercise; the Plan line shows "rest m:ss" when the plan sets one. No logged data was changed.</div>
     <div class="tiny" style="margin-top:6px"><b>Dec 11, 2026 — v3.50 Sat&ndash;Fri line + workout plans:</b> (1) The orange Sat&ndash;Fri line on the Cut graph now starts at the cut start weight on the cut start Friday, then shows one point per Sat&ndash;Fri week on that week's Friday (the average of that week's weigh-ins). The current week has one point (week-to-date average) on its latest weigh-in day that moves with each weigh-in and locks in as the week's final average once Friday's weigh-in is logged. No per-day dots; skipped days are never filled in. Daily weights, the rolling 7-day average, the goal pace line, Pace vs goal and the Sat&ndash;Fri stats/table are unchanged. (2) Train tab: "Import workout plan" takes the trainer's next-day plan as JSON (paste or file). The plan shows as targets on that date's workout (session note, planned weight per DB, sets &times; reps, tempo, pause, note) and prefills the weight only. It is stored by date in settings (Drive / file backup) and is never counted as a logged set, workout, volume or streak until you enter reps. Re-importing a date replaces its plan; "Clear plan" removes it.<br>&bull; <b>Dec 10, 2026 — v3.49 Pace vs goal:</b> The Cut tab has a "Pace vs goal" card: a goal line from the cut start weight dropping 1 lb/week, compared with the latest rolling 7-day average (ahead / behind / on pace within &plusmn;0.2 lb), plus a projected date for reaching the pace goal weight from the slope of the rolling average since the cut start. The goal line is drawn dashed (purple) on the Cut weight graph. Pace goal weight and goal pace are editable in Phase Setup. Sat&ndash;Fri averages, the weekly table, lost cards, targets and steps are unchanged.<br>&bull; <b>Dec 4, 2026 — 1 lb/week cut targets:</b> From Dec 4, 2026 the fixed daily targets are 2,300 kcal, 185 g protein, 65 g fat, and 244 g carbs (remainder). Devices still on the previous 2,400 / 269 defaults are updated on load; custom values are left alone. The cut start date stays Dec 4, 2026.<br>&bull; <b>Dec 4, 2026 — Phone steps only:</b> Official daily steps are the phone Health Connect total (the highest phone row for that day, never a sum, and never the Zepp watch row). A day with only a watch reading shows no official count, unless a standalone manual steps entry exists. Stored watch rows and past backup values are left as they are.<br>&bull; <b>Dec 4, 2026 — Cut targets:</b> From Dec 4, 2026 the daily targets are fixed at 2,400 kcal, 185 g protein, 65 g fat, and 269 g carbs (remainder). They are editable in Phase Setup. Protein is no longer tied to that morning's weigh-in. Days before Dec 4 keep the old calorie steps and weigh-in protein. Logged food and Total Carbs math are unchanged.<br>&bull; <b>Dec 1, 2026 — Elbow tracking:</b> Workout logs now have optional 0–10 elbow ratings at the start, after each exercise, and at the end (tap a number, tap again to clear). An older session that only has the single <code>elbow</code> field still shows it as the end rating. Start to end is shown on the workout and in History. Existing data and backup keys are unchanged.<br>&bull; <b>Nov 30, 2026 — Waist hidden in History:</b> The History table under More no longer shows a Waist column. Goal Waist is hidden in Phase Setup but still stored. Existing waist history stays in the backup.<br>&bull; <b>Nov 30, 2026 — Waist retired:</b> Waist is hidden on Monthly Check-In, Progress, and Home. Existing waist history stays in the backup and is not deleted or stripped on save or sync. Import Check-In JSON still works and silently ignores a <code>waist</code> key if one is present.<br>&bull; <b>Nov 29, 2026 — Food Vault:</b> The Food tab now has a searchable Food Vault (49 baked foods from Bob's Macro Vault plus pantry staples). Tap a food to scale it by its own serving and add it to today's journal. You can add, edit, or delete library foods. They back up with the existing Drive / file backup as <code>vaultFoods</code>. The standalone Vault app is no longer needed. Quick Add, day templates, and the More-tab JSON import stay.<br>&bull; <b>Nov 29, 2026 — v3.38 layout cleanup:</b> New Home (weigh-in, today's macros vs dated target, steps, both weight averages, workout button). Tabs are Home, Train, Food, Recovery, Check-In, and More. Milestone / phase cards come off Home but can be turned back on in Phase Setup. Duplicate sync/backup buttons merged, All-Dumbbell trial banner removed, Neck hidden on the monthly form (old neck data kept), Daily Steps block removed from Food, Clear All Data requires typing DELETE, changelog collapsed here. Bugs: humeFasted/humePeed no longer write false on daily weigh-ins (existing false values left in place); junk zeppVitals key Date ignored; Snack slot normalized to Snacks. Optional elbow rating (0–10) saved on the workout entry.<br>&bull; <b>Nov 27, 2026 — Reverse diet +75 kcal:</b> From Nov 27, 2026 the daily calorie target is 2,800 kcal, with the added energy all in carbs. Days from Nov 20 through Nov 26 stay at 2,725; days before Nov 20 stay at 2,650. Protein is still that day's weigh-in; fat stays 100 g. Carbs = round((kcal − protein×4 − 100×9) ÷ 4). At 164 lb: 164 P / 100 F / 311 C. Logged food and earlier days' history are unchanged.<br>&bull; <b>Nov 27, 2026 — Thursday kickbacks:</b> Thursday Upper slot 2 is now DB Kickback at 17.5 per arm, 3&times;10–15, using the same name and settings as Monday so the history links up. Neutral-Grip Close DB Press was removed from the Thursday default (it stays in the swap list and its Nov 26 log is kept). A stored Thursday list that still matches the previous official default is migrated; a custom list is left alone.<br>&bull; <b>Nov 25, 2026 — Heel-Elevated DB Squat:</b> Wednesday Legs slot 1 is now Heel-Elevated DB Squat (DBs at Sides): 4&times;10, 80 total, 3s lowering, 1s pause at the bottom, 1s up. Load is the total of both DBs. Cues: heels on a 2.5–5 lb plate, DBs at your sides turned front to back (or stand on plates if they hit the floor), neutral wrists, straps OK. Progression is +10 total after two clean 10/10/10/10 sessions, capped at 105 total; at the cap, go to 12–15 reps, then a longer pause. If the right elbow goes above 2, drop 20 total. Goblet Squat stays in the swap list and keeps its history. A stored Wednesday list that still matches the v3.34 default is migrated; a custom list is left alone.<br>&bull; <b>Nov 24, 2026 — Program load and template update:</b> All five training days get new default loads (totals unless marked per arm), rep ranges, and cues. The auto-injected Monday Chin-Up Test is off until further notice (one flag, <code>SHOW_MONDAY_CHINUP_TEST</code>); the lift, its code path, and past history stay in the app. Tuesday Pull slot 1 is One-Arm DB Row (Neutral) at 40 per arm; the V-handle pulldown stays in the swap list. Thursday Upper replaces DB Chest Fly with DB Lateral Raise (35, 12–20); the fly stays in the swap list. Tuesday and Thursday both use One-Arm DB Row (Neutral) under the same name, with per-day notes and loads (lats vs upper back); history is not renamed. Kickback is 17.5 per arm with a 10–15 rep range (cap 15). Hip thrust is 3 sets (a stored 4-set override is cleared once). New prescribed loads show as the starting target until the first log on or after Nov 24, 2026; older history is left as-is. A stored day template that still matches a previous official default is migrated; a custom list is left alone.<br>&bull; <b>Nov 23, 2026 — Push and Upper template update:</b> Monday Push no longer includes DB Overhead Triceps Extension (Two-Hand) in the default list; the lift stays in the swap list. Push is now Flat DB Bench Press, Incline DB Bench Press • Bench Position 3, DB Lateral Raise, and DB Kickback. Thursday Upper replaces Incline with Neutral-Grip Close DB Press (3 sets, 10–12 reps, load labeled total) right after Seated DB Shoulder Press. Upper is now Seated DB Shoulder Press • Bench Position 5, Neutral-Grip Close DB Press, One-Arm DB Row (Neutral), DB Chest Fly • Bench Position 2, and Slow DB Wrist Curl. Incline stays in Upper’s swap list; Close Press is in the swap list for both Push and Upper. DB Lateral Raise is 12–20 reps (an exception to the 10-rep cap). Kickback is unchanged (per arm, 10→15). A stored Push or Upper template that still matches the old default is migrated to the new one; a custom stored template is left alone. Logged sessions and the backup format are unchanged.<br>&bull; <b>Nov 21, 2026 — Granola bar and Psyllium husk presets:</b> Added a Granola bar button (1 bar = 100 kcal, 1 P, 3 F, 18 C, 1 g fiber; 4 bars scale to 400 / 4 / 12 / 72 / 4). Added Psyllium husk (Nutricost, unflavored) after it: 7 g = 0 kcal, 0 P, 0 F, 7 C (all fiber), 7 g fiber, scaling by gram (14 g = 0 kcal / 14 C / 14 fiber). Calories use the label 0, so logging it does not change the daily kcal total. If a saved pantry list is present, each is added only when missing; logged food is unchanged.<br>&bull; <b>Nov 21, 2026 — Carb step threshold 164.7:</b> <code>CARB_STEP_WEEK_AVG_MAX</code> and the Phase Setup default are 164.7, so the full Sat–Fri average (including trip days) can allow a 0.25 lb weekly gain. A stored v3.30 default of 164.0 is migrated once to 164.7; a later custom value is left alone.<br>&bull; <b>Nov 21, 2026 — Sat–Fri week average:</b> Dashboard adds a This week (Sat–Fri) average next to the rolling 7-day average. It averages only days with a weigh-in, shows the count, last week's average, and the change from last week. The week resets each Saturday. A "Carb step if ≤ …" line uses <code>CARB_STEP_WEEK_AVG_MAX</code> (default 164.0), also editable in Phase Setup. The rolling 7-day average and calorie targets are unchanged.<br>&bull; <b>Nov 20, 2026 — Reverse diet +75 kcal:</b> Daily calories come from a dated schedule (<code>CALORIE_STEPS</code> / <code>kcalForDate</code>). From Nov 20, 2026 the target is 2,725 kcal, with the added energy all in carbs. Protein is still that day's weigh-in; fat stays 100 g. Carbs = round((kcal − protein×4 − 100×9) ÷ 4). At 163 lb: 163 P / 100 F / 293 C. Days before Nov 20 keep the previous step. A future +50–75 kcal change is one added line in <code>CALORIE_STEPS</code>. Logged food is unchanged.<br>&bull; <b>Nov 16, 2026 — Weight decimal fix:</b> Protein is Math.round(that day's weigh-in). The weight field accepts a comma or a dot (166,2 or 166.2) and keeps the decimal. A stored body weight over 400 lb that becomes plausible when divided by 10 (100–400) is repaired on load and import (1662 → 166.2) and that corrected value is what syncs. Example: 166.2 lb → 166 P / 100 F / 272 C.<br>&bull; <b>Nov 15, 2026 — Segmental May 27 baseline:</b> Hume Segmental card now includes an idempotent 2026-05-27 scan (earliest start). Start vs Current defaults to May 27 → latest (Nov 6). A small Start scan selector also offers Aug 1. Existing Aug 1 / Nov 6 seeds and imports are unchanged.<br>&bull; <b>Nov 13, 2026 — Macro targets:</b> Protein target is exactly that day's weigh-in in grams (no 180 g range). Fat target is 100 g on every day. Carbs = round((daily kcal − protein×4 − 100×9) ÷ 4). Calories used the daily target in effect at that time. Example at that target: 164 lb → 164 P / 100 F / 274 C; fallback 165 lb → 165 / 100 / 273.<br>&bull; <b>Nov 13, 2026 — Zero Sugar Creamer preset:</b> Added Zero Sugar Creamer after Creamer: 1 tablespoon (15 ml) = 10 kcal, 0P, 1F, 0C, 0 fiber. Scaling is off 15 ml (30 ml = 20 kcal / 2 g fat). If a saved pantry list is present, it is added only when missing; other entries and logged food are unchanged.<br>&bull; <b>Nov 13, 2026 — Dynamic nutrition targets:</b> Daily calories used the target in effect at that time. Protein floor is that day's morning weigh-in in lb (nearest gram), shown as a range up to 180 g (e.g. 164–180 g). Fat stays 80 g; carbs = round((daily kcal − protein×4 − 80×9) ÷ 4). If no weigh-in that day, the most recent earlier weight is used; if none exist, 165 lb. History and past journal days use that date's weight, never today's. A note shows which weight and date were used.<br>&bull; <b>Nov 13, 2026 — Creamer 15 g:</b> Creamer serving corrected to 1 tbsp (15 g) = 30 kcal, 0P, 5C, 0 fiber, 1F. Gram scaling is off 15 g (30 g = 2 tbsp = 60 kcal). A saved v3.22 Creamer pantry entry is updated in place; logged food history is not changed.<br>&bull; <b>Nov 13, 2026 — Creamer pantry preset:</b> Added Creamer (1 tbsp / 30 g = 30 kcal, 0P, 5C, 0 fiber, 1F) alongside existing pantry staples, with the same gram scaling as Butter. If a saved pantry list is present, Creamer is added only when missing.<br>&bull; <b>Nov 9, 2026 — Bench positions (v3.21):</b> Robert's bench setups applied on Kickback (Pos 3, chest-supported face-down, both arms), Hip Thrust (flat, upper back), One-Arm DB Row (flat, hand+knee brace), Chest-Supported Row (Pos 3, face down), Wrist Curl (flat, forearm braced), Bulgarian Split Squat (flat, rear foot). Kickback stays <b>per arm</b> with per-arm progression (10→15, 52.5 cap); no weight conversion.<br>&bull; <b>Nov 9, 2026 — Bench &amp; Load labels:</b> Every Training card shows bench setup (position + usage) when a bench is used, and an explicit Load label (<b>per arm</b> or <b>total</b>) on the card, weight column, placeholder, and 1RM tab. Flip any lift via optional <code>loadLabel</code> on the exercise object.<br>&bull; <b>Nov 6, 2026 — Hume Segmental:</b> Segmental lean/fat + extra Hume metrics on Body check-in, dedicated Hume Segmental Breakdown card (Start→Current + Diff, arms/legs symmetry, 5-region total lean), idempotent seed for 2026-08-01 &amp; 2026-11-06, and one-paste JSON import for arrays / nested segmental / no-weight entries.<br>&bull; <b>Nov 6, 2026 — Body save safety:</b> Untouched blank inputs never wipe existing Hume/segmental fields; Dashboard/Progress ignore empty-weight body rows.<br>&bull; <b>Nov 6, 2026 — Progression:</b> Target now requires 2 consecutive clean full sessions (all prescribed sets at the same weight hitting the rep ceiling) before suggesting a weight increase; mid-session logging no longer counts as a prior session.<br>&bull; <b>Nov 6, 2026 — Est. 1RM:</b> Epley projected 1RM on every Training card plus a dedicated &#x1F3C6; 1RM tab (all-time PR + latest session, date stamped, per-arm vs total).<br>&bull; <b>Nov 6, 2026 — Body charts:</b> Every Body/Recovery chart shows Start, Current, and signed Diff (with dates). Hume Body Pod BF% and Trainer Visual Est. BF% each get their own chart (never mixed).<br>&bull; <b>Nov 6, 2026 — DB cap:</b> Progression never suggests past 52.5 lb per dumbbell / 105 lb total; at the cap after 2 clean sessions it says add reps or slower tempo.<br>&bull; Calf Raise set-count migration: stale 4-set override cleared so Standing DB Calf Raise defaults to the new 2&times;20 prescription.<br>&bull; Templates "+ Save Current Day" no longer depends on a fragile tab index.<br>&bull; Prior: Monday Pre-Workout Fresh Chin-Up Test; Light Cream 1 Tbsp; DB Chest Fly history aliases; Stable Waist Pacing.</div>
       </details>
   </div>
@@ -1814,7 +1815,8 @@ const workouts={
  {name:"Romanian Deadlift",target:"4 sets \u2022 10 reps \u2022 1s up / 4s down \u2022 hamstring stretch, 4s lowering",rest:90,defaultTempo:4,defaultUp:1,defaultHold:1,sets:4,defaultWeight:"52.5",loadLabel:"per DB"},
  {name:"DB Hip Thrust",target:"3 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 2s squeeze at the top \u2022 single DB",rest:90,defaultTempo:3,defaultUp:1,defaultHold:2,sets:3,defaultWeight:"52.5",loadLabel:"single DB"},
  {name:"DB Sumo Squat (Single DB)",target:"3 sets \u2022 12-15 reps \u2022 1s up / 3s down \u2022 wide stance, toes out, one DB held by the head between the legs",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"52.5",loadLabel:"single DB"},
- {name:"Standing DB Calf Raise",target:"2 sets \u2022 20 reps per side \u2022 up 1 / hold 2 / down 2 / hold 2 \u2022 one leg at a time, single 45 lb DB, set 1 left, set 2 right",rest:60,defaultTempo:2,defaultUp:1,defaultHold:2,sets:2,defaultWeight:"45",loadLabel:"single DB"}
+ {name:"Standing DB Calf Raise",target:"2 sets \u2022 20 reps per side \u2022 up 1 / hold 2 / down 2 / hold 2 \u2022 one leg at a time, single 45 lb DB, set 1 left, set 2 right",rest:60,defaultTempo:2,defaultUp:1,defaultHold:2,sets:2,defaultWeight:"45",loadLabel:"single DB"},
+ {name:"DB Farmer's Carry",target:"3 sets \u2022 30-40 s \u2022 timed carry, one DB in each hand (weight per DB) \u2022 tall posture, ribs down, shoulders packed, controlled steps",rest:90,sets:3,defaultWeight:"35",loadLabel:"per DB"}
 ]
 
 };
@@ -2078,6 +2080,33 @@ function migrateHipThrustSetCount(){
     localStorage.setItem(STORE_KEY, JSON.stringify(d));
     try{ triggerAutoSync(); }catch(e){}
   }
+  return changed;
+}
+/* v3.52: add DB Farmer's Carry to a stored Fri Lower template (the built-in default already has it). One-time, never removes or reorders anything.
+   A stored list that still matches a known default (v3.51 or older) is replaced by the new default; a custom list gets the carry added after Standing DB Calf Raise (or at the end). */
+const LOWER_DEFAULT_V351=["Romanian Deadlift","DB Hip Thrust","DB Sumo Squat (Single DB)","Standing DB Calf Raise"];
+function migrateFarmersCarryV352(){
+  if(!localStorage.getItem(STORE_KEY)) return false;
+  const d=data();
+  d.settings=d.settings||{};
+  if(d.settings.farmersCarryV352) return false;
+  const CARRY="DB Farmer's Carry";
+  const def=(workouts.Lower||[]).find(e=>e.name===CARRY);
+  let changed=false;
+  if(def) storedProgramMaps(d).forEach(map=>{
+    if(!Array.isArray(map.Lower) || !map.Lower.length) return;
+    const names=templateDayNames(map.Lower);
+    if(names.includes(CARRY)) return;
+    if([LOWER_DEFAULT_V351,...PREVIOUS_TEMPLATE_NAMES.Lower].some(k=>templateNamesMatch(names,k))){
+      map.Lower=workouts.Lower.map(e=>Object.assign({},e)); changed=true; return;
+    }
+    const item=(typeof map.Lower[0]==="string")?CARRY:Object.assign({},def);
+    const at=names.indexOf("Standing DB Calf Raise");
+    if(at>=0) map.Lower.splice(at+1,0,item); else map.Lower.push(item);
+    changed=true;
+  });
+  d.settings.farmersCarryV352=true;
+  localStorage.setItem(STORE_KEY, JSON.stringify(d));
   return changed;
 }
 function hydrateProgramDay(list){
@@ -2436,6 +2465,12 @@ function baseExerciseName(name){
   return n;
 }
 
+/* v3.52 timed exercises: sets are logged in seconds, stored in the existing "reps" slot (same data shape, no new fields).
+   Matched by exercise name, so swaps never leak the flag onto another lift. Timed sets are excluded from est. 1RM, rep PRs and volume. */
+const TIMED_EXERCISES=new Set(["DB Farmer's Carry"]);
+function isTimedExercise(name){ return TIMED_EXERCISES.has(baseExerciseName(name)); }
+/* Safe for a single-quoted JS string inside an HTML attribute (onclick="...('NAME')"): JS-escape first, then HTML-escape. */
+function jsq(s){ return planEsc(String(s==null?"":s).replace(/\\/g,"\\\\").replace(/'/g,"\\'")); }
 function getExerciseSetCount(ex){
   if (ex && ex.plan && Number.isInteger(ex.plan.sets) && ex.plan.sets > 0) return Math.max(ex.plan.sets, ex.planLogged || 0);
   const d = data();
@@ -2562,7 +2597,8 @@ function renderWorkout(){
   const prevData=previousExerciseSets(type,ex.name,i);
   const prevSets=prevData.sets;
   const h=exerciseHistory(ex.name,data().workouts);
-  const lastTimeHtml=lastTimeBlock(prevData);
+  const isTimed=isTimedExercise(ex.name);
+  const lastTimeHtml=lastTimeBlock(prevData,isTimed);
   const restSec=effectiveRest(ex);
   const supersetTag = ex.isSuperset ? `<span class="superset-badge">&#x26A1; Superset</span>` : "";
   const effectiveSets = getExerciseSetCount(ex);
@@ -2575,10 +2611,10 @@ function renderWorkout(){
   const div=document.createElement("div");div.className="exercise";
   div.innerHTML=`<div class="exhead">
     <div>
-      <div class="exname">${ex.name} ${supersetTag} <span id="pr_badge_${i}"></span></div>
+      <div class="exname">${planEsc(ex.name)} ${supersetTag} <span id="pr_badge_${i}"></span></div>
       <div class="hint">${ex.target}</div>
       ${ex.plan?planExerciseLine(ex):""}
-      <div class="ex-meta"><span class="ex-meta-pill"><b>Load</b> ${loadLbl}</span>${benchLine?`<span class="ex-meta-pill bench"><b>Bench</b> ${benchLine.replace(/^Bench:\s*/,'')}</span>`:''}</div>
+      <div class="ex-meta"><span class="ex-meta-pill"><b>Load</b> ${loadLbl}</span>${isTimed?'<span class="ex-meta-pill"><b>Sets</b> timed, in seconds</span>':''}${benchLine?`<span class="ex-meta-pill bench"><b>Bench</b> ${benchLine.replace(/^Bench:\s*/,'')}</span>`:''}</div>
       ${lastTimeHtml}
     </div>
     <div class="exhead-actions">
@@ -2589,7 +2625,7 @@ function renderWorkout(){
     </div>
   </div>
   <div class="sets">
-  <div class="setrow"><span>Set</span><span>${loadLbl==="per DB"?"Wt/DB":loadLbl==="single DB"?"1 DB":"Weight"}</span><span>Reps</span><span>Tempo</span><span>Up</span><span>Hold</span><span>Done</span></div>
+  ${isTimed?'<div class="setrow timed"><span>Set</span><span>Wt/DB</span><span>Seconds</span><span>Done</span></div>':'<div class="setrow"><span>Set</span><span>'+(loadLbl==="per DB"?"Wt/DB":loadLbl==="single DB"?"1 DB":"Weight")+'</span><span>Reps</span><span>Tempo</span><span>Up</span><span>Hold</span><span>Done</span></div>'}
   ${Array.from({length:effectiveSets},(_,idx)=>{
     const n=idx+1;
     const p=prevSets[idx]||{};
@@ -2599,21 +2635,21 @@ function renderWorkout(){
     const pw=activeSet ? (activeSet.weight ?? activeSet.w ?? "") : (planW!==null ? planW : (usePrescribed ? (ex.defaultWeight||"") : (p.weight??p.w??(ex.defaultWeight||""))));
     const pr=activeSet ? (activeSet.reps ?? activeSet.r ?? "") : ((usePrescribed || ex.plan) ? "" : (p.reps ?? p.r ?? ""));
     const preR=(!activeSet && pr!=="")?"1":"";
-    const prPh=(!activeSet && ex.plan && ex.plan.reps) ? planEsc(ex.plan.reps) : ((p.reps??p.r??"")!==""?`last ${p.reps??p.r}`:"reps");
+    const prPh=(!activeSet && ex.plan && ex.plan.reps) ? planEsc(ex.plan.reps) : ((p.reps??p.r??"")!==""?(`last ${p.reps??p.r}`+(isTimed?" s":"")):(isTimed?"seconds":"reps"));
     const pt=activeSet ? activeSet.tempo : (p.tempo!==undefined&&p.tempo!==""?p.tempo:(ex.defaultTempo!==undefined?ex.defaultTempo:3));
     const pu=activeSet ? activeSet.up : (p.up!==undefined&&p.up!==""?p.up:(ex.defaultUp!==undefined?ex.defaultUp:1));
     const ph=activeSet ? activeSet.hold : (p.hold!==undefined&&p.hold!==""?p.hold:(ex.defaultHold!==undefined?ex.defaultHold:1));
     const isDone = (activeSet && (activeSet.weight || activeSet.reps)) ? "done" : "";
     const setLabel=(ex.setLabels&&ex.setLabels[idx])?ex.setLabels[idx]:`Set ${n}`;
     const specificRest=(ex.setRests&&ex.setRests[idx]!==undefined)?ex.setRests[idx]:restSec;
-    return `<div class="setrow">
+    return `<div class="setrow${isTimed?' timed':''}">
       <input value="${setLabel}" disabled style="text-align:center;padding:10px 2px;font-size:10px">
-      <input id="w_${i}_${n}" type="text" value="${pw}" placeholder="${loadLbl==='per DB'?'lb per DB':loadLbl==='single DB'?'lb (one DB)':'lb/BW'}" oninput="checkPR(${i},'${ex.name}'); autoSaveWorkoutDraft()">
-      <input id="r_${i}_${n}" type="number" value="${pr}" placeholder="${prPh}" data-pre="${preR}" class="${preR?'prefill':''}" oninput="this.dataset.pre='';this.classList.remove('prefill');checkPR(${i},'${ex.name}'); autoSaveWorkoutDraft()">
-      <input id="t_${i}_${n}" type="number" step="1" value="${pt}" placeholder="down" style="text-align:center" oninput="autoSaveWorkoutDraft()">
-      <input id="u_${i}_${n}" type="number" step="1" value="${pu}" placeholder="up" style="text-align:center" oninput="autoSaveWorkoutDraft()">
-      <input id="h_${i}_${n}" type="number" step="1" value="${ph}" placeholder="hold" style="text-align:center" oninput="autoSaveWorkoutDraft()">
-      <button class="secondary ${isDone}" onclick="handleSetDone(this, ${specificRest}, ${i}, '${ex.name}')">&#x2713;</button>
+      <input id="w_${i}_${n}" type="text" value="${pw}" placeholder="${loadLbl==='per DB'?'lb per DB':loadLbl==='single DB'?'lb (one DB)':'lb/BW'}" oninput="checkPR(${i},'${jsq(ex.name)}'); autoSaveWorkoutDraft()">
+      <input id="r_${i}_${n}" type="number"${isTimed?' inputmode="numeric" min="0"':''} value="${pr}" placeholder="${prPh}" data-pre="${preR}" class="${preR?'prefill':''}" oninput="this.dataset.pre='';this.classList.remove('prefill');checkPR(${i},'${jsq(ex.name)}'); autoSaveWorkoutDraft()">
+      <input id="t_${i}_${n}" type="number" step="1" value="${isTimed?'':pt}" placeholder="down"${isTimed?' class="tfield"':''} style="text-align:center" oninput="autoSaveWorkoutDraft()">
+      <input id="u_${i}_${n}" type="number" step="1" value="${isTimed?'':pu}" placeholder="up"${isTimed?' class="tfield"':''} style="text-align:center" oninput="autoSaveWorkoutDraft()">
+      <input id="h_${i}_${n}" type="number" step="1" value="${isTimed?'':ph}" placeholder="hold"${isTimed?' class="tfield"':''} style="text-align:center" oninput="autoSaveWorkoutDraft()">
+      <button class="secondary ${isDone}" onclick="handleSetDone(this, ${specificRest}, ${i}, '${jsq(ex.name)}')">&#x2713;</button>
     </div>`;
   }).join("")}
   </div>
@@ -2627,7 +2663,7 @@ function renderWorkout(){
 const DEFAULT_REST={
  "Flat DB Bench Press":180,"Incline DB Bench Press \u2022 Bench Position 3":180,"Seated DB Shoulder Press \u2022 Bench Position 5":180,"Bent-Over Two-DB Row":180,"Chest-Supported DB Row":180,"Heel-Elevated DB Squat (DBs at Sides)":180,"Romanian Deadlift":180,
  "DB Hip Thrust":120,"DB Sumo Squat (Single DB)":120,"Chest-Supported DB Row (Elbows Flared)":120,
- "DB Lateral Raise":90,"DB Kickback":90,"DB Rear Delt Fly":90,"DB Hammer Curl":90,"Slow DB Wrist Curl":90,"Standing DB Calf Raise":90,"DB-on-Chest Floor Crunch":90
+ "DB Lateral Raise":90,"DB Kickback":90,"DB Rear Delt Fly":90,"DB Hammer Curl":90,"Slow DB Wrist Curl":90,"Standing DB Calf Raise":90,"DB-on-Chest Floor Crunch":90,"DB Farmer's Carry":90
 };
 function effectiveRest(ex){
   if(ex && ex.plan && Number.isInteger(ex.plan.rest) && ex.plan.rest>=0 && ex.plan.rest<=900) return ex.plan.rest;
@@ -2638,22 +2674,24 @@ function effectiveRest(ex){
 function fmtRest(sec){ sec=Math.max(0,Math.round(Number(sec)||0)); return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0"); }
 const MON_ABBR=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function fmtMonD(ds){ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ds||"")); return m?MON_ABBR[+m[2]-1]+" "+(+m[3]):String(ds||""); }
-function lastTimeSetLine(set){
+function lastTimeSetLine(set,timed){
   if(!set) return "";
   const w=set.weight??set.w??"", r=set.reps??set.r??"";
+  if(timed){ if(w!==""&&r!=="") return w+" lb \u00D7 "+r+" s"; if(w!=="") return w+" lb"; if(r!=="") return r+" s"; return ""; }
   if(String(w).trim().toUpperCase()==="BW") return r!==""?"BW \u00D7 "+r:"BW";
   if(w!==""&&r!=="") return w+" lb \u00D7 "+r;
   if(w!=="") return w+" lb";
   if(r!=="") return r+" reps";
   return "";
 }
-function lastTimeBlock(prevData){
-  const lines=((prevData&&prevData.sets)||[]).map(lastTimeSetLine).filter(Boolean);
+function lastTimeBlock(prevData,timed){
+  const lines=((prevData&&prevData.sets)||[]).map(s=>lastTimeSetLine(s,timed)).filter(Boolean);
   if(!lines.length) return '<div class="exstats">No previous sets for this exercise</div>';
   return '<div class="exstats last-time"><div>Last time'+(prevData.date?' ('+planEsc(fmtMonD(prevData.date))+')':'')+':</div>'+lines.map(l=>'<div>'+planEsc(l)+'</div>').join("")+'</div>';
 }
 
 function checkPR(exIndex, exName) {
+  if(isTimedExercise(exName)){ const tb=document.getElementById(`pr_badge_${exIndex}`); if(tb) tb.innerHTML=""; return; }
   const h = exerciseHistory(exName, data().workouts);
   const badge = document.getElementById(`pr_badge_${exIndex}`);
   const ex = exercisesFor(workType.value,val("workDate")||today())[exIndex];
@@ -2770,6 +2808,7 @@ function calcEpley1RM(weight, reps){
 }
 function exercise1RMStats(exName, allWorkouts){
   const base=baseExerciseName(exName);
+  if(isTimedExercise(base)) return {best:null, latest:null};
   const byDate={};
   (allWorkouts||[]).forEach(w=>{
     (w.ex||[]).filter(e=>baseExerciseName(e.name)===base).forEach(e=>{
@@ -2864,8 +2903,18 @@ function renderOneRM(){
     const unit=exerciseLoadLabel(rec.ex, rec.base);
     const perArm=unit==="per DB";
     const isBW=rec.base==="Pre-Workout Fresh Chin-Up Test";
+    const isTimed=isTimedExercise(rec.base);
     let prText="--", setText="No sets logged yet", latestText="", fresh=false, sortKey=0;
-    if(isBW){
+    if(isTimed){
+      let bt=null;
+      (d.workouts||[]).forEach(w=>{(w.ex||[]).filter(e=>baseExerciseName(e.name)===rec.base).forEach(e=>{(e.sets||[]).forEach(s=>{
+        const ww=numeric(s.weight??s.w), ss=numeric(s.reps??s.r);
+        if(ww===null||ss===null||ss<=0) return;
+        if(!bt||ww>bt.w||(ww===bt.w&&ss>bt.s)) bt={w:ww,s:ss,date:w.date};
+      });});});
+      prText="Timed (no 1RM)";
+      setText=bt?`Best: ${bt.w} lb &times; ${bt.s} s &bull; ${bt.date}`:"No sets logged yet";
+    } else if(isBW){
       let bestReps=null, bestDate=null;
       (d.workouts||[]).forEach(w=>{(w.ex||[]).filter(e=>baseExerciseName(e.name)===rec.base).forEach(e=>{(e.sets||[]).forEach(s=>{
         if(String(s.weight??s.w)==="BW"){ const rr=numeric(s.reps??s.r); if(rr!==null&&(bestReps===null||rr>bestReps)){bestReps=rr;bestDate=w.date;} }
@@ -2904,7 +2953,7 @@ function renderOneRM(){
     html += `<div class="onerm-group">${g}</div>`;
     groups[g].forEach(r=>{
       html += `<div class="onerm-card${r.fresh?" onerm-fresh":""}">
-        <div class="onerm-name">${r.rec.ex.name}<span class="unit-badge">${r.isBW?"BW":r.unit}</span></div>
+        <div class="onerm-name">${planEsc(r.rec.ex.name)}<span class="unit-badge">${r.isBW?"BW":r.unit}</span></div>
         <div class="onerm-days">${r.rec.days.join(" • ")}</div>
         <div class="onerm-pr">${r.prText}</div>
         <div class="onerm-set">${r.setText}</div>
@@ -2917,6 +2966,7 @@ function renderOneRM(){
 
 function exerciseHistory(name,allWorkouts){
  const sets=[],base=baseExerciseName(name);
+ if(isTimedExercise(base)) return {last:null,best:null};
  allWorkouts.forEach(w=>(w.ex||[]).filter(e=>baseExerciseName(e.name)===base).forEach(e=>(e.sets||[]).forEach(s=>{
   const rawW = s.weight??s.w;
   const weight = rawW === "BW" ? 1 : numeric(rawW);
@@ -2966,8 +3016,9 @@ function autoSaveWorkoutDraft(){
       // Strictly store sets that have both weight and reps filled in
       const rEl=document.getElementById(`r_${i}_${n}`);
       if (w && nr !== null && !(rEl && rEl.dataset.pre==="1")) {
-        if(nw !== null) totalTonnage += (nw * nr);
-        const ns={weight:w, reps:r, tempo:t, up:u, hold:h};
+        const timedEx=isTimedExercise(e.name);
+        if(nw !== null && !timedEx) totalTonnage += (nw * nr);
+        const ns=timedEx?{weight:w, reps:r}:{weight:w, reps:r, tempo:t, up:u, hold:h};
         const oldS=(_oldRec&&Array.isArray(_oldRec.ex))?((_oldRec.ex.find(x=>baseExerciseName(x.name)===baseExerciseName(e.name))||{}).sets||[])[idx]:null;
         if(oldS && oldS.perDb && String(oldS.weight??oldS.w)===String(w)){ ns.perDb=true; if(oldS.origTotalWt!==undefined) ns.origTotalWt=oldS.origTotalWt; }
         sets.push(ns);
@@ -4670,8 +4721,10 @@ function workoutDetails(workoutsForDate){
  return workoutsForDate.map(w=>{
    const elbowLine=formatElbowChange(w);
    const exLines=(w.ex||[]).map(ex=>{
+     const timedEx=isTimedExercise(ex.name);
      const sets=(ex.sets||[]).map(s=>{
        const wt=s.weight||s.w||"", rp=s.reps||s.r||"";
+       if(timedEx){ if(wt&&rp) return wt+" lb \u00D7 "+rp+" s"; if(wt) return wt+" lb"; if(rp) return rp+" s"; return ""; }
        const tm=s.tempo!==undefined&&s.tempo!==""?` (↓${s.tempo}s)`:"";
        const up=s.up!==undefined&&s.up!==""?` [↑${s.up}s]`:"";
        const hd=s.hold!==undefined&&s.hold!==""?` [H:${s.hold}s]`:"";
@@ -4682,7 +4735,7 @@ function workoutDetails(workoutsForDate){
      }).filter(Boolean).join(", ");
      const el=readElbowVal(ex.elbow);
      const bits=[sets, el!==null?("elbow "+el):""].filter(Boolean).join(" · ");
-     return `${ex.name}: ${bits}`;
+     return `${planEsc(ex.name)}: ${bits}`;
    }).join("<br>");
    return `<b>${w.type}</b> <button class="secondary" style="width:auto;padding:2px 8px;font-size:11px" onclick="editWorkout('${w.date}','${w.type}')">Edit</button> <button class="secondary" style="width:auto;padding:2px 8px;font-size:11px;color:var(--red)" onclick="deleteWorkout('${w.date}','${w.type}')">Delete</button>${elbowLine?`<br><span class="hint">${elbowLine}</span>`:""}<br>${exLines}`;
  }).join("<hr style='border:0;border-top:1px solid var(--line)'>");
@@ -4822,7 +4875,7 @@ function importDataFromFile(){
       seedCheckInBaselines();
       seedChinUpTestSession();
       persistBodyWeightNormalization();
-      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
       loadBodyForDate();
       renderAll(); loadJournalForDate(); renderTemplateManager();
       alert("Backup loaded into the app.");
@@ -5009,7 +5062,7 @@ function migrate2650DayTemplates(){
   }catch(e){}
 }
 
-function renderAll(){try{persistBodyWeightNormalization();}catch(e){} try{setTimeout(updateWeight7,0);}catch(e){} try{renderVaultGrid();}catch(e){}
+function renderAll(){try{migrateFarmersCarryV352();}catch(e){} try{persistBodyWeightNormalization();}catch(e){} try{setTimeout(updateWeight7,0);}catch(e){} try{renderVaultGrid();}catch(e){}
   loadCutSettings();
   renderDash();
   try{
@@ -5121,7 +5174,7 @@ lastKnownToday=today();
 seedChinUpTestSession();
 seedCheckInBaselines();
 persistBodyWeightNormalization();
-migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
 loadBodyForDate();
 setTimeout(()=>{pullZeppSteps(true);showZeppInfo();},800);
 renderWorkout();
@@ -5259,6 +5312,19 @@ function validDateKey(s){
   if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
   const dt=new Date(s+"T12:00:00Z"); return !isNaN(dt) && dt.toISOString().slice(0,10)===s;
 }
+/* v3.52 timed exercises: "reps" is seconds. Accepts 40, "40", "40s", "40 s", "30-40s", "30 - 40 sec". Returns a canonical "40 s" / "30-40 s", or null if invalid. */
+function parseTimedReps(v){
+  let t;
+  if(typeof v==="number"){ if(!Number.isInteger(v)) return null; t=String(v); }
+  else if(typeof v==="string") t=v.trim(); else return null;
+  const m=/^(\d{1,3})(?:\s*[-\u2013]\s*(\d{1,3}))?\s*(?:s|sec|secs|second|seconds)?$/i.exec(t);
+  if(!m) return null;
+  const a=Number(m[1]), b=m[2]!==undefined?Number(m[2]):null;
+  if(a<1||a>600) return null;
+  if(b===null) return a+" s";
+  if(b<1||b>600||b<a) return null;
+  return a===b?a+" s":a+"-"+b+" s";
+}
 function parseWorkoutPlan(text){
   const errors=[], warnings=[];
   const t=String(text||"").trim();
@@ -5286,9 +5352,9 @@ function parseWorkoutPlan(text){
   (Array.isArray(o.exercises)?o.exercises:[]).forEach((x,i)=>{
     const where="Exercise "+(i+1);
     if(!x||typeof x!=="object"||Array.isArray(x)){ errors.push(where+" must be an object { ... }."); return; }
-    const rawName=typeof x.name==="string"?x.name.trim():"";
+    const rawName=typeof x.name==="string"?x.name.trim().replace(/[\u2018\u2019]/g,"'"):"";
     if(!rawName){ errors.push(where+': "name" is required.'); return; }
-    if(/['"<>`\\]/.test(rawName)){ errors.push(where+' ("'+rawName+'"): name cannot contain quotes, < > or backslashes.'); return; }
+    if(/["<>`\\]/.test(rawName)){ errors.push(where+' ("'+rawName+'"): name cannot contain double quotes, < >, backticks or backslashes (a straight apostrophe is fine).'); return; }
     const m=planMatchName(rawName);
     const nm=m.name, w2=where+" ("+nm+")";
     if(!m.known) warnings.push(w2+": not an exercise name in the app. It will be shown and logged under this name.");
@@ -5309,7 +5375,12 @@ function parseWorkoutPlan(text){
     } else if(load!=="BW") warnings.push(w2+": no weightPerDb, so the weight box isn't prefilled.");
     if(!Number.isInteger(x.sets)||x.sets<1||x.sets>10) errors.push(w2+': "sets" must be a whole number from 1 to 10.');
     let reps="";
-    if(typeof x.reps==="number"&&Number.isFinite(x.reps)) reps=String(x.reps);
+    if(isTimedExercise(nm)){
+      const tr=parseTimedReps(x.reps);
+      if(tr===null) errors.push(w2+': "reps" for this timed exercise must be seconds, e.g. "40s", "30-40s" or "40 s" (a plain number is read as seconds; 1 to 600).');
+      else reps=tr;
+    }
+    else if(typeof x.reps==="number"&&Number.isFinite(x.reps)) reps=String(x.reps);
     else if(typeof x.reps==="string"&&x.reps.trim()) reps=x.reps.trim();
     else errors.push(w2+': "reps" is required, e.g. "10" or "12-15".');
     let rest=null;
