@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Bob's Tracker"/>
 <meta name="theme-color" content="#070b12"/>
-<title>Bob's Corner v3.54</title>
+<title>Bob's Corner v3.55</title>
 <style>
 :root{
   --bg:#070b12;--panel:#111827;--panel2:#0b1220;--soft:#1f2937;--line:#2f3a4c;
@@ -222,6 +222,23 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
 .elbow-chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .elbow-delta{margin-top:6px}
 .exercise .elbow-rater{margin:0;padding:8px 10px 12px;border-top:1px solid var(--line)}
+/* v3.55 Cardio tab */
+.cardio-nav{display:grid;grid-template-columns:auto 1fr auto auto;gap:6px;align-items:center;margin-top:10px}
+.cardio-nav button{width:auto;padding:8px 9px;font-size:12px;white-space:nowrap}
+.cardio-weeklabel{text-align:center;font-weight:800;font-size:13px;line-height:1.25}
+#cardioSummary .stat{padding:10px}
+#cardioSummary .stat .value{font-size:22px}
+#cardioSummary .stat.met .value{color:var(--green)}
+.cardio-head,.cardio-day{display:grid;grid-template-columns:minmax(70px,1fr) 50px 58px 58px 34px;gap:6px;align-items:center}
+.cardio-head{padding:0 4px 4px;text-align:center}
+.cardio-head span:first-child{text-align:left}
+.cardio-day{padding:7px 4px;border-top:1px solid var(--line)}
+.cardio-day.today{background:rgba(59,130,246,0.14);border-radius:12px;border-top-color:transparent}
+.cardio-day .cardio-lbl{font-weight:800;font-size:13px;line-height:1.2}
+.cardio-day .cardio-lbl small{display:block;font-weight:700;font-size:11px;color:var(--blue)}
+.cardio-day button{width:100%;padding:8px 2px;font-size:12px}
+.cardio-day input{width:100%;padding:8px 3px;font-size:14px;text-align:center;-moz-appearance:textfield}
+.cardio-day input::-webkit-outer-spin-button,.cardio-day input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 </style>
 </head>
 <body>
@@ -229,7 +246,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   <div class="header-top">
     <div>
       <h1>Bob's Corner &#x1F9EA;</h1>
-      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.54</div>
+      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.55</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span id="syncStatusBadge" class="sync-indicator synced">&#x2601;&#xFE0F; Synced</span>
@@ -240,6 +257,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     <button class="tab active" data-tab="dash" onclick="showTab('dash',this)">&#x1F3E0; Home</button>
     <button class="tab" data-tab="cut" onclick="showTab('cut',this)">&#x1F4C9; Cut</button>
     <button class="tab" data-tab="train" onclick="showTab('train',this)">&#x1F3CB;&#xFE0F; Train</button>
+    <button class="tab" data-tab="cardio" onclick="showTab('cardio',this)">&#x1F3C3; Cardio</button>
     <button class="tab" data-tab="nutrition" onclick="showTab('nutrition',this)">&#x1F957; Food</button>
     <button class="tab" data-tab="recovery" onclick="showTab('recovery',this)">&#x1F634; Recovery</button>
     <button class="tab" data-tab="checkin" onclick="showTab('checkin',this)">&#x1F4CF; Check-In</button>
@@ -409,6 +427,26 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     <label>Notes</label><textarea id="workNotes" placeholder="Energy, pump, soreness, performance..." oninput="autoSaveWorkoutDraft()"></textarea>
     <div id="elbowEndBox"></div>
     <button onclick="saveWorkout()">Finish Session & Force Sync</button>
+  </div>
+</section>
+<section id="cardio" class="screen hidden">
+  <div class="card">
+    <h2 style="margin-bottom:4px">&#x1F3C3; Cardio</h2>
+    <div class="tiny">Elliptical &bull; 4&ndash;5 sessions/week &bull; 20-min increments</div>
+    <div class="cardio-nav">
+      <button type="button" class="secondary" onclick="cardioShiftWeek(-1)">&lsaquo; Prev</button>
+      <div id="cardioWeekLabel" class="cardio-weeklabel"></div>
+      <button type="button" class="secondary" onclick="cardioThisWeek()">This Week</button>
+      <button type="button" class="secondary" onclick="cardioShiftWeek(1)">Next &rsaquo;</button>
+    </div>
+    <div class="grid" id="cardioSummary" style="margin-top:10px"></div>
+    <div id="cardioTargetNote" class="tiny" style="margin-top:6px"></div>
+  </div>
+  <div class="card">
+    <h2>Week Log</h2>
+    <div class="cardio-head tiny"><span>Day</span><span></span><span>Min</span><span>Avg HR</span><span></span></div>
+    <div id="cardioDays"></div>
+    <div class="tiny" style="margin-top:8px">Tap <b>20m</b> to log 20 minutes (<b>+20</b> adds 20 more). Min and Avg HR save automatically. A day counts as a session when it has minutes.</div>
   </div>
 </section>
 <section id="nutrition" class="screen hidden">
@@ -810,7 +848,8 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     <div class="card">
     <details>
     <summary style="cursor:pointer"><h2 style="display:inline">Version 3.17 Changelog</h2> <span class="versionchip">Bob's Corner</span></summary>
-    <div class="tiny"><b>Dec 17, 2026 &mdash; v3.54 Full sticky rest timer + Wed DB Bicep Curl:</b> (1) The blue rest timer bar now tracks the header height dynamically so the full timer stays visible anywhere on the page while scrolling on phone or desktop. (2) DB Bicep Curl (standing, 5 lb per DB, 2&times;10, 90 s rest) is now permanently included on Wednesday Legs.</div>
+    <div class="tiny"><b>Dec 18, 2026 &mdash; v3.55 Cardio tab:</b> New Cardio tab in the top nav for Elliptical (target 4&ndash;5 sessions/week, 20-min increments). A weekly summary card shows the Sat&ndash;Fri week with Prev / This Week / Next, sessions vs 4&ndash;5 (marked when 4+ is hit), total minutes and average HR. Below it all 7 days (Sat to Fri) can be logged: a quick <b>20m</b> button (sets 20 if empty, adds 20 if already logged, then labeled <b>+20</b>), Min and Avg HR boxes that auto-save, and &times; to clear that day. Cardio is saved in settings (Drive / file backup); old backups load unchanged. Steps, sleep, food and workouts are unchanged.</div>
+    <div class="tiny" style="margin-top:6px"><b>Dec 17, 2026 &mdash; v3.54 Full sticky rest timer + Wed DB Bicep Curl:</b> (1) The blue rest timer bar now tracks the header height dynamically so the full timer stays visible anywhere on the page while scrolling on phone or desktop. (2) DB Bicep Curl (standing, 5 lb per DB, 2&times;10, 90 s rest) is now permanently included on Wednesday Legs.</div>
     <div class="tiny" style="margin-top:6px"><b>Dec 16, 2026 &mdash; v3.53 Correct bedtime:</b> Recovery has a new "Correct bedtime" box next to "Correct sleep (hours asleep)". Enter the time you actually got into bed for the selected morning date (12:00 PM or later counts as the evening before; earlier counts as that morning) and tap Save. The Asleep card shows the corrected start, marked "bedtime corrected by you". If your bedtime is earlier than the watch start, the difference is added to time asleep (Asleep card, 7-day trend, sleep chart, table and the short-sleep flag) when the date has a watch sleep record; an hours-asleep correction still wins. A later bedtime only changes the start shown. Clear removes only that date&#39;s bedtime correction. Stored in settings.bedtimeFixes, so it syncs with the backup; older backups load as before. No logged data was changed.<br>&bull; <b>Dec 14, 2026 &mdash; v3.52 DB Farmer's Carry (timed):</b> New timed exercise "DB Farmer's Carry" on Fri Lower, after Standing DB Calf Raise (two dumbbells, weight per DB, 3 sets, default rest 1:30). Each set is logged in seconds in the existing reps slot and shown as "35 lb &times; 40 s" on the card, in Last time and in History; tempo, up and hold don't apply and are hidden. Timed sets are left out of Est. 1RM, rep PRs and volume (the 1RM tab shows the best weight and time instead) and still count as completed sets and workouts. It has the usual per-exercise elbow rating. Trainer plans accept the name, with "reps" as seconds ("30-40s", "40s", "40 s", or a plain number read as seconds); a straight apostrophe is now allowed in plan exercise names. A stored Fri Lower template that still matches a previous default gets the new exercise; a custom stored list gets it added after the calf raise and nothing is removed. No logged data was changed.<br>&bull; <b>Dec 14, 2026 &mdash; v3.51 Train card cleanup + per-exercise rest:</b> (1) Removed the green "Target" line and the purple "Est. 1RM" line from the exercise card (progression, PR and Progress-tab calculations are unchanged). (2) The "Last Log" line is now a clean "Last time (Mon D)" block: one line per set from the most recent earlier log, weight per DB, no tempo marks. (3) The rest timer button shows each exercise's rest as m:ss (180s for heavy compounds, 120s, 90s for accessories; all other exercises unchanged), and a trainer plan can set it with an optional whole-number "rest" (0&ndash;900 seconds) per exercise; the Plan line shows "rest m:ss" when the plan sets one. No logged data was changed.</div>
     <div class="tiny" style="margin-top:6px"><b>Dec 11, 2026 — v3.50 Sat&ndash;Fri line + workout plans:</b> (1) The orange Sat&ndash;Fri line on the Cut graph now starts at the cut start weight on the cut start Friday, then shows one point per Sat&ndash;Fri week on that week's Friday (the average of that week's weigh-ins). The current week has one point (week-to-date average) on its latest weigh-in day that moves with each weigh-in and locks in as the week's final average once Friday's weigh-in is logged. No per-day dots; skipped days are never filled in. Daily weights, the rolling 7-day average, the goal pace line, Pace vs goal and the Sat&ndash;Fri stats/table are unchanged. (2) Train tab: "Import workout plan" takes the trainer's next-day plan as JSON (paste or file). The plan shows as targets on that date's workout (session note, planned weight per DB, sets &times; reps, tempo, pause, note) and prefills the weight only. It is stored by date in settings (Drive / file backup) and is never counted as a logged set, workout, volume or streak until you enter reps. Re-importing a date replaces its plan; "Clear plan" removes it.<br>&bull; <b>Dec 10, 2026 — v3.49 Pace vs goal:</b> The Cut tab has a "Pace vs goal" card: a goal line from the cut start weight dropping 1 lb/week, compared with the latest rolling 7-day average (ahead / behind / on pace within &plusmn;0.2 lb), plus a projected date for reaching the pace goal weight from the slope of the rolling average since the cut start. The goal line is drawn dashed (purple) on the Cut weight graph. Pace goal weight and goal pace are editable in Phase Setup. Sat&ndash;Fri averages, the weekly table, lost cards, targets and steps are unchanged.<br>&bull; <b>Dec 4, 2026 — 1 lb/week cut targets:</b> From Dec 4, 2026 the fixed daily targets are 2,300 kcal, 185 g protein, 65 g fat, and 244 g carbs (remainder). Devices still on the previous 2,400 / 269 defaults are updated on load; custom values are left alone. The cut start date stays Dec 4, 2026.<br>&bull; <b>Dec 4, 2026 — Phone steps only:</b> Official daily steps are the phone Health Connect total (the highest phone row for that day, never a sum, and never the Zepp watch row). A day with only a watch reading shows no official count, unless a standalone manual steps entry exists. Stored watch rows and past backup values are left as they are.<br>&bull; <b>Dec 4, 2026 — Cut targets:</b> From Dec 4, 2026 the daily targets are fixed at 2,400 kcal, 185 g protein, 65 g fat, and 269 g carbs (remainder). They are editable in Phase Setup. Protein is no longer tied to that morning's weigh-in. Days before Dec 4 keep the old calorie steps and weigh-in protein. Logged food and Total Carbs math are unchanged.<br>&bull; <b>Dec 1, 2026 — Elbow tracking:</b> Workout logs now have optional 0–10 elbow ratings at the start, after each exercise, and at the end (tap a number, tap again to clear). An older session that only has the single <code>elbow</code> field still shows it as the end rating. Start to end is shown on the workout and in History. Existing data and backup keys are unchanged.<br>&bull; <b>Nov 30, 2026 — Waist hidden in History:</b> The History table under More no longer shows a Waist column. Goal Waist is hidden in Phase Setup but still stored. Existing waist history stays in the backup.<br>&bull; <b>Nov 30, 2026 — Waist retired:</b> Waist is hidden on Monthly Check-In, Progress, and Home. Existing waist history stays in the backup and is not deleted or stripped on save or sync. Import Check-In JSON still works and silently ignores a <code>waist</code> key if one is present.<br>&bull; <b>Nov 29, 2026 — Food Vault:</b> The Food tab now has a searchable Food Vault (49 baked foods from Bob's Macro Vault plus pantry staples). Tap a food to scale it by its own serving and add it to today's journal. You can add, edit, or delete library foods. They back up with the existing Drive / file backup as <code>vaultFoods</code>. The standalone Vault app is no longer needed. Quick Add, day templates, and the More-tab JSON import stay.<br>&bull; <b>Nov 29, 2026 — v3.38 layout cleanup:</b> New Home (weigh-in, today's macros vs dated target, steps, both weight averages, workout button). Tabs are Home, Train, Food, Recovery, Check-In, and More. Milestone / phase cards come off Home but can be turned back on in Phase Setup. Duplicate sync/backup buttons merged, All-Dumbbell trial banner removed, Neck hidden on the monthly form (old neck data kept), Daily Steps block removed from Food, Clear All Data requires typing DELETE, changelog collapsed here. Bugs: humeFasted/humePeed no longer write false on daily weigh-ins (existing false values left in place); junk zeppVitals key Date ignored; Snack slot normalized to Snacks. Optional elbow rating (0–10) saved on the workout entry.<br>&bull; <b>Nov 27, 2026 — Reverse diet +75 kcal:</b> From Nov 27, 2026 the daily calorie target is 2,800 kcal, with the added energy all in carbs. Days from Nov 20 through Nov 26 stay at 2,725; days before Nov 20 stay at 2,650. Protein is still that day's weigh-in; fat stays 100 g. Carbs = round((kcal − protein×4 − 100×9) ÷ 4). At 164 lb: 164 P / 100 F / 311 C. Logged food and earlier days' history are unchanged.<br>&bull; <b>Nov 27, 2026 — Thursday kickbacks:</b> Thursday Upper slot 2 is now DB Kickback at 17.5 per arm, 3&times;10–15, using the same name and settings as Monday so the history links up. Neutral-Grip Close DB Press was removed from the Thursday default (it stays in the swap list and its Nov 26 log is kept). A stored Thursday list that still matches the previous official default is migrated; a custom list is left alone.<br>&bull; <b>Nov 25, 2026 — Heel-Elevated DB Squat:</b> Wednesday Legs slot 1 is now Heel-Elevated DB Squat (DBs at Sides): 4&times;10, 80 total, 3s lowering, 1s pause at the bottom, 1s up. Load is the total of both DBs. Cues: heels on a 2.5–5 lb plate, DBs at your sides turned front to back (or stand on plates if they hit the floor), neutral wrists, straps OK. Progression is +10 total after two clean 10/10/10/10 sessions, capped at 105 total; at the cap, go to 12–15 reps, then a longer pause. If the right elbow goes above 2, drop 20 total. Goblet Squat stays in the swap list and keeps its history. A stored Wednesday list that still matches the v3.34 default is migrated; a custom list is left alone.<br>&bull; <b>Nov 24, 2026 — Program load and template update:</b> All five training days get new default loads (totals unless marked per arm), rep ranges, and cues. The auto-injected Monday Chin-Up Test is off until further notice (one flag, <code>SHOW_MONDAY_CHINUP_TEST</code>); the lift, its code path, and past history stay in the app. Tuesday Pull slot 1 is One-Arm DB Row (Neutral) at 40 per arm; the V-handle pulldown stays in the swap list. Thursday Upper replaces DB Chest Fly with DB Lateral Raise (35, 12–20); the fly stays in the swap list. Tuesday and Thursday both use One-Arm DB Row (Neutral) under the same name, with per-day notes and loads (lats vs upper back); history is not renamed. Kickback is 17.5 per arm with a 10–15 rep range (cap 15). Hip thrust is 3 sets (a stored 4-set override is cleared once). New prescribed loads show as the starting target until the first log on or after Nov 24, 2026; older history is left as-is. A stored day template that still matches a previous official default is migrated; a custom list is left alone.<br>&bull; <b>Nov 23, 2026 — Push and Upper template update:</b> Monday Push no longer includes DB Overhead Triceps Extension (Two-Hand) in the default list; the lift stays in the swap list. Push is now Flat DB Bench Press, Incline DB Bench Press • Bench Position 3, DB Lateral Raise, and DB Kickback. Thursday Upper replaces Incline with Neutral-Grip Close DB Press (3 sets, 10–12 reps, load labeled total) right after Seated DB Shoulder Press. Upper is now Seated DB Shoulder Press • Bench Position 5, Neutral-Grip Close DB Press, One-Arm DB Row (Neutral), DB Chest Fly • Bench Position 2, and Slow DB Wrist Curl. Incline stays in Upper’s swap list; Close Press is in the swap list for both Push and Upper. DB Lateral Raise is 12–20 reps (an exception to the 10-rep cap). Kickback is unchanged (per arm, 10→15). A stored Push or Upper template that still matches the old default is migrated to the new one; a custom stored template is left alone. Logged sessions and the backup format are unchanged.<br>&bull; <b>Nov 21, 2026 — Granola bar and Psyllium husk presets:</b> Added a Granola bar button (1 bar = 100 kcal, 1 P, 3 F, 18 C, 1 g fiber; 4 bars scale to 400 / 4 / 12 / 72 / 4). Added Psyllium husk (Nutricost, unflavored) after it: 7 g = 0 kcal, 0 P, 0 F, 7 C (all fiber), 7 g fiber, scaling by gram (14 g = 0 kcal / 14 C / 14 fiber). Calories use the label 0, so logging it does not change the daily kcal total. If a saved pantry list is present, each is added only when missing; logged food is unchanged.<br>&bull; <b>Nov 21, 2026 — Carb step threshold 164.7:</b> <code>CARB_STEP_WEEK_AVG_MAX</code> and the Phase Setup default are 164.7, so the full Sat–Fri average (including trip days) can allow a 0.25 lb weekly gain. A stored v3.30 default of 164.0 is migrated once to 164.7; a later custom value is left alone.<br>&bull; <b>Nov 21, 2026 — Sat–Fri week average:</b> Dashboard adds a This week (Sat–Fri) average next to the rolling 7-day average. It averages only days with a weigh-in, shows the count, last week's average, and the change from last week. The week resets each Saturday. A "Carb step if ≤ …" line uses <code>CARB_STEP_WEEK_AVG_MAX</code> (default 164.0), also editable in Phase Setup. The rolling 7-day average and calorie targets are unchanged.<br>&bull; <b>Nov 20, 2026 — Reverse diet +75 kcal:</b> Daily calories come from a dated schedule (<code>CALORIE_STEPS</code> / <code>kcalForDate</code>). From Nov 20, 2026 the target is 2,725 kcal, with the added energy all in carbs. Protein is still that day's weigh-in; fat stays 100 g. Carbs = round((kcal − protein×4 − 100×9) ÷ 4). At 163 lb: 163 P / 100 F / 293 C. Days before Nov 20 keep the previous step. A future +50–75 kcal change is one added line in <code>CALORIE_STEPS</code>. Logged food is unchanged.<br>&bull; <b>Nov 16, 2026 — Weight decimal fix:</b> Protein is Math.round(that day's weigh-in). The weight field accepts a comma or a dot (166,2 or 166.2) and keeps the decimal. A stored body weight over 400 lb that becomes plausible when divided by 10 (100–400) is repaired on load and import (1662 → 166.2) and that corrected value is what syncs. Example: 166.2 lb → 166 P / 100 F / 272 C.<br>&bull; <b>Nov 15, 2026 — Segmental May 27 baseline:</b> Hume Segmental card now includes an idempotent 2026-05-27 scan (earliest start). Start vs Current defaults to May 27 → latest (Nov 6). A small Start scan selector also offers Aug 1. Existing Aug 1 / Nov 6 seeds and imports are unchanged.<br>&bull; <b>Nov 13, 2026 — Macro targets:</b> Protein target is exactly that day's weigh-in in grams (no 180 g range). Fat target is 100 g on every day. Carbs = round((daily kcal − protein×4 − 100×9) ÷ 4). Calories used the daily target in effect at that time. Example at that target: 164 lb → 164 P / 100 F / 274 C; fallback 165 lb → 165 / 100 / 273.<br>&bull; <b>Nov 13, 2026 — Zero Sugar Creamer preset:</b> Added Zero Sugar Creamer after Creamer: 1 tablespoon (15 ml) = 10 kcal, 0P, 1F, 0C, 0 fiber. Scaling is off 15 ml (30 ml = 20 kcal / 2 g fat). If a saved pantry list is present, it is added only when missing; other entries and logged food are unchanged.<br>&bull; <b>Nov 13, 2026 — Dynamic nutrition targets:</b> Daily calories used the target in effect at that time. Protein floor is that day's morning weigh-in in lb (nearest gram), shown as a range up to 180 g (e.g. 164–180 g). Fat stays 80 g; carbs = round((daily kcal − protein×4 − 80×9) ÷ 4). If no weigh-in that day, the most recent earlier weight is used; if none exist, 165 lb. History and past journal days use that date's weight, never today's. A note shows which weight and date were used.<br>&bull; <b>Nov 13, 2026 — Creamer 15 g:</b> Creamer serving corrected to 1 tbsp (15 g) = 30 kcal, 0P, 5C, 0 fiber, 1F. Gram scaling is off 15 g (30 g = 2 tbsp = 60 kcal). A saved v3.22 Creamer pantry entry is updated in place; logged food history is not changed.<br>&bull; <b>Nov 13, 2026 — Creamer pantry preset:</b> Added Creamer (1 tbsp / 30 g = 30 kcal, 0P, 5C, 0 fiber, 1F) alongside existing pantry staples, with the same gram scaling as Butter. If a saved pantry list is present, Creamer is added only when missing.<br>&bull; <b>Nov 9, 2026 — Bench positions (v3.21):</b> Robert's bench setups applied on Kickback (Pos 3, chest-supported face-down, both arms), Hip Thrust (flat, upper back), One-Arm DB Row (flat, hand+knee brace), Chest-Supported Row (Pos 3, face down), Wrist Curl (flat, forearm braced), Bulgarian Split Squat (flat, rear foot). Kickback stays <b>per arm</b> with per-arm progression (10→15, 52.5 cap); no weight conversion.<br>&bull; <b>Nov 9, 2026 — Bench &amp; Load labels:</b> Every Training card shows bench setup (position + usage) when a bench is used, and an explicit Load label (<b>per arm</b> or <b>total</b>) on the card, weight column, placeholder, and 1RM tab. Flip any lift via optional <code>loadLabel</code> on the exercise object.<br>&bull; <b>Nov 6, 2026 — Hume Segmental:</b> Segmental lean/fat + extra Hume metrics on Body check-in, dedicated Hume Segmental Breakdown card (Start→Current + Diff, arms/legs symmetry, 5-region total lean), idempotent seed for 2026-08-01 &amp; 2026-11-06, and one-paste JSON import for arrays / nested segmental / no-weight entries.<br>&bull; <b>Nov 6, 2026 — Body save safety:</b> Untouched blank inputs never wipe existing Hume/segmental fields; Dashboard/Progress ignore empty-weight body rows.<br>&bull; <b>Nov 6, 2026 — Progression:</b> Target now requires 2 consecutive clean full sessions (all prescribed sets at the same weight hitting the rep ceiling) before suggesting a weight increase; mid-session logging no longer counts as a prior session.<br>&bull; <b>Nov 6, 2026 — Est. 1RM:</b> Epley projected 1RM on every Training card plus a dedicated &#x1F3C6; 1RM tab (all-time PR + latest session, date stamped, per-arm vs total).<br>&bull; <b>Nov 6, 2026 — Body charts:</b> Every Body/Recovery chart shows Start, Current, and signed Diff (with dates). Hume Body Pod BF% and Trainer Visual Est. BF% each get their own chart (never mixed).<br>&bull; <b>Nov 6, 2026 — DB cap:</b> Progression never suggests past 52.5 lb per dumbbell / 105 lb total; at the cap after 2 clean sessions it says add reps or slower tempo.<br>&bull; Calf Raise set-count migration: stale 4-set override cleared so Standing DB Calf Raise defaults to the new 2&times;20 prescription.<br>&bull; Templates "+ Save Current Day" no longer depends on a fragile tab index.<br>&bull; Prior: Monday Pre-Workout Fresh Chin-Up Test; Light Cream 1 Tbsp; DB Chest Fly history aliases; Stable Waist Pacing.</div>
       </details>
@@ -1911,6 +1950,7 @@ function showTab(id,btn){
   if(id==="recovery") renderRecovery();
   if(id==="more" && (morePanel==="onerm" || window._morePanel==="onerm")) renderOneRM();
   if(id==="train") renderWorkout();
+  if(id==="cardio") renderCardio();
   if(id==="cut") renderCut();
   if(id==="checkin"||id==="dash") loadBodyForDate();
 }
@@ -4886,6 +4926,70 @@ function saveSleepFix(){const h=parseFloat(val("recSleepFix"));if(!(h>0&&h<16)){
 function clearSleepFix(){const d=data(),date=val("recDate")||today();if(d.sleepFixes)delete d.sleepFixes[date];save(d);renderRecovery();renderWorkout()}
 function isVitalsDateKey(k){return /^\d{4}-\d{2}-\d{2}$/.test(k)}
 function rhrNormal(d,date){const h=Object.entries(d.zeppVitals||{}).filter(([k,v])=>isVitalsDateKey(k)&&k<date&&v.restingHR).sort().slice(-14).map(([k,v])=>v.restingHR);return h.length>=3?h.reduce((a,b)=>a+b,0)/h.length:55}
+/* ===== v3.55 Cardio tab (Elliptical) =====
+   Stored in settings.cardioLogs keyed by YYYY-MM-DD: {"activity":"Elliptical","minutes":20,"avgHr":134} (avgHr omitted if not entered).
+   Weeks are Sat-Fri. A day counts as a session when minutes > 0. */
+const CARDIO_ACTIVITY="Elliptical", CARDIO_STEP_MIN=20, CARDIO_TARGET_MIN=4, CARDIO_TARGET_MAX=5;
+let cardioWeekStart=null;
+const CARDIO_DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function cardioLogsOf(d){ const c=d&&d.settings&&d.settings.cardioLogs; return (c&&typeof c==="object"&&!Array.isArray(c))?c:{}; }
+function cardioMins(e){ const m=Number(e&&e.minutes); return (isFinite(m)&&m>0)?m:0; }
+function cardioHrOf(e){ if(!e||e.avgHr===null||e.avgHr===undefined||e.avgHr==="") return null; const h=Number(e.avgHr); return (isFinite(h)&&h>0)?h:null; }
+function cardioEsc(x){ return String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function cardioDow(ds){ const [y,m,d]=ds.split("-").map(Number); return CARDIO_DOW[new Date(y,m-1,d).getDay()]; }
+function cardioShiftWeek(n){ cardioWeekStart=addDaysKey(saturdayOnOrBefore(cardioWeekStart||today()),7*n); renderCardio(); }
+function cardioThisWeek(){ cardioWeekStart=saturdayOnOrBefore(today()); renderCardio(); }
+function cardioWriteDay(date, minutes, hr){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(date))) return;
+  const d=data(); d.settings=d.settings||{};
+  if(!d.settings.cardioLogs||typeof d.settings.cardioLogs!=="object"||Array.isArray(d.settings.cardioLogs)) d.settings.cardioLogs={};
+  const logs=d.settings.cardioLogs, prev=(logs[date]&&typeof logs[date]==="object")?logs[date]:null;
+  const min=Math.max(0,Math.round(Number(minutes)||0));
+  let h=(hr===null||hr===undefined||hr==="")?null:Math.round(Number(hr));
+  if(h!==null&&(!isFinite(h)||h<40||h>230)) h=cardioHrOf(prev);
+  if(min<=0 && h===null){ if(logs[date]!==undefined) delete logs[date]; }
+  else { const e={activity:(prev&&prev.activity)||CARDIO_ACTIVITY, minutes:min}; if(h!==null) e.avgHr=h; logs[date]=e; }
+  save(d); renderCardio();
+}
+function cardioQuick(date){ const e=cardioLogsOf(data())[date]; cardioWriteDay(date, cardioMins(e)+CARDIO_STEP_MIN, cardioHrOf(e)); }
+function cardioDayChange(date){
+  const mEl=document.getElementById("cardioMin_"+date), hEl=document.getElementById("cardioHr_"+date);
+  cardioWriteDay(date, mEl?mEl.value:"", hEl?hEl.value:"");
+}
+function cardioClearDay(date){ const d=data(); if(d.settings&&d.settings.cardioLogs&&d.settings.cardioLogs[date]!==undefined){ delete d.settings.cardioLogs[date]; save(d); } renderCardio(); }
+function renderCardio(){
+  const box=document.getElementById("cardioDays"); if(!box) return;
+  const start=saturdayOnOrBefore(cardioWeekStart||today()); cardioWeekStart=start;
+  const end=addDaysKey(start,6), t=today(), curStart=saturdayOnOrBefore(t);
+  const d=data(), logs=cardioLogsOf(d);
+  const lbl=document.getElementById("cardioWeekLabel");
+  if(lbl) lbl.textContent="Sat "+fmtMonD(start)+" \u2013 Fri "+fmtMonD(end)+(start===curStart?" (this week)":"");
+  let sessions=0, total=0; const hrs=[]; const rows=[];
+  for(let i=0;i<7;i++){
+    const ds=addDaysKey(start,i), e=logs[ds], min=cardioMins(e), hr=cardioHrOf(e);
+    if(min>0){ sessions++; total+=min; if(hr!==null) hrs.push(hr); }
+    const isToday=ds===t;
+    rows.push('<div class="cardio-day'+(isToday?' today':'')+'" data-date="'+ds+'">'+
+      '<div class="cardio-lbl">'+cardioDow(ds)+' &bull; '+fmtMonD(ds)+(isToday?'<small>Today</small>':'')+'</div>'+
+      '<button type="button" class="secondary" onclick="cardioQuick(\''+ds+'\')" aria-label="'+(min>0?'Add 20 minutes':'Log 20 minutes')+'">'+(min>0?'+20':'20m')+'</button>'+
+      '<input id="cardioMin_'+ds+'" type="number" inputmode="numeric" min="0" step="5" placeholder="20" value="'+(min>0?cardioEsc(min):'')+'" onchange="cardioDayChange(\''+ds+'\')" aria-label="Minutes">'+
+      '<input id="cardioHr_'+ds+'" type="number" inputmode="numeric" min="40" max="230" placeholder="bpm" value="'+(hr!==null?cardioEsc(hr):'')+'" onchange="cardioDayChange(\''+ds+'\')" aria-label="Average HR">'+
+      '<button type="button" class="secondary" onclick="cardioClearDay(\''+ds+'\')" aria-label="Clear day">&times;</button>'+
+      '</div>');
+  }
+  box.innerHTML=rows.join("");
+  const met=sessions>=CARDIO_TARGET_MIN;
+  const avg=hrs.length?Math.round(hrs.reduce((a,b)=>a+b,0)/hrs.length):null;
+  const stat=(l,v,sub,cls="")=>'<div class="stat'+cls+'"><div class="label">'+l+'</div><div class="value">'+v+'</div><div class="tiny">'+sub+'</div></div>';
+  const sum=document.getElementById("cardioSummary");
+  if(sum) sum.innerHTML=
+    stat("Sessions", sessions+' / 4&ndash;5'+(met?' &#x2705;':''), met?(sessions>CARDIO_TARGET_MAX?'Above 4&ndash;5 target':'Target hit'):(CARDIO_TARGET_MIN-sessions)+' more to reach 4', met?' met':'')+
+    stat("Total Minutes", Math.round(total)+' min', sessions?(Math.round(total/sessions*10)/10)+' min per session':'No sessions yet')+
+    stat("Avg HR", avg!==null?avg+' bpm':'--', avg!==null?'Across '+hrs.length+' session'+(hrs.length===1?'':'s')+' with HR':'No HR logged');
+  const note=document.getElementById("cardioTargetNote");
+  if(note) note.textContent=met?"\u2705 "+sessions+" sessions this week: 4\u20135 target reached.":"";
+}
+
 function renderRecovery(){
   const el=document.getElementById("recDate"); if(!el)return; if(!el.value)el.value=today();
   const d=data(), date=el.value, z=(d.zeppSleep||{})[date], a=sleepAsleep(d,date), vt=(d.zeppVitals||{})[date], ost=officialStepsFor(d,date);
