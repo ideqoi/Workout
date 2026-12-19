@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Bob's Tracker"/>
 <meta name="theme-color" content="#070b12"/>
-<title>Bob's Corner v3.55</title>
+<title>Bob's Corner v3.56</title>
 <style>
 :root{
   --bg:#070b12;--panel:#111827;--panel2:#0b1220;--soft:#1f2937;--line:#2f3a4c;
@@ -246,7 +246,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   <div class="header-top">
     <div>
       <h1>Bob's Corner &#x1F9EA;</h1>
-      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.55</div>
+      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.56</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span id="syncStatusBadge" class="sync-indicator synced">&#x2601;&#xFE0F; Synced</span>
@@ -384,9 +384,9 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   </div>
   <div class="card">
     <h2>Weight Graph</h2>
-    <div class="legendRow"><span style="color:#3b82f6">&#9632; Daily weight</span><span style="color:#22c55e">&#9632; Rolling 7-day average</span><span style="color:#f59e0b">&#9473;&#9679; Sat&ndash;Fri avg (week to date)</span><span style="color:#a855f7">&#9476; &#9476; Goal pace</span></div>
+    <div class="legendRow"><span style="color:#3b82f6">&#9632; Daily weight</span><span style="color:#f59e0b">&#9473;&#9679; Sat&ndash;Fri avg (week to date)</span><span style="color:#a855f7">&#9476; &#9476; Goal pace</span></div>
     <canvas id="cutChart" class="progressCanvas" width="900" height="380"></canvas>
-    <div id="cutChartDetail" class="progressDetail">Tap a point for date, daily weight, rolling 7-day average, and Sat&ndash;Fri week-to-date average.</div>
+    <div id="cutChartDetail" class="progressDetail">Tap a point for date, daily weight, and Sat&ndash;Fri week-to-date average.</div>
   </div>
   <div class="card">
     <h2>Sat&ndash;Fri Weekly Averages</h2>
@@ -848,6 +848,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     <div class="card">
     <details>
     <summary style="cursor:pointer"><h2 style="display:inline">Version 3.17 Changelog</h2> <span class="versionchip">Bob's Corner</span></summary>
+    <div class="tiny"><b>Dec 19, 2026 &mdash; v3.56 Simpler Cut graph:</b> The Cut tab Weight Graph now shows only daily weigh-ins, the Sat&ndash;Fri weekly average, and the 1 lb/week goal pace line. The rolling 7-day average line and its legend entry were removed from the graph; the rolling 7-day average is still calculated and shown in the Cut stats, Pace vs goal, and Home readouts.<br></div>
     <div class="tiny"><b>Dec 18, 2026 &mdash; v3.55 Cardio tab:</b> New Cardio tab in the top nav for Elliptical (target 4&ndash;5 sessions/week, 20-min increments). A weekly summary card shows the Sat&ndash;Fri week with Prev / This Week / Next, sessions vs 4&ndash;5 (marked when 4+ is hit), total minutes and average HR. Below it all 7 days (Sat to Fri) can be logged: a quick <b>20m</b> button (sets 20 if empty, adds 20 if already logged, then labeled <b>+20</b>), Min and Avg HR boxes that auto-save, and &times; to clear that day. Cardio is saved in settings (Drive / file backup); old backups load unchanged. Steps, sleep, food and workouts are unchanged.</div>
     <div class="tiny" style="margin-top:6px"><b>Dec 17, 2026 &mdash; v3.54 Full sticky rest timer + Wed DB Bicep Curl:</b> (1) The blue rest timer bar now tracks the header height dynamically so the full timer stays visible anywhere on the page while scrolling on phone or desktop. (2) DB Bicep Curl (standing, 5 lb per DB, 2&times;10, 90 s rest) is now permanently included on Wednesday Legs.</div>
     <div class="tiny" style="margin-top:6px"><b>Dec 16, 2026 &mdash; v3.53 Correct bedtime:</b> Recovery has a new "Correct bedtime" box next to "Correct sleep (hours asleep)". Enter the time you actually got into bed for the selected morning date (12:00 PM or later counts as the evening before; earlier counts as that morning) and tap Save. The Asleep card shows the corrected start, marked "bedtime corrected by you". If your bedtime is earlier than the watch start, the difference is added to time asleep (Asleep card, 7-day trend, sleep chart, table and the short-sleep flag) when the date has a watch sleep record; an hours-asleep correction still wins. A later bedtime only changes the start shown. Clear removes only that date&#39;s bedtime correction. Stored in settings.bedtimeFixes, so it syncs with the backup; older backups load as before. No logged data was changed.<br>&bull; <b>Dec 14, 2026 &mdash; v3.52 DB Farmer's Carry (timed):</b> New timed exercise "DB Farmer's Carry" on Fri Lower, after Standing DB Calf Raise (two dumbbells, weight per DB, 3 sets, default rest 1:30). Each set is logged in seconds in the existing reps slot and shown as "35 lb &times; 40 s" on the card, in Last time and in History; tempo, up and hold don't apply and are hidden. Timed sets are left out of Est. 1RM, rep PRs and volume (the 1RM tab shows the best weight and time instead) and still count as completed sets and workouts. It has the usual per-exercise elbow rating. Trainer plans accept the name, with "reps" as seconds ("30-40s", "40s", "40 s", or a plain number read as seconds); a straight apostrophe is now allowed in plan exercise names. A stored Fri Lower template that still matches a previous default gets the new exercise; a custom stored list gets it added after the calf raise and nothing is removed. No logged data was changed.<br>&bull; <b>Dec 14, 2026 &mdash; v3.51 Train card cleanup + per-exercise rest:</b> (1) Removed the green "Target" line and the purple "Est. 1RM" line from the exercise card (progression, PR and Progress-tab calculations are unchanged). (2) The "Last Log" line is now a clean "Last time (Mon D)" block: one line per set from the most recent earlier log, weight per DB, no tempo marks. (3) The rest timer button shows each exercise's rest as m:ss (180s for heavy compounds, 120s, 90s for accessories; all other exercises unchanged), and a trainer plan can set it with an optional whole-number "rest" (0&ndash;900 seconds) per exercise; the Plan line shows "rest m:ss" when the plan sets one. No logged data was changed.</div>
@@ -4702,7 +4703,7 @@ function drawCutChart(c){
   cv._points=[]; cv._wtd=[];
   if(!g.length){ ctx.fillStyle=muted; ctx.font="26px system-ui"; ctx.fillText("No weigh-ins from "+cutFmtDay(c.anchor)+" yet",35,H/2); return; }
   const wp=c.satFri||[];
-  const vals=[...g.map(x=>numeric(x.weight)),...g.map(x=>x.rolling),...wp.map(p=>p.mean)].filter(Number.isFinite);
+  const vals=[...g.map(x=>numeric(x.weight)),...wp.map(p=>p.mean)].filter(Number.isFinite); // v3.56: rolling line no longer drawn
   const pace=(typeof cutPaceData==="function")?cutPaceData(data(),c):null;
   const goalEndDate=addDaysKey(c.anchor,Math.max(dateDiffDays(g.at(-1).date,c.anchor),6));
   if(pace&&pace.startW!==null){ vals.push(pace.goalAt(c.anchor)); vals.push(pace.goalAt(goalEndDate)); }
@@ -4723,9 +4724,7 @@ function drawCutChart(c){
   ctx.strokeStyle="#3b82f6"; ctx.lineWidth=4; ctx.beginPath();
   g.forEach((p,i)=>{const x=X(p.date),y=Y(numeric(p.weight)); i?ctx.lineTo(x,y):ctx.moveTo(x,y);}); ctx.stroke();
   g.forEach(p=>{ctx.beginPath(); ctx.arc(X(p.date),Y(numeric(p.weight)),6,0,Math.PI*2); ctx.fillStyle="#3b82f6"; ctx.fill();});
-  // rolling line
-  ctx.strokeStyle="#22c55e"; ctx.lineWidth=5; ctx.beginPath();
-  g.forEach((p,i)=>{const x=X(p.date),y=Y(p.rolling); i?ctx.lineTo(x,y):ctx.moveTo(x,y);}); ctx.stroke();
+  // v3.56: rolling 7-day average line removed from the chart (calculation kept for stats and pace)
   // v3.50 Sat-Fri weekly line: cut start point, then one point per Sat-Fri week (Friday), current week = one week-to-date point. One connected line.
   ctx.strokeStyle="#f59e0b"; ctx.fillStyle="#f59e0b"; ctx.lineWidth=8; ctx.lineJoin="round"; ctx.lineCap="round";
   if(wp.length>1){ ctx.beginPath(); wp.forEach((p,i)=>{const x=X(p.date),y=Y(p.mean); i?ctx.lineTo(x,y):ctx.moveTo(x,y);}); ctx.stroke(); }
@@ -4748,7 +4747,7 @@ function attachCutInteractions(){
     const rect=cv.getBoundingClientRect(), px=(e.clientX-rect.left)*(cv.width/rect.width), pts=cv._points||[];
     const out=document.getElementById("cutChartDetail"); if(!out||!pts.length) return;
     const p=pts.reduce((a,b)=>Math.abs(b.x-px)<Math.abs(a.x-px)?b:a,pts[0]);
-    let txt=cutFmtDay(p.date)+" \u2022 Daily "+p.weight.toFixed(1)+" lb \u2022 Rolling 7-day "+p.avg.toFixed(1)+" lb";
+    let txt=cutFmtDay(p.date)+" \u2022 Daily "+p.weight.toFixed(1)+" lb";
     const wk=(cv._wtd||[]).find(w=>w.date===p.date);
     if(wk&&wk.kind==="start") txt+=" \u2022 Sat\u2013Fri line start (cut start weight) "+wk.mean.toFixed(1)+" lb";
     else if(wk&&wk.kind==="week") txt+=" \u2022 Sat\u2013Fri week average "+wk.mean.toFixed(1)+" lb ("+formatWeighInCount(wk.count)+", "+cutFmtRange(wk.start,wk.end)+")";
