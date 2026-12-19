@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Bob's Tracker"/>
 <meta name="theme-color" content="#070b12"/>
-<title>Bob's Corner v3.56</title>
+<title>Bob's Corner v3.57</title>
 <style>
 :root{
   --bg:#070b12;--panel:#111827;--panel2:#0b1220;--soft:#1f2937;--line:#2f3a4c;
@@ -246,7 +246,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   <div class="header-top">
     <div>
       <h1>Bob's Corner &#x1F9EA;</h1>
-      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.56</div>
+      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.57</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span id="syncStatusBadge" class="sync-indicator synced">&#x2601;&#xFE0F; Synced</span>
@@ -848,7 +848,8 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     <div class="card">
     <details>
     <summary style="cursor:pointer"><h2 style="display:inline">Version 3.17 Changelog</h2> <span class="versionchip">Bob's Corner</span></summary>
-    <div class="tiny"><b>Dec 19, 2026 &mdash; v3.56 Simpler Cut graph:</b> The Cut tab Weight Graph now shows only daily weigh-ins, the Sat&ndash;Fri weekly average, and the 1 lb/week goal pace line. The rolling 7-day average line and its legend entry were removed from the graph; the rolling 7-day average is still calculated and shown in the Cut stats, Pace vs goal, and Home readouts.<br></div>
+    <div class="tiny"><b>Dec 19, 2026 &mdash; v3.57 Cut pace on the Sat&ndash;Fri average:</b> The Cut tab "Pace vs goal" card now uses the Sat&ndash;Fri average instead of the rolling 7-day average. Ahead/behind pace compares the current Sat&ndash;Fri week-to-date average (or the latest Sat&ndash;Fri week with weigh-ins, if this week has none yet) with the goal line on that point's plotted date. Current rate and the Projected 150 lb date use the least-squares trend of the Sat&ndash;Fri series (cut start point plus each Sat&ndash;Fri weekly average). The Rolling 7-day average stat card is unchanged. The card also shows the original target date for 150 lb (start weight on the Dec 4 anchor at the goal pace, e.g. 165.1 lb on Dec 4 at 1 lb/week = Mar 20, 2027) and how many days ahead or behind that original target the current projected date is.<br></div>
+    <div class="tiny" style="margin-top:6px"><b>Dec 19, 2026 &mdash; v3.56 Simpler Cut graph:</b> The Cut tab Weight Graph now shows only daily weigh-ins, the Sat&ndash;Fri weekly average, and the 1 lb/week goal pace line. The rolling 7-day average line and its legend entry were removed from the graph; the rolling 7-day average is still calculated and shown in the Cut stats, Pace vs goal, and Home readouts.<br></div>
     <div class="tiny"><b>Dec 18, 2026 &mdash; v3.55 Cardio tab:</b> New Cardio tab in the top nav for Elliptical (target 4&ndash;5 sessions/week, 20-min increments). A weekly summary card shows the Sat&ndash;Fri week with Prev / This Week / Next, sessions vs 4&ndash;5 (marked when 4+ is hit), total minutes and average HR. Below it all 7 days (Sat to Fri) can be logged: a quick <b>20m</b> button (sets 20 if empty, adds 20 if already logged, then labeled <b>+20</b>), Min and Avg HR boxes that auto-save, and &times; to clear that day. Cardio is saved in settings (Drive / file backup); old backups load unchanged. Steps, sleep, food and workouts are unchanged.</div>
     <div class="tiny" style="margin-top:6px"><b>Dec 17, 2026 &mdash; v3.54 Full sticky rest timer + Wed DB Bicep Curl:</b> (1) The blue rest timer bar now tracks the header height dynamically so the full timer stays visible anywhere on the page while scrolling on phone or desktop. (2) DB Bicep Curl (standing, 5 lb per DB, 2&times;10, 90 s rest) is now permanently included on Wednesday Legs.</div>
     <div class="tiny" style="margin-top:6px"><b>Dec 16, 2026 &mdash; v3.53 Correct bedtime:</b> Recovery has a new "Correct bedtime" box next to "Correct sleep (hours asleep)". Enter the time you actually got into bed for the selected morning date (12:00 PM or later counts as the evening before; earlier counts as that morning) and tap Save. The Asleep card shows the corrected start, marked "bedtime corrected by you". If your bedtime is earlier than the watch start, the difference is added to time asleep (Asleep card, 7-day trend, sleep chart, table and the short-sleep flag) when the date has a watch sleep record; an hours-asleep correction still wins. A later bedtime only changes the start shown. Clear removes only that date&#39;s bedtime correction. Stored in settings.bedtimeFixes, so it syncs with the backup; older backups load as before. No logged data was changed.<br>&bull; <b>Dec 14, 2026 &mdash; v3.52 DB Farmer's Carry (timed):</b> New timed exercise "DB Farmer's Carry" on Fri Lower, after Standing DB Calf Raise (two dumbbells, weight per DB, 3 sets, default rest 1:30). Each set is logged in seconds in the existing reps slot and shown as "35 lb &times; 40 s" on the card, in Last time and in History; tempo, up and hold don't apply and are hidden. Timed sets are left out of Est. 1RM, rep PRs and volume (the 1RM tab shows the best weight and time instead) and still count as completed sets and workouts. It has the usual per-exercise elbow rating. Trainer plans accept the name, with "reps" as seconds ("30-40s", "40s", "40 s", or a plain number read as seconds); a straight apostrophe is now allowed in plan exercise names. A stored Fri Lower template that still matches a previous default gets the new exercise; a custom stored list gets it added after the calf raise and nothing is removed. No logged data was changed.<br>&bull; <b>Dec 14, 2026 &mdash; v3.51 Train card cleanup + per-exercise rest:</b> (1) Removed the green "Target" line and the purple "Est. 1RM" line from the exercise card (progression, PR and Progress-tab calculations are unchanged). (2) The "Last Log" line is now a clean "Last time (Mon D)" block: one line per set from the most recent earlier log, weight per DB, no tempo marks. (3) The rest timer button shows each exercise's rest as m:ss (180s for heavy compounds, 120s, 90s for accessories; all other exercises unchanged), and a trainer plan can set it with an optional whole-number "rest" (0&ndash;900 seconds) per exercise; the Plan line shows "rest m:ss" when the plan sets one. No logged data was changed.</div>
@@ -4573,7 +4574,7 @@ function cutData(d,todayStr){
 /* ===== v3.49 Pace vs goal (Cut tab) =====
    Goal line: startWeight (Cut tab start weight, from data) at the anchor (settings.cutTargetsFrom), dropping settings.cutGoalRatePerWeek lb/week (default 1).
    Settings live inside the existing settings object; defaults are applied on read and never written unless edited. */
-const CUT_PACE_GOAL_WEIGHT_DEFAULT=150, CUT_PACE_RATE_DEFAULT=1, CUT_PACE_ON_PACE_BAND=0.2, CUT_PACE_MIN_WEIGHINS=7;
+const CUT_PACE_GOAL_WEIGHT_DEFAULT=150, CUT_PACE_RATE_DEFAULT=1, CUT_PACE_ON_PACE_BAND=0.2, CUT_PACE_MIN_WEIGHINS=7, CUT_PACE_MIN_SF_POINTS=2; // v3.57: pace uses CUT_PACE_MIN_SF_POINTS Sat-Fri points
 function cutPaceGoalWeight(s){ const n=numeric(s&&s.cutGoalWeight); return (n!==null&&n>0)?n:CUT_PACE_GOAL_WEIGHT_DEFAULT; }
 function cutPaceGoalRate(s){ const n=numeric(s&&s.cutGoalRatePerWeek); return (n!==null&&n>0)?n:CUT_PACE_RATE_DEFAULT; }
 function cutFmtDayYear(ds){ if(!ds) return "\u2014"; const y=String(ds).split("-")[0]; return cutFmtDay(ds)+", "+y; }
@@ -4584,19 +4585,25 @@ function cutPaceData(d,c){
   const startW=(c.start&&Number.isFinite(c.start.weight))?c.start.weight:null;
   const goalAt=ds=>(startW===null)?null:startW-dateDiffDays(ds,anchor)*rate/7;
   const out={anchor,rate,goalWeight,startW,goalAt,status:null,diff:null,proj:null};
-  // pace status: latest available rolling 7-day average vs goal on that average's date
-  const r=c.rolling;
-  if(r && Number.isFinite(r.rolling) && startW!==null){
-    const g=goalAt(r.date), diff=Math.round((r.rolling-g)*100)/100;
-    out.status={date:r.date,avg:r.rolling,goal:g,diff};
+  // v3.57 pace status: latest Sat-Fri series point vs goal line on that point's plotted date.
+  // c.satFri = cut start point, then one point per Sat-Fri week (plotted on its Friday), then the current week's week-to-date point
+  // (plotted on its latest weigh-in day) when the current week has weigh-ins. So the last point is the current Sat-Fri week-to-date
+  // average when this week has weigh-ins, otherwise the latest Sat-Fri week with weigh-ins (same as the graph's latest orange point).
+  const sf=(c.satFri||[]).filter(q=>q && Number.isFinite(q.mean) && q.date>=anchor);
+  const pt=sf.length?sf.at(-1):null;
+  if(pt && startW!==null){
+    const g=goalAt(pt.date), diff=Math.round((pt.mean-g)*100)/100;
+    out.status={date:pt.date,avg:pt.mean,goal:g,diff,kind0:pt.kind,start:pt.start,end:pt.end,count:pt.count,
+      current:pt.kind!=="start" && !!(c.currentWeek && pt.start===c.currentWeek.start)};
     out.diff=diff;
     out.status.kind = Math.abs(diff)<=CUT_PACE_ON_PACE_BAND ? "on" : (diff<0 ? "ahead" : "behind");
   }
-  // projection: least-squares slope (lb/day) of rolling 7-day average points on weigh-in days on/after the anchor
-  const pts=(c.series||[]).filter(p=>p.date>=anchor && Number.isFinite(p.rolling)).map(p=>({date:p.date,x:dateDiffDays(p.date,anchor),y:p.rolling}));
+  // v3.57 projection: least-squares slope (lb/day) of the Sat-Fri series points (cut start point + Sat-Fri weekly averages,
+  // including the current week's week-to-date average) plotted on/after the anchor
+  const pts=sf.map(p=>({date:p.date,x:dateDiffDays(p.date,anchor),y:p.mean}));
   const pr={count:pts.length,slope:null,date:null,reason:null,ratePerWeek:null};
   if(pts.length){ pr.latest=pts.at(-1); }
-  if(pts.length<CUT_PACE_MIN_WEIGHINS){ pr.reason="few"; }
+  if(pts.length<CUT_PACE_MIN_SF_POINTS){ pr.reason="few"; }
   else{
     const n=pts.length, mx=pts.reduce((a,p)=>a+p.x,0)/n, my=pts.reduce((a,p)=>a+p.y,0)/n;
     let num=0,den=0; pts.forEach(p=>{num+=(p.x-mx)*(p.y-my); den+=(p.x-mx)*(p.x-mx);});
@@ -4608,6 +4615,14 @@ function cutPaceData(d,c){
     else{ pr.date=addDaysKey(last.date, Math.round((last.y-goalWeight)/(-slope))); }
   }
   out.proj=pr;
+  // v3.57 original target date for the goal weight: start weight on the anchor, dropping rate lb/week
+  out.origTarget=null; out.vsTarget=null;
+  if(startW!==null && rate>0){
+    const od=Math.max(0,Math.round(((startW-goalWeight)/rate)*7));
+    out.origTarget={date:addDaysKey(anchor,od),days:od};
+    if(pr.date){ out.vsTarget=dateDiffDays(out.origTarget.date,pr.date); } // + = projected earlier than original target (ahead)
+    else if(pr.reason==="reached" && pr.latest){ out.vsTarget=dateDiffDays(out.origTarget.date,pr.latest.date); }
+  }
   return out;
 }
 function renderCutPace(d,c){
@@ -4616,7 +4631,7 @@ function renderCutPace(d,c){
   const rateTxt=(Math.round(p.rate*100)/100)+" lb/week";
   let html='';
   if(!p.status){
-    html+='<div style="font-size:20px;font-weight:700">\u2014</div><div class="tiny">'+(p.startW===null?("No start weight: no weigh-in on or before "+A):"No rolling 7-day average yet")+'</div>';
+    html+='<div style="font-size:20px;font-weight:700">\u2014</div><div class="tiny">'+(p.startW===null?("No start weight: no weigh-in on or before "+A):"No Sat\u2013Fri average yet")+'</div>';
   } else {
     const st=p.status, shown=Math.abs(st.diff).toFixed(1);
     let txt, col;
@@ -4624,17 +4639,36 @@ function renderCutPace(d,c){
     else if(st.kind==="ahead"){ txt=shown+" lb ahead of pace"; col="var(--green)"; }
     else { txt=shown+" lb behind pace"; col="var(--red)"; }
     html+='<div id="cutPaceStatus" data-kind="'+st.kind+'" style="font-size:22px;font-weight:800;color:'+col+'">'+txt+'</div>';
-    html+='<div class="tiny" id="cutPaceDetail">As of '+cutFmtDay(st.date)+': rolling 7-day average '+st.avg.toFixed(1)+' lb vs goal '+st.goal.toFixed(2)+' lb. On pace = within &plusmn;0.2 lb.</div>';
+    const wi=n=>n+" weigh-in"+(n===1?"":"s");
+    let lead;
+    if(st.kind0==="start") lead='As of '+cutFmtDay(st.date)+': cut start weight '+st.avg.toFixed(1)+' lb';
+    else if(st.current) lead='This week Sat\u2013Fri avg ('+cutFmtRange(st.start,st.end)+', '+wi(st.count)+(st.kind0==="wtd"?", week to date":"")+'): '+st.avg.toFixed(1)+' lb';
+    else lead='As of '+cutFmtDay(st.date)+': Sat\u2013Fri avg ('+cutFmtRange(st.start,st.end)+', '+wi(st.count)+') '+st.avg.toFixed(1)+' lb';
+    html+='<div class="tiny" id="cutPaceDetail">'+lead+' vs goal '+st.goal.toFixed(2)+' lb. On pace = within &plusmn;0.2 lb.</div>';
   }
   html+='<div class="tiny" style="margin-top:4px">Goal line: '+(p.startW!==null?p.startW.toFixed(1)+' lb':'start weight')+' on '+A+', \u2212'+rateTxt+'.</div>';
   const pr=p.proj, gw=Math.round(p.goalWeight*10)/10;
   let pv, ph;
-  if(pr.reason==="few"){ pv="\u2014"; ph="Needs "+CUT_PACE_MIN_WEIGHINS+" weigh-in days since "+A+" ("+pr.count+" so far, counting "+A+")."; }
-  else if(pr.reason==="notLosing"){ pv="\u2014"; ph="Rolling average is flat or rising ("+(pr.ratePerWeek>0?"+":"")+(pr.ratePerWeek).toFixed(2)+" lb/week), so no projection."; }
-  else if(pr.reason==="reached"){ pv="Reached"; ph="Latest rolling average "+pr.latest.y.toFixed(1)+" lb is at or below "+gw+" lb."; }
-  else { pv=cutFmtDayYear(pr.date); ph="From the rolling average trend since "+A+": "+pr.ratePerWeek.toFixed(2)+" lb/week ("+pr.count+" weigh-in days)."; }
+  if(pr.reason==="few"){ pv="\u2014"; ph="Needs "+CUT_PACE_MIN_SF_POINTS+" Sat\u2013Fri points since "+A+" ("+pr.count+" so far, counting the cut start point)."; }
+  else if(pr.reason==="notLosing"){ pv="\u2014"; ph="Sat\u2013Fri average is flat or rising ("+(pr.ratePerWeek>0?"+":"")+(pr.ratePerWeek).toFixed(2)+" lb/week), so no projection."; }
+  else if(pr.reason==="reached"){ pv="Reached"; ph="Latest Sat\u2013Fri average "+pr.latest.y.toFixed(1)+" lb is at or below "+gw+" lb."; }
+  else { pv=cutFmtDayYear(pr.date); ph="From the Sat\u2013Fri average trend since "+A+": "+pr.ratePerWeek.toFixed(2)+" lb/week ("+pr.count+" Sat\u2013Fri points)."; }
   html+='<div class="progressStats" style="margin-top:10px">'+cutStat("Projected "+gw+" lb",'<span id="cutPaceProj">'+pv+'</span>',ph)
-      + cutStat("Current rate",pr.ratePerWeek===null?"\u2014":((pr.ratePerWeek>0?"+":pr.ratePerWeek<0?"\u2212":"")+Math.abs(pr.ratePerWeek).toFixed(2)+" lb/week"),pr.ratePerWeek===null?("Slope of the rolling average needs "+CUT_PACE_MIN_WEIGHINS+" weigh-in days since "+A):("Least-squares slope of the rolling 7-day average since "+A+" (\u2212 = losing)"))
+      + cutStat("Original target "+gw+" lb",'<span id="cutPaceOrigTarget">'+(p.origTarget?cutFmtDayYear(p.origTarget.date):"\u2014")+'</span>',
+          p.origTarget?((p.startW).toFixed(1)+" lb on "+A+" \u2212 "+rateTxt+", "+p.origTarget.days+" days"):("No start weight: no weigh-in on or before "+A))
+      + cutStat("Vs original target",(function(){
+          if(!p.origTarget) return "\u2014";
+          if(pr.reason==="reached"){ const v=p.vsTarget; return '<span id="cutPaceVsTarget" data-days="'+(v===null?"":v)+'">Reached'+(v!==null&&v>0?(" ("+v+" day"+(v===1?"":"s")+" early)"):"")+'</span>'; }
+          if(!pr.date||p.vsTarget===null) return '<span id="cutPaceVsTarget">\u2014</span>';
+          const v=p.vsTarget;
+          return '<span id="cutPaceVsTarget" data-days="'+v+'">'+(v===0?"On target":(Math.abs(v)+" day"+(Math.abs(v)===1?"":"s")+(v>0?" ahead":" behind")))+'</span>';
+        })(), (function(){
+          if(!p.origTarget) return "";
+          if(pr.reason==="reached") return "Latest Sat\u2013Fri average is already at or below "+gw+" lb (vs original target "+cutFmtDayYear(p.origTarget.date)+")";
+          if(!pr.date) return "No projected "+gw+" lb date yet, so no comparison";
+          return "Projected "+cutFmtDayYear(pr.date)+" vs original target "+cutFmtDayYear(p.origTarget.date);
+        })())
+      + cutStat("Current rate",pr.ratePerWeek===null?"\u2014":((pr.ratePerWeek>0?"+":pr.ratePerWeek<0?"\u2212":"")+Math.abs(pr.ratePerWeek).toFixed(2)+" lb/week"),pr.ratePerWeek===null?("Slope of the Sat\u2013Fri averages needs "+CUT_PACE_MIN_SF_POINTS+" Sat\u2013Fri points since "+A):("Least-squares slope of the Sat\u2013Fri averages since "+A+" (\u2212 = losing)"))
       + '</div>';
   host.innerHTML=html;
 }
