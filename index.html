@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Bob's Tracker"/>
 <meta name="theme-color" content="#070b12"/>
-<title>Bob's Corner v3.57</title>
+<title>Bob's Corner v3.58</title>
 <style>
 :root{
   --bg:#070b12;--panel:#111827;--panel2:#0b1220;--soft:#1f2937;--line:#2f3a4c;
@@ -246,7 +246,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   <div class="header-top">
     <div>
       <h1>Bob's Corner &#x1F9EA;</h1>
-      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.57</div>
+      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.58</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span id="syncStatusBadge" class="sync-indicator synced">&#x2601;&#xFE0F; Synced</span>
@@ -848,6 +848,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     <div class="card">
     <details>
     <summary style="cursor:pointer"><h2 style="display:inline">Version 3.17 Changelog</h2> <span class="versionchip">Bob's Corner</span></summary>
+    <div class="tiny"><b>Dec 20, 2026 &mdash; v3.58 Thursday Upper rebalance (9 chest / 9 shoulders):</b> Thursday Upper now starts with Flat DB Bench Press (3 sets &bull; 10 reps &bull; 50 lb per DB, same defaults as Monday Push, 3:00 rest) and DB Lateral Raise is removed from Thursday Upper (it stays on Monday Push). Order: Flat DB Bench Press, Seated DB Shoulder Press &bull; Bench Position 5, Chest-Supported DB Row (Elbows Flared), DB Kickback, Slow DB Wrist Curl. A one-time migration (settings.thuUpperRebalanceV358) updates a saved Thursday Upper template and Thursday Upper trainer plans the same way; past logged workouts are never changed.<br></div>
     <div class="tiny"><b>Dec 19, 2026 &mdash; v3.57 Cut pace on the Sat&ndash;Fri average:</b> The Cut tab "Pace vs goal" card now uses the Sat&ndash;Fri average instead of the rolling 7-day average. Ahead/behind pace compares the current Sat&ndash;Fri week-to-date average (or the latest Sat&ndash;Fri week with weigh-ins, if this week has none yet) with the goal line on that point's plotted date. Current rate and the Projected 150 lb date use the least-squares trend of the Sat&ndash;Fri series (cut start point plus each Sat&ndash;Fri weekly average). The Rolling 7-day average stat card is unchanged. The card also shows the original target date for 150 lb (start weight on the Dec 4 anchor at the goal pace, e.g. 165.1 lb on Dec 4 at 1 lb/week = Mar 20, 2027) and how many days ahead or behind that original target the current projected date is.<br></div>
     <div class="tiny" style="margin-top:6px"><b>Dec 19, 2026 &mdash; v3.56 Simpler Cut graph:</b> The Cut tab Weight Graph now shows only daily weigh-ins, the Sat&ndash;Fri weekly average, and the 1 lb/week goal pace line. The rolling 7-day average line and its legend entry were removed from the graph; the rolling 7-day average is still calculated and shown in the Cut stats, Pace vs goal, and Home readouts.<br></div>
     <div class="tiny"><b>Dec 18, 2026 &mdash; v3.55 Cardio tab:</b> New Cardio tab in the top nav for Elliptical (target 4&ndash;5 sessions/week, 20-min increments). A weekly summary card shows the Sat&ndash;Fri week with Prev / This Week / Next, sessions vs 4&ndash;5 (marked when 4+ is hit), total minutes and average HR. Below it all 7 days (Sat to Fri) can be logged: a quick <b>20m</b> button (sets 20 if empty, adds 20 if already logged, then labeled <b>+20</b>), Min and Avg HR boxes that auto-save, and &times; to clear that day. Cardio is saved in settings (Drive / file backup); old backups load unchanged. Steps, sleep, food and workouts are unchanged.</div>
@@ -1851,10 +1852,10 @@ const workouts={
  {name:"DB Bicep Curl",target:"2 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 standing, palms up, both arms, no swing, straight wrists, light grip, stop if elbow > 2",rest:90,defaultTempo:3,defaultUp:1,defaultHold:0,sets:2,defaultWeight:"5",loadLabel:"per DB"}
 ],
 "Upper":[
+ {name:"Flat DB Bench Press",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 dense mid/lower chest \u2022 50s earned (up from 45s)",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"50",loadLabel:"per DB"},
  {name:"Seated DB Shoulder Press \u2022 Bench Position 5",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 75-80\u00B0 scapular plane",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"45",loadLabel:"per DB"},
- {name:"DB Kickback",target:"3 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 chest-supported, both arms at once, upper arms pinned, squeeze at lockout",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"17.5",loadLabel:"per DB"},
  {name:"Chest-Supported DB Row (Elbows Flared)",target:"3 sets \u2022 12 reps \u2022 1s up / 3s down \u2022 both arms at once, elbows flared, pull to upper back, 1s squeeze",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"30",loadLabel:"per DB"},
- {name:"DB Lateral Raise",target:"3 sets \u2022 12-15 reps \u2022 1s up / 3s down \u2022 lead with elbows",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"17.5",loadLabel:"per DB"},
+ {name:"DB Kickback",target:"3 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 chest-supported, both arms at once, upper arms pinned, squeeze at lockout",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"17.5",loadLabel:"per DB"},
  {name:"Slow DB Wrist Curl",target:"2 sets \u2022 15 reps \u2022 1s up / 4s down \u2022 both arms at once, forearms on bench, elbow-friendly",rest:45,defaultTempo:4,defaultUp:1,defaultHold:1,sets:2,defaultWeight:"12.5",loadLabel:"per DB"}
 ],
 "Lower":[
@@ -2179,6 +2180,47 @@ function migrateWedBicepCurlV354(){
     changed=true;
   });
   d.settings.wedBicepCurlV354=true;
+  localStorage.setItem(STORE_KEY, JSON.stringify(d));
+  return changed;
+}
+/* v3.58: Thursday Upper rebalance (9 chest / 9 shoulders). The built-in Upper default now starts with Flat DB Bench Press and has no DB Lateral Raise.
+   One-time: a stored Thursday Upper template that is still the v3.57 default is replaced by the new default; a custom stored list loses DB Lateral Raise and gets
+   Flat DB Bench Press inserted at the top (other custom edits kept). Saved Thursday Upper trainer plans (settings.workoutPlans, day Upper) get the same change.
+   Never touches d.workouts (logged sessions), swaps, Monday Push or any other day. */
+const UPPER_DEFAULT_V357=["Seated DB Shoulder Press","DB Kickback","Chest-Supported DB Row (Elbows Flared)","DB Lateral Raise","Slow DB Wrist Curl"];
+function migrateThuUpperRebalanceV358(){
+  if(!localStorage.getItem(STORE_KEY)) return false;
+  const d=data();
+  d.settings=d.settings||{};
+  if(d.settings.thuUpperRebalanceV358) return false;
+  const FLAT="Flat DB Bench Press", LAT="DB Lateral Raise";
+  const base=n=>baseExerciseName(typeof n==="string"?n:((n&&n.name)||""));
+  let changed=false;
+  const def=(workouts.Upper||[]).find(e=>e.name===FLAT);
+  if(def) storedProgramMaps(d).forEach(map=>{
+    if(!Array.isArray(map.Upper) || !map.Upper.length) return;
+    const names=templateDayNames(map.Upper);
+    if([UPPER_DEFAULT_V357,...(PREVIOUS_TEMPLATE_NAMES.Upper||[])].some(k=>templateNamesMatch(names,k))){
+      map.Upper=workouts.Upper.map(e=>Object.assign({},e)); changed=true; return;
+    }
+    const before=JSON.stringify(map.Upper);
+    map.Upper=map.Upper.filter(x=>base(x)!==LAT);
+    if(!map.Upper.some(x=>base(x)===FLAT)) map.Upper.unshift((typeof map.Upper[0]==="string")?FLAT:Object.assign({},def));
+    if(JSON.stringify(map.Upper)!==before) changed=true;
+  });
+  const plans=d.settings.workoutPlans;
+  if(def && plans && typeof plans==="object" && !Array.isArray(plans)) Object.keys(plans).forEach(ds=>{
+    const p=plans[ds];
+    if(!p || typeof p!=="object" || !Array.isArray(p.exercises)) return;
+    let day=p.day;
+    if(!day){ const t=new Date(String(p.date||ds)+"T12:00:00"); day=isNaN(t)?null:({4:"Upper"})[t.getDay()]; }
+    if(day!=="Upper") return;
+    const before=JSON.stringify(p.exercises);
+    p.exercises=p.exercises.filter(x=>base(x)!==LAT);
+    if(!p.exercises.some(x=>base(x)===FLAT)) p.exercises.unshift({name:FLAT,load:def.loadLabel||"per DB",weightPerDb:numeric(def.defaultWeight),sets:def.sets||3,reps:"10",tempo:"3s lowering",pause:"1s at the bottom",rest:DEFAULT_REST[FLAT]||180});
+    if(JSON.stringify(p.exercises)!==before) changed=true;
+  });
+  d.settings.thuUpperRebalanceV358=true;
   localStorage.setItem(STORE_KEY, JSON.stringify(d));
   return changed;
 }
@@ -5092,7 +5134,7 @@ function importDataFromFile(){
       seedCheckInBaselines();
       seedChinUpTestSession();
       persistBodyWeightNormalization();
-      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateThuUpperRebalanceV358(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
       loadBodyForDate();
       renderAll(); loadJournalForDate(); renderTemplateManager();
       alert("Backup loaded into the app.");
@@ -5279,7 +5321,7 @@ function migrate2650DayTemplates(){
   }catch(e){}
 }
 
-function renderAll(){try{migrateFarmersCarryV352(); migrateWedBicepCurlV354();}catch(e){} try{persistBodyWeightNormalization();}catch(e){} try{setTimeout(updateWeight7,0);}catch(e){} try{renderVaultGrid();}catch(e){}
+function renderAll(){try{migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateThuUpperRebalanceV358();}catch(e){} try{persistBodyWeightNormalization();}catch(e){} try{setTimeout(updateWeight7,0);}catch(e){} try{renderVaultGrid();}catch(e){}
   loadCutSettings();
   renderDash();
   try{
@@ -5391,7 +5433,7 @@ lastKnownToday=today();
 seedChinUpTestSession();
 seedCheckInBaselines();
 persistBodyWeightNormalization();
-migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateThuUpperRebalanceV358(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
 loadBodyForDate();
 setTimeout(()=>{pullZeppSteps(true);showZeppInfo();},800);
 renderWorkout();
