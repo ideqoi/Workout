@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Bob's Tracker"/>
 <meta name="theme-color" content="#070b12"/>
-<title>Bob's Corner v3.58</title>
+<title>Bob's Corner v3.59</title>
 <style>
 :root{
   --bg:#070b12;--panel:#111827;--panel2:#0b1220;--soft:#1f2937;--line:#2f3a4c;
@@ -246,7 +246,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   <div class="header-top">
     <div>
       <h1>Bob's Corner &#x1F9EA;</h1>
-      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.58</div>
+      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.59</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span id="syncStatusBadge" class="sync-indicator synced">&#x2601;&#xFE0F; Synced</span>
@@ -848,6 +848,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     <div class="card">
     <details>
     <summary style="cursor:pointer"><h2 style="display:inline">Version 3.17 Changelog</h2> <span class="versionchip">Bob's Corner</span></summary>
+    <div class="tiny"><b>Dec 22, 2026 &mdash; v3.59 Cut days counter:</b> The Cut tab stat tiles now include <b>Days on cut</b>, counting elapsed calendar days since the Dec 4, 2026 cut start (Dec 4 = 0 days). Existing tiles, Pace vs goal, the Weight Graph and all logged data are unchanged.<br></div>
     <div class="tiny"><b>Dec 20, 2026 &mdash; v3.58 Thursday Upper rebalance (9 chest / 9 shoulders):</b> Thursday Upper now starts with Flat DB Bench Press (3 sets &bull; 10 reps &bull; 50 lb per DB, same defaults as Monday Push, 3:00 rest) and DB Lateral Raise is removed from Thursday Upper (it stays on Monday Push). Order: Flat DB Bench Press, Seated DB Shoulder Press &bull; Bench Position 5, Chest-Supported DB Row (Elbows Flared), DB Kickback, Slow DB Wrist Curl. A one-time migration (settings.thuUpperRebalanceV358) updates a saved Thursday Upper template and Thursday Upper trainer plans the same way; past logged workouts are never changed.<br></div>
     <div class="tiny"><b>Dec 19, 2026 &mdash; v3.57 Cut pace on the Sat&ndash;Fri average:</b> The Cut tab "Pace vs goal" card now uses the Sat&ndash;Fri average instead of the rolling 7-day average. Ahead/behind pace compares the current Sat&ndash;Fri week-to-date average (or the latest Sat&ndash;Fri week with weigh-ins, if this week has none yet) with the goal line on that point's plotted date. Current rate and the Projected 150 lb date use the least-squares trend of the Sat&ndash;Fri series (cut start point plus each Sat&ndash;Fri weekly average). The Rolling 7-day average stat card is unchanged. The card also shows the original target date for 150 lb (start weight on the Dec 4 anchor at the goal pace, e.g. 165.1 lb on Dec 4 at 1 lb/week = Mar 20, 2027) and how many days ahead or behind that original target the current projected date is.<br></div>
     <div class="tiny" style="margin-top:6px"><b>Dec 19, 2026 &mdash; v3.56 Simpler Cut graph:</b> The Cut tab Weight Graph now shows only daily weigh-ins, the Sat&ndash;Fri weekly average, and the 1 lb/week goal pace line. The rolling 7-day average line and its legend entry were removed from the graph; the rolling 7-day average is still calculated and shown in the Cut stats, Pace vs goal, and Home readouts.<br></div>
@@ -4714,6 +4715,14 @@ function renderCutPace(d,c){
       + '</div>';
   host.innerHTML=html;
 }
+// v3.59: elapsed calendar days since the cut start (Dec 4, 2026 = 0), DST-safe via UTC midnight of each YYYY-MM-DD; never below 0.
+function cutDaysOnCut(start,todayStr){
+  const u=ds=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ds||""));return m?Date.UTC(+m[1],+m[2]-1,+m[3]):null;};
+  const a=u(start), b=u(todayStr);
+  if(a===null||b===null) return 0;
+  return Math.max(0,Math.round((b-a)/86400000));
+}
+function cutDaysOnCutText(n){ return n+" day"+(n===1?"":"s"); }
 function cutStat(label,value,hint){
   return '<div class="miniStat"><div class="label">'+label+'</div><div class="value">'+value+'</div>'+(hint?'<div class="tiny">'+hint+'</div>':'')+'</div>';
 }
@@ -4732,6 +4741,7 @@ function renderCut(){
   const bl=c.baseline;
   st.push(cutStat("Lost, Sat\u2013Fri basis",cutFmtLost(c.lostWeekly),
     bl.count?(c.lastComplete?("Baseline "+cutFmtRange(bl.start,bl.end)+" ("+bl.mean.toFixed(1)+") \u2212 last complete week "+cutFmtRange(c.lastComplete.start,c.lastComplete.end)+" ("+c.lastComplete.mean.toFixed(1)+")"):("Baseline "+cutFmtRange(bl.start,bl.end)+" is "+bl.mean.toFixed(1)+" lb. First complete cut week ends "+cutFmtDay(addDaysKey(addDaysKey(bl.end,1),6)))):("No baseline: no weigh-ins "+cutFmtRange(bl.start,bl.end))));
+  {const dc=cutDaysOnCut(c.anchor,today()); st.push(cutStat("Days on cut",cutDaysOnCutText(dc),"Since "+cutFmtDayYear(c.anchor)));} // v3.59
   document.getElementById("cutStats").innerHTML=st.join("");
   const pe=document.getElementById("cutPartial");
   if(pe) pe.textContent=c.partial?("In progress: "+cutFmtRange(c.partial.week.start,c.partial.week.end)+" so far "+c.partial.week.mean.toFixed(1)+" lb ("+formatWeighInCount(c.partial.week.count)+") \u2192 "+cutFmtLost(c.partial.lost)+" vs baseline. Not final until the week is complete."):"";
