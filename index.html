@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Bob's Tracker"/>
 <meta name="theme-color" content="#070b12"/>
-<title>Bob's Corner v3.59</title>
+<title>Bob's Corner v3.61</title>
 <style>
 :root{
   --bg:#070b12;--panel:#111827;--panel2:#0b1220;--soft:#1f2937;--line:#2f3a4c;
@@ -246,7 +246,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   <div class="header-top">
     <div>
       <h1>Bob's Corner &#x1F9EA;</h1>
-      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.59</div>
+      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.61</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span id="syncStatusBadge" class="sync-indicator synced">&#x2601;&#xFE0F; Synced</span>
@@ -848,6 +848,8 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     <div class="card">
     <details>
     <summary style="cursor:pointer"><h2 style="display:inline">Version 3.17 Changelog</h2> <span class="versionchip">Bob's Corner</span></summary>
+    <div class="tiny"><b>Dec 23, 2026 &mdash; v3.61 Wednesday Legs DB Bicep Curl 3 sets:</b> The built-in Wednesday Legs DB Bicep Curl default is now 3 sets (3&times;10 at 5 lb per DB, standing, palms up, both arms, 3s lowering, 90 s rest, stop if elbow goes above 2) instead of 2 sets. A one-time migration (settings.wedCurl3SetsV361) updates a saved Wednesday Legs template whose DB Bicep Curl is still 2 sets to 3 sets; a curl already at 3 sets or customized to another count is left alone. Past logged workouts and workout plans are never changed.<br></div>
+    <div class="tiny"><b>Dec 23, 2026 &mdash; v3.60 Rest timer keeps time in the background:</b> The workout rest timer now counts down from the real clock (end time minus current time) instead of counting interval ticks, rechecks immediately when you return to the app, and is remembered if the page reloads, so switching to another app no longer pauses it. If the rest finished while you were away, the timer shows as finished when you come back. Controls, the sticky timer bar and per-exercise rest times are unchanged.<br></div>
     <div class="tiny"><b>Dec 22, 2026 &mdash; v3.59 Cut days counter:</b> The Cut tab stat tiles now include <b>Days on cut</b>, counting elapsed calendar days since the Dec 4, 2026 cut start (Dec 4 = 0 days). Existing tiles, Pace vs goal, the Weight Graph and all logged data are unchanged.<br></div>
     <div class="tiny"><b>Dec 20, 2026 &mdash; v3.58 Thursday Upper rebalance (9 chest / 9 shoulders):</b> Thursday Upper now starts with Flat DB Bench Press (3 sets &bull; 10 reps &bull; 50 lb per DB, same defaults as Monday Push, 3:00 rest) and DB Lateral Raise is removed from Thursday Upper (it stays on Monday Push). Order: Flat DB Bench Press, Seated DB Shoulder Press &bull; Bench Position 5, Chest-Supported DB Row (Elbows Flared), DB Kickback, Slow DB Wrist Curl. A one-time migration (settings.thuUpperRebalanceV358) updates a saved Thursday Upper template and Thursday Upper trainer plans the same way; past logged workouts are never changed.<br></div>
     <div class="tiny"><b>Dec 19, 2026 &mdash; v3.57 Cut pace on the Sat&ndash;Fri average:</b> The Cut tab "Pace vs goal" card now uses the Sat&ndash;Fri average instead of the rolling 7-day average. Ahead/behind pace compares the current Sat&ndash;Fri week-to-date average (or the latest Sat&ndash;Fri week with weigh-ins, if this week has none yet) with the goal line on that point's plotted date. Current rate and the Projected 150 lb date use the least-squares trend of the Sat&ndash;Fri series (cut start point plus each Sat&ndash;Fri weekly average). The Rolling 7-day average stat card is unchanged. The card also shows the original target date for 150 lb (start weight on the Dec 4 anchor at the goal pace, e.g. 165.1 lb on Dec 4 at 1 lb/week = Mar 20, 2027) and how many days ahead or behind that original target the current projected date is.<br></div>
@@ -1850,7 +1852,7 @@ const workouts={
  {name:"Heel-Elevated DB Squat (DBs at Sides)",target:"4 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 1s pause at the bottom \u2022 heels on a 2.5–5 lb plate, DBs at your sides turned front to back (or stand on plates if they hit the floor), neutral wrists, straps OK",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:4,defaultWeight:"40",loadLabel:"per DB"},
  {name:"Standing DB Calf Raise",target:"2 sets \u2022 20 reps per side \u2022 up 1 / hold 2 / down 2 / hold 2 \u2022 one leg at a time, single 45 lb DB, set 1 left, set 2 right",rest:60,defaultTempo:2,defaultUp:1,defaultHold:2,sets:2,defaultWeight:"45",loadLabel:"single DB"},
  {name:"DB-on-Chest Floor Crunch",target:"3 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 DB held on chest",rest:75,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"25",loadLabel:"single DB"},
- {name:"DB Bicep Curl",target:"2 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 standing, palms up, both arms, no swing, straight wrists, light grip, stop if elbow > 2",rest:90,defaultTempo:3,defaultUp:1,defaultHold:0,sets:2,defaultWeight:"5",loadLabel:"per DB"}
+ {name:"DB Bicep Curl",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 standing, palms up, both arms, no swing, straight wrists, light grip, stop if elbow > 2",rest:90,defaultTempo:3,defaultUp:1,defaultHold:0,sets:3,defaultWeight:"5",loadLabel:"per DB"}
 ],
 "Upper":[
  {name:"Flat DB Bench Press",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 dense mid/lower chest \u2022 50s earned (up from 45s)",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"50",loadLabel:"per DB"},
@@ -2222,6 +2224,36 @@ function migrateThuUpperRebalanceV358(){
     if(JSON.stringify(p.exercises)!==before) changed=true;
   });
   d.settings.thuUpperRebalanceV358=true;
+  localStorage.setItem(STORE_KEY, JSON.stringify(d));
+  return changed;
+}
+/* v3.61: Wednesday Legs DB Bicep Curl default is now 3 sets (was 2x10). One-time: a stored Wednesday Legs template whose DB Bicep Curl still says
+   2 sets (sets 2, or no sets field but target text "2 sets") gets 3 sets and "2 sets" -> "3 sets" in its target text. A curl already at 3 sets, or customized
+   to any other count, is left as is; string-only entries take the built-in default (now 3). Runs after migrateWedBicepCurlV354, which copies the built-in
+   default. Never touches d.workouts (logged sessions), settings.workoutPlans, settings.exerciseSets or any other day. */
+function migrateWedCurl3SetsV361(){
+  if(!localStorage.getItem(STORE_KEY)) return false;
+  const d=data();
+  d.settings=d.settings||{};
+  if(d.settings.wedCurl3SetsV361) return false;
+  const CURL="DB Bicep Curl";
+  const base=n=>baseExerciseName(typeof n==="string"?n:((n&&n.name)||""));
+  let changed=false;
+  storedProgramMaps(d).forEach(map=>{
+    if(!Array.isArray(map.Legs)) return;
+    map.Legs.forEach(item=>{
+      if(!item || typeof item!=="object" || base(item)!==CURL) return;
+      const hasSets=item.sets!==undefined && item.sets!==null && item.sets!=="";
+      const n=hasSets?Number(item.sets):null;
+      const oldText=typeof item.target==="string" && /^2 sets\b/.test(item.target);
+      if(n===2 || (!hasSets && oldText)){
+        if(n===2) item.sets=3;
+        if(typeof item.target==="string" && /\b2 sets\b/.test(item.target)) item.target=item.target.replace(/\b2 sets\b/,"3 sets");
+        changed=true;
+      }
+    });
+  });
+  d.settings.wedCurl3SetsV361=true;
   localStorage.setItem(STORE_KEY, JSON.stringify(d));
   return changed;
 }
@@ -2837,7 +2869,7 @@ function checkPR(exIndex, exName) {
 function handleSetDone(btn, restSeconds, exIndex, exName) {
   const isDone = btn.classList.toggle('done');
   const rIn=btn.parentElement&&btn.parentElement.querySelector('input[id^="r_"]'); if(rIn){ if(isDone){rIn.dataset.pre='';rIn.classList.remove('prefill');} }
-  if (isDone && restSeconds > 0) startRest(restSeconds);
+  if (isDone && restSeconds > 0) { const sid=rIn&&rIn.id?rIn.id.split('_')[2]:null; startRest(restSeconds, {exerciseIndex: exIndex, exercise: exName, set: sid?Number(sid):null, source:'setDone'}); }
   checkPR(exIndex, exName);
   autoSaveWorkoutDraft();
 }
@@ -2870,24 +2902,153 @@ function syncHeaderHeight(){
     if(h) new ResizeObserver(syncHeaderHeight).observe(h);
   }
 })();
-function startRest(seconds){
-  if(seconds <= 0) return;
-  syncHeaderHeight();
-  clearInterval(timerInt);
-  let t=seconds;
-  const timerEl = document.getElementById("timer");
-  timerEl.classList.remove("hidden");
-  document.getElementById("timeLeft").textContent=t;
-  timerInt=setInterval(()=>{
-    t--; document.getElementById("timeLeft").textContent=t;
-    if(t<=0){
-      clearInterval(timerInt); timerEl.classList.add("hidden");
-      playTimerBeep(); setTimeout(playTimerBeep, 400);
-      if (navigator.vibrate) navigator.vibrate([250, 100, 250, 100, 350]);
-    }
-  },1000);
+/* v3.60 wall-clock rest timer.
+   Remaining time is always computed from a stored end timestamp (endAt - Date.now()), so
+   background throttling/suspension cannot lose time. The active timer is persisted in the
+   separate localStorage key "recompCoach_restTimer" (not part of the backup JSON / settings,
+   and never triggers save()/Drive sync) so a discarded + reloaded page restores it. */
+const REST_TIMER_KEY="recompCoach_restTimer";
+let restTimer=null; // {v, startedAt, endAt, totalMs, durationSec, paused, pausedRemainingMs, exerciseIndex, exercise, set, source, alerted}
+function restRemainingMs(now){
+  if(!restTimer) return 0;
+  if(restTimer.paused) return Math.max(0, Number(restTimer.pausedRemainingMs)||0);
+  return restTimer.endAt-(now===undefined?Date.now():now);
 }
-function cancelTimer() {clearInterval(timerInt); document.getElementById("timer").classList.add("hidden")}
+function persistRestTimer(){
+  try{
+    if(restTimer) localStorage.setItem(REST_TIMER_KEY, JSON.stringify(restTimer));
+    else localStorage.removeItem(REST_TIMER_KEY);
+  }catch(e){}
+}
+function readPersistedRestTimer(){
+  try{
+    const raw=localStorage.getItem(REST_TIMER_KEY);
+    if(!raw) return null;
+    const o=JSON.parse(raw);
+    if(!o||typeof o!=="object"||!Number.isFinite(o.endAt)||!Number.isFinite(o.totalMs)) return null;
+    return o;
+  }catch(e){ return null; }
+}
+function renderRestTimer(){
+  if(!restTimer) return;
+  const rem=restRemainingMs();
+  document.getElementById("timeLeft").textContent=Math.max(0,Math.ceil(rem/1000));
+}
+function startRestTicker(){
+  clearInterval(timerInt);
+  timerInt=setInterval(tickRestTimer,250); // repaint only; the time itself comes from the clock
+}
+function fireRestCompleteAlert(){
+  playTimerBeep(); setTimeout(playTimerBeep, 400);
+  if (navigator.vibrate) navigator.vibrate([250, 100, 250, 100, 350]);
+}
+function finishRestTimer(allowAlert){
+  clearInterval(timerInt); timerInt=null;
+  if(restTimer) restTimer.alerted=true;
+  restTimer=null;
+  persistRestTimer();
+  document.getElementById("timer").classList.add("hidden");
+  if(allowAlert) fireRestCompleteAlert();
+}
+function tickRestTimer(){
+  if(!restTimer){ clearInterval(timerInt); timerInt=null; return; }
+  if(restTimer.paused){ renderRestTimer(); return; }
+  if(restRemainingMs()<=0){
+    // Finished: alert only if the page is visible right now and it has not alerted before.
+    const endedWhileHidden = restTimer.hiddenAt!=null && restTimer.endAt>=restTimer.hiddenAt;
+    const canAlert = !document.hidden && !restTimer.alerted && !endedWhileHidden;
+    finishRestTimer(canAlert);
+    return;
+  }
+  renderRestTimer();
+}
+function syncRestTimer(){
+  if(!restTimer) return;
+  if(!restTimer.paused && restRemainingMs()<=0){
+    // If it ended while the page was hidden (even if we notice only on return), do not alert.
+    const endedWhileHidden = restTimer.hiddenAt!=null && restTimer.endAt>=restTimer.hiddenAt;
+    const canAlert = !document.hidden && !restTimer.alerted && !endedWhileHidden;
+    finishRestTimer(canAlert);
+    return;
+  }
+  if(!document.hidden) restTimer.hiddenAt=null;
+  document.getElementById("timer").classList.remove("hidden");
+  renderRestTimer();
+  if(!restTimer.paused) startRestTicker();
+}
+function startRest(seconds, meta){
+  seconds=Number(seconds);
+  if(!(seconds > 0)) return;
+  syncHeaderHeight();
+  clearInterval(timerInt); timerInt=null;
+  const now=Date.now();
+  const m=meta||{};
+  restTimer={v:1, startedAt:now, endAt:now+seconds*1000, totalMs:seconds*1000, durationSec:seconds,
+    paused:false, pausedRemainingMs:null, hiddenAt: document.hidden ? now : null,
+    exerciseIndex:(m.exerciseIndex!==undefined?m.exerciseIndex:null), exercise:(m.exercise||null),
+    set:(m.set!==undefined?m.set:null), source:(m.source||null), alerted:false};
+  persistRestTimer();
+  document.getElementById("timer").classList.remove("hidden");
+  renderRestTimer();
+  startRestTicker();
+}
+function pauseRestTimer(){
+  if(!restTimer||restTimer.paused) return;
+  restTimer.pausedRemainingMs=Math.max(0, restTimer.endAt-Date.now());
+  restTimer.paused=true;
+  clearInterval(timerInt); timerInt=null;
+  persistRestTimer(); renderRestTimer();
+}
+function resumeRestTimer(){
+  if(!restTimer||!restTimer.paused) return;
+  restTimer.endAt=Date.now()+Math.max(0, Number(restTimer.pausedRemainingMs)||0);
+  restTimer.paused=false; restTimer.pausedRemainingMs=null;
+  persistRestTimer(); renderRestTimer(); startRestTicker();
+}
+function adjustRestTimer(deltaSec){
+  if(!restTimer) return;
+  const d=Number(deltaSec)*1000; if(!Number.isFinite(d)) return;
+  if(restTimer.paused) restTimer.pausedRemainingMs=Math.max(0,(Number(restTimer.pausedRemainingMs)||0)+d);
+  else restTimer.endAt+=d;
+  restTimer.totalMs=Math.max(0, restTimer.totalMs+d);
+  persistRestTimer();
+  tickRestTimer();
+}
+function cancelTimer(){
+  clearInterval(timerInt); timerInt=null;
+  restTimer=null;
+  persistRestTimer();
+  document.getElementById("timer").classList.add("hidden");
+}
+function restoreRestTimerOnLoad(){
+  let raw=null; try{ raw=localStorage.getItem(REST_TIMER_KEY); }catch(e){}
+  if(raw===null) return;
+  const p=readPersistedRestTimer();
+  if(!p){ try{ localStorage.removeItem(REST_TIMER_KEY); }catch(e){} return; }
+  restTimer=p;
+  if(!restTimer.paused && restRemainingMs()<=0){
+    // Rest ended while the page was away/closed: show the finished state (bar hidden), no alert, no restarted countdown.
+    finishRestTimer(false);
+    return;
+  }
+  if(!document.hidden && restTimer.hiddenAt!=null){ restTimer.hiddenAt=null; persistRestTimer(); }
+  syncHeaderHeight();
+  document.getElementById("timer").classList.remove("hidden");
+  renderRestTimer();
+  if(!restTimer.paused) startRestTicker();
+}
+function markRestHidden(){
+  if(restTimer){ if(restTimer.hiddenAt==null) restTimer.hiddenAt=Date.now(); persistRestTimer(); }
+}
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){ markRestHidden(); return; }
+  syncRestTimer();
+});
+window.addEventListener("pageshow",syncRestTimer);
+window.addEventListener("focus",syncRestTimer);
+document.addEventListener("resume",syncRestTimer);
+window.addEventListener("pagehide",markRestHidden);
+restoreRestTimerOnLoad();
 
 function numeric(v){
   if(v===undefined||v===null||v==="") return null;
@@ -5144,7 +5305,7 @@ function importDataFromFile(){
       seedCheckInBaselines();
       seedChinUpTestSession();
       persistBodyWeightNormalization();
-      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateThuUpperRebalanceV358(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
       loadBodyForDate();
       renderAll(); loadJournalForDate(); renderTemplateManager();
       alert("Backup loaded into the app.");
@@ -5331,7 +5492,7 @@ function migrate2650DayTemplates(){
   }catch(e){}
 }
 
-function renderAll(){try{migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateThuUpperRebalanceV358();}catch(e){} try{persistBodyWeightNormalization();}catch(e){} try{setTimeout(updateWeight7,0);}catch(e){} try{renderVaultGrid();}catch(e){}
+function renderAll(){try{migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358();}catch(e){} try{persistBodyWeightNormalization();}catch(e){} try{setTimeout(updateWeight7,0);}catch(e){} try{renderVaultGrid();}catch(e){}
   loadCutSettings();
   renderDash();
   try{
@@ -5443,7 +5604,7 @@ lastKnownToday=today();
 seedChinUpTestSession();
 seedCheckInBaselines();
 persistBodyWeightNormalization();
-migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateThuUpperRebalanceV358(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
 loadBodyForDate();
 setTimeout(()=>{pullZeppSteps(true);showZeppInfo();},800);
 renderWorkout();
