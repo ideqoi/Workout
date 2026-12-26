@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Bob's Tracker"/>
 <meta name="theme-color" content="#070b12"/>
-<title>Bob's Corner v3.61</title>
+<title>Bob's Corner v3.62</title>
 <style>
 :root{
   --bg:#070b12;--panel:#111827;--panel2:#0b1220;--soft:#1f2937;--line:#2f3a4c;
@@ -63,6 +63,11 @@ input.prefill{color:var(--muted,#888);font-style:italic}
 .setrow span{font-size:11px;color:var(--muted);padding-bottom:8px;text-align:center}
 .setrow.timed{grid-template-columns:0.8fr 1.1fr 1.1fr 0.55fr}.setrow.timed .tfield{display:none}
 .done{background:#064e3b!important;color:#bbf7d0!important;border:1px solid #15803d!important}
+.sidelegs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-2px 0 12px}
+.sideleg{min-height:46px;font-size:15px;font-weight:900;border-radius:12px;padding:8px 6px}
+.sideleg.legdone{background:#064e3b!important;color:#bbf7d0!important;border:1px solid #15803d!important}
+.sideleg-hint{grid-column:1 / -1;font-size:11px;color:var(--muted);text-align:center;margin-top:-2px}
+.sidemark{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:10px;border:1px solid var(--line);font-weight:900;color:var(--muted)}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{color:var(--blue)}
 .hidden{display:none}.tiny{font-size:12px;color:var(--muted);line-height:1.35}
 .timer{position:sticky;top:var(--header-h,132px);z-index:9;margin:-4px -14px 14px;padding:12px;background:var(--blue);text-align:center;font-weight:950;color:white;box-shadow:0 6px 20px rgba(0,0,0,0.3)}
@@ -246,7 +251,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   <div class="header-top">
     <div>
       <h1>Bob's Corner &#x1F9EA;</h1>
-      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.61</div>
+      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.62</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span id="syncStatusBadge" class="sync-indicator synced">&#x2601;&#xFE0F; Synced</span>
@@ -401,7 +406,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
 </section>
 
 <section id="train" class="screen hidden">
-  <div id="timer" class="timer hidden" onclick="cancelTimer()" style="cursor:pointer">Rest: <span id="timeLeft">90</span>s <small style="display:block;font-size:11px;font-weight:normal;opacity:0.8">(tap to skip)</small></div>
+  <div id="timer" class="timer hidden" onclick="cancelTimer()" style="cursor:pointer"><span id="restTimerLabel">Rest:</span> <span id="timeLeft">90</span>s <small style="display:block;font-size:11px;font-weight:normal;opacity:0.8">(tap to skip)</small></div>
   <div class="card">
     <h2>Workout Log</h2>
     <div class="daybar">
@@ -848,6 +853,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     <div class="card">
     <details>
     <summary style="cursor:pointer"><h2 style="display:inline">Version 3.17 Changelog</h2> <span class="versionchip">Bob's Corner</span></summary>
+    <div class="tiny"><b>Dec 26, 2026 &mdash; v3.62 Friday Lower refresh + between-legs rest:</b> Friday Lower is now B-Stance DB RDL (35 lb per DB, 3&times;10&ndash;12 per leg, 3s lowering, 2:00 rest), DB Hip Thrust with two DBs (35 lb per DB, 3&times;12, 3s lowering, 2s squeeze at the top, 2:00 rest, back on bench), Bulgarian Split Squat (20 lb per DB, 3&times;10 per leg, 3s lowering, 1s pause at the bottom, 2:00 rest, back foot on bench), Standing DB Calf Raise and DB Farmer's Carry (unchanged). B-Stance DB RDL and Bulgarian Split Squat get Leg 1 / Leg 2 buttons on each set: Leg 1 starts a 45 s side rest between legs, Leg 2 finishes the set and starts the 2:00 round rest, using the same background-safe rest timer. The sticky rest bar says "Side rest" or "Round rest" with the exercise name. Workout plan JSONs can set an optional <b>sideRest</b> (seconds) per exercise. A one-time migration (settings.friLowerRefreshV362) updates a saved Friday Lower template that still has the old lifts; past logged workouts and workout plans are never changed.<br></div>
     <div class="tiny"><b>Dec 23, 2026 &mdash; v3.61 Wednesday Legs DB Bicep Curl 3 sets:</b> The built-in Wednesday Legs DB Bicep Curl default is now 3 sets (3&times;10 at 5 lb per DB, standing, palms up, both arms, 3s lowering, 90 s rest, stop if elbow goes above 2) instead of 2 sets. A one-time migration (settings.wedCurl3SetsV361) updates a saved Wednesday Legs template whose DB Bicep Curl is still 2 sets to 3 sets; a curl already at 3 sets or customized to another count is left alone. Past logged workouts and workout plans are never changed.<br></div>
     <div class="tiny"><b>Dec 23, 2026 &mdash; v3.60 Rest timer keeps time in the background:</b> The workout rest timer now counts down from the real clock (end time minus current time) instead of counting interval ticks, rechecks immediately when you return to the app, and is remembered if the page reloads, so switching to another app no longer pauses it. If the rest finished while you were away, the timer shows as finished when you come back. Controls, the sticky timer bar and per-exercise rest times are unchanged.<br></div>
     <div class="tiny"><b>Dec 22, 2026 &mdash; v3.59 Cut days counter:</b> The Cut tab stat tiles now include <b>Days on cut</b>, counting elapsed calendar days since the Dec 4, 2026 cut start (Dec 4 = 0 days). Existing tiles, Pace vs goal, the Weight Graph and all logged data are unchanged.<br></div>
@@ -1862,9 +1868,9 @@ const workouts={
  {name:"Slow DB Wrist Curl",target:"2 sets \u2022 15 reps \u2022 1s up / 4s down \u2022 both arms at once, forearms on bench, elbow-friendly",rest:45,defaultTempo:4,defaultUp:1,defaultHold:1,sets:2,defaultWeight:"12.5",loadLabel:"per DB"}
 ],
 "Lower":[
- {name:"Romanian Deadlift",target:"4 sets \u2022 10 reps \u2022 1s up / 4s down \u2022 hamstring stretch, 4s lowering",rest:90,defaultTempo:4,defaultUp:1,defaultHold:1,sets:4,defaultWeight:"52.5",loadLabel:"per DB"},
- {name:"DB Hip Thrust",target:"3 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 2s squeeze at the top \u2022 single DB",rest:90,defaultTempo:3,defaultUp:1,defaultHold:2,sets:3,defaultWeight:"52.5",loadLabel:"single DB"},
- {name:"DB Sumo Squat (Single DB)",target:"3 sets \u2022 12-15 reps \u2022 1s up / 3s down \u2022 wide stance, toes out, one DB held by the head between the legs",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"52.5",loadLabel:"single DB"},
+ {name:"B-Stance DB RDL",target:"3 sets \u2022 10-12 reps per leg \u2022 1s up / 3s down \u2022 3s lowering \u2022 30\u201345s between legs, 2:00 between rounds. ~80% weight on front foot, back toes for balance.",rest:120,sideRest:45,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"35",loadLabel:"per DB"},
+ {name:"DB Hip Thrust",target:"3 sets \u2022 12 reps \u2022 1s up / 3s down \u2022 3s lowering \u2022 2s squeeze at the top \u2022 Two DBs across hips (folded towel helps). Ribs down, drive through heels.",rest:120,defaultTempo:3,defaultUp:1,defaultHold:2,sets:3,defaultWeight:"35",loadLabel:"per DB"},
+ {name:"Bulgarian Split Squat",target:"3 sets \u2022 10 reps per leg \u2022 1s up / 3s down \u2022 3s lowering \u2022 1s pause at the bottom \u2022 30\u201345s between legs, 1:30\u20132:00 between rounds.",rest:120,sideRest:45,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"20",loadLabel:"per DB"},
  {name:"Standing DB Calf Raise",target:"2 sets \u2022 20 reps per side \u2022 up 1 / hold 2 / down 2 / hold 2 \u2022 one leg at a time, single 45 lb DB, set 1 left, set 2 right",rest:60,defaultTempo:2,defaultUp:1,defaultHold:2,sets:2,defaultWeight:"45",loadLabel:"single DB"},
  {name:"DB Farmer's Carry",target:"3 sets \u2022 30-40 s \u2022 timed carry, one DB in each hand (weight per DB) \u2022 tall posture, ribs down, shoulders packed, controlled steps",rest:90,sets:3,defaultWeight:"35",loadLabel:"per DB"}
 ]
@@ -2257,6 +2263,42 @@ function migrateWedCurl3SetsV361(){
   localStorage.setItem(STORE_KEY, JSON.stringify(d));
   return changed;
 }
+/* v3.62: Friday Lower refresh. Built-in Lower default is now B-Stance DB RDL, DB Hip Thrust (two DBs, per DB), Bulgarian Split Squat,
+   Standing DB Calf Raise, DB Farmer's Carry. One-time: in a stored Friday Lower template, Romanian Deadlift -> B-Stance DB RDL,
+   the old single-DB DB Hip Thrust -> the new two-DB DB Hip Thrust, DB Sumo Squat (Single DB) -> Bulgarian Split Squat (same slot, order kept).
+   Standing DB Calf Raise and DB Farmer's Carry entries are never changed. A Lower template without any old lift is left alone.
+   Never touches d.workouts (logged sessions), settings.workoutPlans, settings.exerciseSets or any other day. */
+const LOWER_OLD_HIP_V361={name:"DB Hip Thrust",target:"3 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 2s squeeze at the top \u2022 single DB",rest:90,defaultTempo:3,defaultUp:1,defaultHold:2,sets:3,defaultWeight:"52.5",loadLabel:"single DB"};
+function migrateFriLowerRefreshV362(){
+  if(!localStorage.getItem(STORE_KEY)) return false;
+  const d=data();
+  d.settings=d.settings||{};
+  if(d.settings.friLowerRefreshV362) return false;
+  const base=n=>baseExerciseName(typeof n==="string"?n:((n&&n.name)||""));
+  const defOf=nm=>(workouts.Lower||[]).find(e=>e.name===nm);
+  const BST=defOf("B-Stance DB RDL"), HIP=defOf("DB Hip Thrust"), BSS=defOf("Bulgarian Split Squat");
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  let changed=false;
+  if(BST&&HIP&&BSS) storedProgramMaps(d).forEach(map=>{
+    if(!Array.isArray(map.Lower) || !map.Lower.length) return;
+    const names=templateDayNames(map.Lower);
+    const hasOld=names.includes("Romanian Deadlift") || names.includes("DB Sumo Squat (Single DB)");
+    map.Lower=map.Lower.map(item=>{
+      const nm=base(item), isStr=typeof item==="string";
+      if(nm==="Romanian Deadlift"){ changed=true; return isStr?BST.name:Object.assign({},BST); }
+      if(nm==="DB Sumo Squat (Single DB)"){ changed=true; return isStr?BSS.name:Object.assign({},BSS); }
+      if(nm==="DB Hip Thrust"){
+        if(isStr){ if(hasOld){ changed=true; return HIP.name; } return item; }
+        const oldHip = same(item,LOWER_OLD_HIP_V361) || item.loadLabel==="single DB" || /single DB/i.test(String(item.target||"")) || (hasOld && item.loadLabel!=="per DB");
+        if(oldHip){ changed=true; return Object.assign({},HIP); }
+      }
+      return item;
+    });
+  });
+  d.settings.friLowerRefreshV362=true;
+  localStorage.setItem(STORE_KEY, JSON.stringify(d));
+  return changed;
+}
 function hydrateProgramDay(list){
   return (list||[]).map(item=>{
     if(typeof item==="string"){
@@ -2333,7 +2375,8 @@ const BENCH_SETUP = {
   "DB Chest Fly": {position:"Bench Position 2", usage:"lying face up", evidence:"current name + cue"},
   "Seated DB Shoulder Press": {position:"Bench Position 5", usage:"seated on bench", evidence:"current name Seated + Position 5"},
   "DB Kickback": {position:"Bench Position 3", usage:"chest-supported (face down), both arms at once", evidence:"Robert Nov 9, 2026"},
-  "DB Hip Thrust": {position:"flat", usage:"upper back on bench, one DB", evidence:"Robert Nov 9, 2026"},
+  "DB Hip Thrust": {position:"flat", usage:"back on bench, two DBs across hips", evidence:"Robert Nov 9, 2026; v3.62 two-DB hip thrust"},
+  "Bulgarian Split Squat": {position:"flat", usage:"back foot on bench, DB in each hand", evidence:"v3.62 Friday Lower refresh"},
   "One-Arm DB Row (Neutral)": {position:"flat", usage:"braced with one hand and one knee", evidence:"Robert Nov 9, 2026"},
   "Chest-Supported DB Row": {position:"Bench Position 3", usage:"chest-supported (face down), both arms", evidence:"Robert Nov 9, 2026"},
   "DB Rear Delt Fly": {position:"30-45\u00B0", usage:"chest-supported, 1-2s pause", evidence:"trainer cue Nov 24, 2026"},
@@ -2748,6 +2791,7 @@ function renderWorkout(){
   const isTimed=isTimedExercise(ex.name);
   const lastTimeHtml=lastTimeBlock(prevData,isTimed);
   const restSec=effectiveRest(ex);
+  const sideRestSec=effectiveSideRest(ex);
   const supersetTag = ex.isSuperset ? `<span class="superset-badge">&#x26A1; Superset</span>` : "";
   const effectiveSets = getExerciseSetCount(ex);
   const loadLbl = exerciseLoadLabel(ex);
@@ -2797,8 +2841,8 @@ function renderWorkout(){
       <input id="t_${i}_${n}" type="number" step="1" value="${isTimed?'':pt}" placeholder="down"${isTimed?' class="tfield"':''} style="text-align:center" oninput="autoSaveWorkoutDraft()">
       <input id="u_${i}_${n}" type="number" step="1" value="${isTimed?'':pu}" placeholder="up"${isTimed?' class="tfield"':''} style="text-align:center" oninput="autoSaveWorkoutDraft()">
       <input id="h_${i}_${n}" type="number" step="1" value="${isTimed?'':ph}" placeholder="hold"${isTimed?' class="tfield"':''} style="text-align:center" oninput="autoSaveWorkoutDraft()">
-      <button class="secondary ${isDone}" onclick="handleSetDone(this, ${specificRest}, ${i}, '${jsq(ex.name)}')">&#x2713;</button>
-    </div>`;
+      ${sideRestSec>0?`<span class="sidemark ${isDone}" id="sidemark_${i}_${n}">${isDone?'&#x2713;':'&#x25CB;'}</span>`:`<button class="secondary ${isDone}" onclick="handleSetDone(this, ${specificRest}, ${i}, '${jsq(ex.name)}')">&#x2713;</button>`}
+    </div>${sideRestSec>0?sideLegMarkup(i,n,sideRestSec,specificRest,ex.name,!!isDone):''}`;
   }).join("")}
   </div>
   ${elbowRaterMarkup("elbowExChips_"+i, "Elbow after this exercise (0–10)", currentExEntry?currentExEntry.elbow:null)}`;
@@ -2864,6 +2908,64 @@ function checkPR(exIndex, exName) {
   }
   const rmEl = document.getElementById(`rm_line_${exIndex}`);
   if (rmEl && ex) rmEl.innerHTML = formatOneRMLine(ex, liveSets);
+}
+
+/* v3.62 unilateral per-leg rest. An exercise with sideRest > 0 (seconds) shows Leg 1 / Leg 2 buttons under each set.
+   Leg 1 done -> side rest (sideRest, e.g. 45 s) between legs. Leg 2 done -> the set is complete and the full rest (rest, e.g. 120 s) starts.
+   Both use the v3.60 wall-clock startRest(). Leg progress is kept only in memory for this page (never written to d.workouts or the backup);
+   a set that is already logged (weight and reps) shows as complete. */
+const sideLegProgress={};
+function effectiveSideRest(ex){
+  if(!ex) return 0;
+  if(ex.plan && ex.plan.sideRest!==undefined && ex.plan.sideRest!==null && ex.plan.sideRest!==""){
+    const ps=Number(ex.plan.sideRest);
+    if(Number.isInteger(ps) && ps>=0 && ps<=900) return ps;
+  }
+  const s=Number(ex.sideRest);
+  return (Number.isInteger(s) && s>0 && s<=900) ? s : 0;
+}
+function sideLegKey(exIndex,n){ return (val("workDate")||today())+"|"+workType.value+"|"+exIndex+"|"+n; }
+function sideLegMarkup(exIndex,n,sideRest,fullRest,exName,loggedDone){
+  const st=loggedDone?{1:true,2:true}:(sideLegProgress[sideLegKey(exIndex,n)]||{});
+  const nm=jsq(exName);
+  return `<div class="sidelegs" id="sidelegs_${exIndex}_${n}">
+      <button type="button" class="secondary sideleg ${st[1]?'legdone':''}" data-leg="1" onclick="handleSideLeg(this, 1, ${sideRest}, ${fullRest}, ${exIndex}, '${nm}', ${n})">${st[1]?'&#x2713; ':''}Leg 1 done</button>
+      <button type="button" class="secondary sideleg ${st[2]?'legdone':''}" data-leg="2" onclick="handleSideLeg(this, 2, ${sideRest}, ${fullRest}, ${exIndex}, '${nm}', ${n})">${st[2]?'&#x2713; ':''}Leg 2 done</button>
+      <div class="sideleg-hint">${st[2]?'Both legs done &#x2713;':st[1]?'Leg 1 done &#x2022; switch legs, then tap Leg 2':'Tap Leg 1 after the first leg ('+fmtRest(sideRest)+' rest), Leg 2 after the second ('+fmtRest(fullRest)+' rest)'}</div>
+    </div>`;
+}
+function paintSideLegs(exIndex,n,sideRest,fullRest){
+  const box=document.getElementById(`sidelegs_${exIndex}_${n}`); if(!box) return;
+  const st=sideLegProgress[sideLegKey(exIndex,n)]||{};
+  box.querySelectorAll(".sideleg").forEach(b=>{
+    const leg=Number(b.dataset.leg), on=!!st[leg];
+    b.classList.toggle("legdone",on);
+    b.innerHTML=(on?'&#x2713; ':'')+"Leg "+leg+" done";
+  });
+  const hint=box.querySelector(".sideleg-hint");
+  if(hint) hint.innerHTML = st[2]?'Both legs done &#x2713;':st[1]?'Leg 1 done &#x2022; switch legs, then tap Leg 2':'Tap Leg 1 after the first leg ('+fmtRest(sideRest)+' rest), Leg 2 after the second ('+fmtRest(fullRest)+' rest)';
+  const mark=document.getElementById(`sidemark_${exIndex}_${n}`);
+  if(mark){ mark.classList.toggle("done",!!st[2]); mark.innerHTML=st[2]?'&#x2713;':st[1]?'&#x00BD;':'&#x25CB;'; }
+}
+function handleSideLeg(btn, leg, sideRest, fullRest, exIndex, exName, n){
+  const key=sideLegKey(exIndex,n);
+  const st=sideLegProgress[key]||(sideLegProgress[key]={1:false,2:false});
+  const rIn=document.getElementById(`r_${exIndex}_${n}`);
+  const meta={exerciseIndex:exIndex, exercise:exName, set:n};
+  if(leg===1){
+    if(st[1] && !st[2]){ st[1]=false; paintSideLegs(exIndex,n,sideRest,fullRest); return; }
+    if(st[2]) return;
+    st[1]=true;
+    if(sideRest>0) startRest(sideRest, Object.assign({source:'sideRest', kind:'side'}, meta));
+  } else {
+    if(st[2]){ st[1]=false; st[2]=false; paintSideLegs(exIndex,n,sideRest,fullRest); return; }
+    st[1]=true; st[2]=true;
+    if(rIn){ rIn.dataset.pre=''; rIn.classList.remove('prefill'); }
+    if(fullRest>0) startRest(fullRest, Object.assign({source:'setDone', kind:'round'}, meta));
+  }
+  paintSideLegs(exIndex,n,sideRest,fullRest);
+  checkPR(exIndex, exName);
+  autoSaveWorkoutDraft();
 }
 
 function handleSetDone(btn, restSeconds, exIndex, exName) {
@@ -2933,6 +3035,11 @@ function renderRestTimer(){
   if(!restTimer) return;
   const rem=restRemainingMs();
   document.getElementById("timeLeft").textContent=Math.max(0,Math.ceil(rem/1000));
+  const lab=document.getElementById("restTimerLabel");
+  if(lab){
+    const nm=restTimer.exercise?(" ("+restTimer.exercise+")"):"";
+    lab.textContent = restTimer.kind==="side" ? "Side rest"+nm+":" : restTimer.kind==="round" ? "Round rest"+nm+":" : "Rest:";
+  }
 }
 function startRestTicker(){
   clearInterval(timerInt);
@@ -2986,7 +3093,7 @@ function startRest(seconds, meta){
   restTimer={v:1, startedAt:now, endAt:now+seconds*1000, totalMs:seconds*1000, durationSec:seconds,
     paused:false, pausedRemainingMs:null, hiddenAt: document.hidden ? now : null,
     exerciseIndex:(m.exerciseIndex!==undefined?m.exerciseIndex:null), exercise:(m.exercise||null),
-    set:(m.set!==undefined?m.set:null), source:(m.source||null), alerted:false};
+    set:(m.set!==undefined?m.set:null), source:(m.source||null), alerted:false, kind:(m.kind||null)};
   persistRestTimer();
   document.getElementById("timer").classList.remove("hidden");
   renderRestTimer();
@@ -5305,7 +5412,7 @@ function importDataFromFile(){
       seedCheckInBaselines();
       seedChinUpTestSession();
       persistBodyWeightNormalization();
-      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
       loadBodyForDate();
       renderAll(); loadJournalForDate(); renderTemplateManager();
       alert("Backup loaded into the app.");
@@ -5492,7 +5599,7 @@ function migrate2650DayTemplates(){
   }catch(e){}
 }
 
-function renderAll(){try{migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358();}catch(e){} try{persistBodyWeightNormalization();}catch(e){} try{setTimeout(updateWeight7,0);}catch(e){} try{renderVaultGrid();}catch(e){}
+function renderAll(){try{migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362();}catch(e){} try{persistBodyWeightNormalization();}catch(e){} try{setTimeout(updateWeight7,0);}catch(e){} try{renderVaultGrid();}catch(e){}
   loadCutSettings();
   renderDash();
   try{
@@ -5604,7 +5711,7 @@ lastKnownToday=today();
 seedChinUpTestSession();
 seedCheckInBaselines();
 persistBodyWeightNormalization();
-migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
 loadBodyForDate();
 setTimeout(()=>{pullZeppSteps(true);showZeppInfo();},800);
 renderWorkout();
@@ -5699,6 +5806,7 @@ function planExerciseLine(ex){
   if(p.tempo) bits.push("tempo "+p.tempo);
   if(p.pause) bits.push("pause "+p.pause);
   if(Number.isInteger(p.rest)) bits.push("rest "+fmtRest(p.rest));
+  if(Number.isInteger(p.sideRest)) bits.push("side rest "+fmtRest(p.sideRest));
   let h='<div class="plan-line" data-plan-ex="'+planEsc(ex.name)+'"><b>&#x1F4CB; Plan:</b> '+bits.map(planEsc).join(" \u2022 ");
   if(p.note) h+='<br><span class="hint">'+planEsc(p.note)+'</span>';
   if(ex.planOnly) h+='<br><span class="plan-warn">'+(ex.planUnknown?'\u26A0\uFE0F Not an exercise name in the app (logged under this name).':'Added by the plan (not on this day\'s card).')+'</span>';
@@ -5818,10 +5926,15 @@ function parseWorkoutPlan(text){
       if(typeof x.rest!=="number"||!Number.isInteger(x.rest)||x.rest<0||x.rest>900) errors.push(w2+': "rest" must be a whole number of seconds from 0 to 900, e.g. 180.');
       else rest=x.rest;
     }
+    let sideRest=null;
+    if(x.sideRest!==undefined&&x.sideRest!==null){
+      if(typeof x.sideRest!=="number"||!Number.isInteger(x.sideRest)||x.sideRest<0||x.sideRest>900) errors.push(w2+': "sideRest" must be a whole number of seconds from 0 to 900, e.g. 45.');
+      else sideRest=x.sideRest;
+    }
     const tempo=optStr(x.tempo,w2+': "tempo"'), pause=optStr(x.pause,w2+': "pause"'), note=optStr(x.note,w2+': "note"');
     if(exercises.some(e=>baseExerciseName(e.name)===baseExerciseName(nm))) warnings.push(w2+": listed twice; each entry gets its own card.");
     const item={name:nm,load,weightPerDb:wt,sets:x.sets,reps};
-    if(tempo) item.tempo=tempo; if(pause) item.pause=pause; if(rest!==null) item.rest=rest; if(note) item.note=note;
+    if(tempo) item.tempo=tempo; if(pause) item.pause=pause; if(rest!==null) item.rest=rest; if(sideRest!==null) item.sideRest=sideRest; if(note) item.note=note;
     exercises.push(item);
   });
   if(errors.length) return {errors,warnings};
