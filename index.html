@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Bob's Tracker"/>
 <meta name="theme-color" content="#070b12"/>
-<title>Bob's Corner v3.62</title>
+<title>Bob's Corner v3.63</title>
 <style>
 :root{
   --bg:#070b12;--panel:#111827;--panel2:#0b1220;--soft:#1f2937;--line:#2f3a4c;
@@ -251,7 +251,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   <div class="header-top">
     <div>
       <h1>Bob's Corner &#x1F9EA;</h1>
-      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.62</div>
+      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.63</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span id="syncStatusBadge" class="sync-indicator synced">&#x2601;&#xFE0F; Synced</span>
@@ -853,6 +853,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     <div class="card">
     <details>
     <summary style="cursor:pointer"><h2 style="display:inline">Version 3.17 Changelog</h2> <span class="versionchip">Bob's Corner</span></summary>
+    <div class="tiny"><b>Dec 26, 2026 &mdash; v3.63 Wednesday Abs &amp; Biceps + Friday Leg Maintenance, Abs &amp; Carries:</b> Wednesday (day key Legs) is now DB-on-Chest Floor Crunch (25 lb single DB, 3&times;15, 2s down / 1s up / 2s hold, 1:30 rest), Floor Reverse Crunch (bodyweight, 3&times;12&ndash;15, 3s down / 1s up, 1:30 rest, lying on floor with arms relaxed at sides), Dead Bug (bodyweight, optional 10 lb DB, 3&times;8&ndash;10 per side, 3s reach, 1:00 rest) and DB Bicep Curl (5 lb per DB, 3&times;10, 3s down / 1s up, 1:30 rest). Friday (day key Lower) is now Heel-Elevated DB Squat (DBs at Sides) (50 lb per DB, 3&times;10, 3s down / 1s up, 3:00 rest), B-Stance DB RDL (35 lb per DB, 3&times;10&ndash;12 per leg, 3s down / 1s up, 45 s side rest with the Leg 1 / Leg 2 buttons, 2:00 rest), DB-on-Chest Floor Crunch (25 lb single DB, 3&times;15, 2s hold, 1:30 rest) and DB Farmer's Carry (35 lb per DB, 3&times;45 s, 1:30 rest, building toward 60 s, no straps, stop if elbow &gt; 2). Day keys Legs and Lower are unchanged. A one-time migration (settings.wedFriCutTemplatesV363) replaces a saved Wednesday or Friday template that still matches an earlier official default; custom templates, past logged workouts and workout plans are never changed.<br></div>
     <div class="tiny"><b>Dec 26, 2026 &mdash; v3.62 Friday Lower refresh + between-legs rest:</b> Friday Lower is now B-Stance DB RDL (35 lb per DB, 3&times;10&ndash;12 per leg, 3s lowering, 2:00 rest), DB Hip Thrust with two DBs (35 lb per DB, 3&times;12, 3s lowering, 2s squeeze at the top, 2:00 rest, back on bench), Bulgarian Split Squat (20 lb per DB, 3&times;10 per leg, 3s lowering, 1s pause at the bottom, 2:00 rest, back foot on bench), Standing DB Calf Raise and DB Farmer's Carry (unchanged). B-Stance DB RDL and Bulgarian Split Squat get Leg 1 / Leg 2 buttons on each set: Leg 1 starts a 45 s side rest between legs, Leg 2 finishes the set and starts the 2:00 round rest, using the same background-safe rest timer. The sticky rest bar says "Side rest" or "Round rest" with the exercise name. Workout plan JSONs can set an optional <b>sideRest</b> (seconds) per exercise. A one-time migration (settings.friLowerRefreshV362) updates a saved Friday Lower template that still has the old lifts; past logged workouts and workout plans are never changed.<br></div>
     <div class="tiny"><b>Dec 23, 2026 &mdash; v3.61 Wednesday Legs DB Bicep Curl 3 sets:</b> The built-in Wednesday Legs DB Bicep Curl default is now 3 sets (3&times;10 at 5 lb per DB, standing, palms up, both arms, 3s lowering, 90 s rest, stop if elbow goes above 2) instead of 2 sets. A one-time migration (settings.wedCurl3SetsV361) updates a saved Wednesday Legs template whose DB Bicep Curl is still 2 sets to 3 sets; a curl already at 3 sets or customized to another count is left alone. Past logged workouts and workout plans are never changed.<br></div>
     <div class="tiny"><b>Dec 23, 2026 &mdash; v3.60 Rest timer keeps time in the background:</b> The workout rest timer now counts down from the real clock (end time minus current time) instead of counting interval ticks, rechecks immediately when you return to the app, and is remembered if the page reloads, so switching to another app no longer pauses it. If the rest finished while you were away, the timer shows as finished when you come back. Controls, the sticky timer bar and per-exercise rest times are unchanged.<br></div>
@@ -1051,7 +1052,7 @@ function restoreFromGoogleDrive() {
       seedCheckInBaselines();
       seedChinUpTestSession();
       persistBodyWeightNormalization();
-      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
       loadBodyForDate();
       renderAll();
       loadJournalForDate();
@@ -1855,9 +1856,9 @@ const workouts={
  {name:"Slow DB Wrist Curl",target:"2 sets \u2022 15 reps \u2022 1s up / 4s down \u2022 both arms at once, forearms on bench, elbow-friendly",rest:45,defaultTempo:4,defaultUp:1,defaultHold:1,sets:2,defaultWeight:"12.5",loadLabel:"per DB"}
 ],
 "Legs":[
- {name:"Heel-Elevated DB Squat (DBs at Sides)",target:"4 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 1s pause at the bottom \u2022 heels on a 2.5–5 lb plate, DBs at your sides turned front to back (or stand on plates if they hit the floor), neutral wrists, straps OK",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:4,defaultWeight:"40",loadLabel:"per DB"},
- {name:"Standing DB Calf Raise",target:"2 sets \u2022 20 reps per side \u2022 up 1 / hold 2 / down 2 / hold 2 \u2022 one leg at a time, single 45 lb DB, set 1 left, set 2 right",rest:60,defaultTempo:2,defaultUp:1,defaultHold:2,sets:2,defaultWeight:"45",loadLabel:"single DB"},
- {name:"DB-on-Chest Floor Crunch",target:"3 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 DB held on chest",rest:75,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"25",loadLabel:"single DB"},
+ {name:"DB-on-Chest Floor Crunch",target:"3 sets \u2022 15 reps \u2022 1s up / 2s down \u2022 2s hold \u2022 single DB held on chest",rest:90,defaultTempo:2,defaultUp:1,defaultHold:2,sets:3,defaultWeight:"25",loadLabel:"single DB"},
+ {name:"Floor Reverse Crunch",target:"3 sets \u2022 12-15 reps \u2022 1s up / 3s down \u2022 Lying on floor, arms relaxed at sides palms down \u2014 no bench grip for elbow safety.",rest:90,defaultTempo:3,defaultUp:1,defaultHold:0,sets:3,defaultWeight:"0",loadLabel:"BW"},
+ {name:"Dead Bug",target:"3 sets \u2022 8-10 reps per side \u2022 3s reach \u2022 bodyweight, optional 10 lb DB",rest:60,defaultTempo:3,defaultUp:1,defaultHold:0,sets:3,defaultWeight:"0",loadLabel:"BW"},
  {name:"DB Bicep Curl",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 standing, palms up, both arms, no swing, straight wrists, light grip, stop if elbow > 2",rest:90,defaultTempo:3,defaultUp:1,defaultHold:0,sets:3,defaultWeight:"5",loadLabel:"per DB"}
 ],
 "Upper":[
@@ -1868,11 +1869,10 @@ const workouts={
  {name:"Slow DB Wrist Curl",target:"2 sets \u2022 15 reps \u2022 1s up / 4s down \u2022 both arms at once, forearms on bench, elbow-friendly",rest:45,defaultTempo:4,defaultUp:1,defaultHold:1,sets:2,defaultWeight:"12.5",loadLabel:"per DB"}
 ],
 "Lower":[
- {name:"B-Stance DB RDL",target:"3 sets \u2022 10-12 reps per leg \u2022 1s up / 3s down \u2022 3s lowering \u2022 30\u201345s between legs, 2:00 between rounds. ~80% weight on front foot, back toes for balance.",rest:120,sideRest:45,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"35",loadLabel:"per DB"},
- {name:"DB Hip Thrust",target:"3 sets \u2022 12 reps \u2022 1s up / 3s down \u2022 3s lowering \u2022 2s squeeze at the top \u2022 Two DBs across hips (folded towel helps). Ribs down, drive through heels.",rest:120,defaultTempo:3,defaultUp:1,defaultHold:2,sets:3,defaultWeight:"35",loadLabel:"per DB"},
- {name:"Bulgarian Split Squat",target:"3 sets \u2022 10 reps per leg \u2022 1s up / 3s down \u2022 3s lowering \u2022 1s pause at the bottom \u2022 30\u201345s between legs, 1:30\u20132:00 between rounds.",rest:120,sideRest:45,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"20",loadLabel:"per DB"},
- {name:"Standing DB Calf Raise",target:"2 sets \u2022 20 reps per side \u2022 up 1 / hold 2 / down 2 / hold 2 \u2022 one leg at a time, single 45 lb DB, set 1 left, set 2 right",rest:60,defaultTempo:2,defaultUp:1,defaultHold:2,sets:2,defaultWeight:"45",loadLabel:"single DB"},
- {name:"DB Farmer's Carry",target:"3 sets \u2022 30-40 s \u2022 timed carry, one DB in each hand (weight per DB) \u2022 tall posture, ribs down, shoulders packed, controlled steps",rest:90,sets:3,defaultWeight:"35",loadLabel:"per DB"}
+ {name:"Heel-Elevated DB Squat (DBs at Sides)",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 heels on a 2.5\u20135 lb plate, DBs at your sides turned front to back (or stand on plates if they hit the floor), neutral wrists, straps OK",rest:180,defaultTempo:3,defaultUp:1,defaultHold:0,sets:3,defaultWeight:"50",loadLabel:"per DB"},
+ {name:"B-Stance DB RDL",target:"3 sets \u2022 10-12 reps per leg \u2022 1s up / 3s down \u2022 3s lowering \u2022 30\u201345s between legs, 2:00 between rounds. ~80% weight on front foot, back toes for balance.",rest:120,sideRest:45,defaultTempo:3,defaultUp:1,defaultHold:0,sets:3,defaultWeight:"35",loadLabel:"per DB"},
+ {name:"DB-on-Chest Floor Crunch",target:"3 sets \u2022 15 reps \u2022 1s up / 2s down \u2022 2s hold \u2022 single DB held on chest",rest:90,defaultTempo:2,defaultUp:1,defaultHold:2,sets:3,defaultWeight:"25",loadLabel:"single DB"},
+ {name:"DB Farmer's Carry",target:"3 sets \u2022 45 s \u2022 timed carry, one DB in each hand (weight per DB) \u2022 tall posture, ribs down, shoulders packed, controlled steps \u2022 Building toward 60s; no straps; stop if elbow > 2.",rest:90,sets:3,defaultWeight:"35",loadLabel:"per DB"}
 ]
 
 };
@@ -2296,6 +2296,43 @@ function migrateFriLowerRefreshV362(){
     });
   });
   d.settings.friLowerRefreshV362=true;
+  localStorage.setItem(STORE_KEY, JSON.stringify(d));
+  return changed;
+}
+/* v3.63: Wednesday (Legs) becomes Abs & Biceps and Friday (Lower) becomes Leg Maintenance, Abs & Carries for the rest of the cut.
+   One-time: a stored Wednesday or Friday template whose exercise names still match an earlier official default (v3.61/v3.62 or older) is replaced by the new built-in default.
+   A template already on the v3.63 names, or a custom list, is left alone. Day keys Legs and Lower are unchanged.
+   Never touches d.workouts (logged sessions), settings.workoutPlans, settings.exerciseSets, Monday Push, Tuesday Pull or Thursday Upper. */
+const LEGS_OFFICIAL_PRE_V363=[
+  ["Heel-Elevated DB Squat (DBs at Sides)","Standing DB Calf Raise","DB-on-Chest Floor Crunch","DB Bicep Curl"],
+  ["Heel-Elevated DB Squat (DBs at Sides)","Standing DB Calf Raise","DB-on-Chest Floor Crunch"]
+];
+const LOWER_OFFICIAL_PRE_V363=[
+  ["B-Stance DB RDL","DB Hip Thrust","Bulgarian Split Squat","Standing DB Calf Raise","DB Farmer's Carry"],
+  ["Romanian Deadlift","DB Hip Thrust","DB Sumo Squat (Single DB)","Standing DB Calf Raise","DB Farmer's Carry"],
+  ["Romanian Deadlift","DB Hip Thrust","DB Sumo Squat (Single DB)","Standing DB Calf Raise"]
+];
+function migrateWedFriCutTemplatesV363(){
+  if(!localStorage.getItem(STORE_KEY)) return false;
+  const d=data();
+  d.settings=d.settings||{};
+  if(d.settings.wedFriCutTemplatesV363) return false;
+  let changed=false;
+  const days=[
+    ["Legs",[...LEGS_OFFICIAL_PRE_V363,...(PREVIOUS_TEMPLATE_NAMES.Legs||[])]],
+    ["Lower",[...LOWER_OFFICIAL_PRE_V363,LOWER_DEFAULT_V351,...(PREVIOUS_TEMPLATE_NAMES.Lower||[])]]
+  ];
+  storedProgramMaps(d).forEach(map=>{
+    days.forEach(([day,known])=>{
+      if(!Array.isArray(map[day]) || !map[day].length || !Array.isArray(workouts[day])) return;
+      const names=templateDayNames(map[day]);
+      if(known.some(k=>templateNamesMatch(names,k))){
+        map[day]=workouts[day].map(e=>Object.assign({},e));
+        changed=true;
+      }
+    });
+  });
+  d.settings.wedFriCutTemplatesV363=true;
   localStorage.setItem(STORE_KEY, JSON.stringify(d));
   return changed;
 }
@@ -5412,7 +5449,7 @@ function importDataFromFile(){
       seedCheckInBaselines();
       seedChinUpTestSession();
       persistBodyWeightNormalization();
-      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
       loadBodyForDate();
       renderAll(); loadJournalForDate(); renderTemplateManager();
       alert("Backup loaded into the app.");
@@ -5599,7 +5636,7 @@ function migrate2650DayTemplates(){
   }catch(e){}
 }
 
-function renderAll(){try{migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362();}catch(e){} try{persistBodyWeightNormalization();}catch(e){} try{setTimeout(updateWeight7,0);}catch(e){} try{renderVaultGrid();}catch(e){}
+function renderAll(){try{migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363();}catch(e){} try{persistBodyWeightNormalization();}catch(e){} try{setTimeout(updateWeight7,0);}catch(e){} try{renderVaultGrid();}catch(e){}
   loadCutSettings();
   renderDash();
   try{
@@ -5711,7 +5748,7 @@ lastKnownToday=today();
 seedChinUpTestSession();
 seedCheckInBaselines();
 persistBodyWeightNormalization();
-migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
 loadBodyForDate();
 setTimeout(()=>{pullZeppSteps(true);showZeppInfo();},800);
 renderWorkout();
