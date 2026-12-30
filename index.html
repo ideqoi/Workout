@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Bob's Tracker"/>
 <meta name="theme-color" content="#070b12"/>
-<title>Bob's Corner v3.63</title>
+<title>Bob's Corner v3.64</title>
 <style>
 :root{
   --bg:#070b12;--panel:#111827;--panel2:#0b1220;--soft:#1f2937;--line:#2f3a4c;
@@ -244,6 +244,15 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
 .cardio-day button{width:100%;padding:8px 2px;font-size:12px}
 .cardio-day input{width:100%;padding:8px 3px;font-size:14px;text-align:center;-moz-appearance:textfield}
 .cardio-day input::-webkit-outer-spin-button,.cardio-day input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+/* v3.64: sync-blocked dialog */
+.syncblock-sheet{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.syncblock-sheet.hidden{display:none}
+.syncblock-card{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));width:100%;max-width:540px;max-height:92vh;overflow:auto;box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+.syncblock-card h2{margin:0 0 10px;font-size:18px;color:var(--red)}
+.syncblock-card p{margin:0 0 10px;font-size:15px;line-height:1.45}
+.syncblock-card .syncblock-detail{color:var(--muted);font-size:13px}
+.syncblock-card button{min-height:50px;font-size:16px;margin-top:8px}
+@media (min-width:700px){.syncblock-sheet{align-items:center;padding:16px}.syncblock-card{border-radius:18px}}
 </style>
 </head>
 <body>
@@ -251,7 +260,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   <div class="header-top">
     <div>
       <h1>Bob's Corner &#x1F9EA;</h1>
-      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.63</div>
+      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.64</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span id="syncStatusBadge" class="sync-indicator synced">&#x2601;&#xFE0F; Synced</span>
@@ -800,6 +809,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     <button class="secondary" style="margin-top:10px" onclick="saveCutSettings()">Save Phase & Target Settings</button>
     <p class="tiny" id="dashCalorieBlurb">Cut targets from Dec 4, 2026: 2,300 kcal, 185 g protein, 65 g fat, 244 g carbs.</p>
   </div>
+  </div>
 
   <div id="more-sync" class="more-panel hidden">
     <div class="card">
@@ -853,6 +863,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     <div class="card">
     <details>
     <summary style="cursor:pointer"><h2 style="display:inline">Version 3.17 Changelog</h2> <span class="versionchip">Bob's Corner</span></summary>
+    <div class="tiny"><b>Dec 30, 2026 &mdash; v3.64 More panels fix + sync-blocked dialog:</b> The Phase panel in More was never closed, so Sync &amp; backup, Theme, Progression, AI paste, History and Danger were nested inside it and showed blank. Phase is now closed properly and every More panel opens with its content. When the upload guard blocks a sync because Drive has entries this device doesn't, an in-app dialog replaces the plain alert: it says nothing was uploaded and that restoring replaces this device's data, including anything just entered, with <b>Restore from Google Drive</b> (runs the existing restore) and <b>Not now</b>. Nothing is restored automatically, repeated blocks show only one dialog, and the upload guard itself is unchanged.<br></div>
     <div class="tiny"><b>Dec 26, 2026 &mdash; v3.63 Wednesday Abs &amp; Biceps + Friday Leg Maintenance, Abs &amp; Carries:</b> Wednesday (day key Legs) is now DB-on-Chest Floor Crunch (25 lb single DB, 3&times;15, 2s down / 1s up / 2s hold, 1:30 rest), Floor Reverse Crunch (bodyweight, 3&times;12&ndash;15, 3s down / 1s up, 1:30 rest, lying on floor with arms relaxed at sides), Dead Bug (bodyweight, optional 10 lb DB, 3&times;8&ndash;10 per side, 3s reach, 1:00 rest) and DB Bicep Curl (5 lb per DB, 3&times;10, 3s down / 1s up, 1:30 rest). Friday (day key Lower) is now Heel-Elevated DB Squat (DBs at Sides) (50 lb per DB, 3&times;10, 3s down / 1s up, 3:00 rest), B-Stance DB RDL (35 lb per DB, 3&times;10&ndash;12 per leg, 3s down / 1s up, 45 s side rest with the Leg 1 / Leg 2 buttons, 2:00 rest), DB-on-Chest Floor Crunch (25 lb single DB, 3&times;15, 2s hold, 1:30 rest) and DB Farmer's Carry (35 lb per DB, 3&times;45 s, 1:30 rest, building toward 60 s, no straps, stop if elbow &gt; 2). Day keys Legs and Lower are unchanged. A one-time migration (settings.wedFriCutTemplatesV363) replaces a saved Wednesday or Friday template that still matches an earlier official default; custom templates, past logged workouts and workout plans are never changed.<br></div>
     <div class="tiny"><b>Dec 26, 2026 &mdash; v3.62 Friday Lower refresh + between-legs rest:</b> Friday Lower is now B-Stance DB RDL (35 lb per DB, 3&times;10&ndash;12 per leg, 3s lowering, 2:00 rest), DB Hip Thrust with two DBs (35 lb per DB, 3&times;12, 3s lowering, 2s squeeze at the top, 2:00 rest, back on bench), Bulgarian Split Squat (20 lb per DB, 3&times;10 per leg, 3s lowering, 1s pause at the bottom, 2:00 rest, back foot on bench), Standing DB Calf Raise and DB Farmer's Carry (unchanged). B-Stance DB RDL and Bulgarian Split Squat get Leg 1 / Leg 2 buttons on each set: Leg 1 starts a 45 s side rest between legs, Leg 2 finishes the set and starts the 2:00 round rest, using the same background-safe rest timer. The sticky rest bar says "Side rest" or "Round rest" with the exercise name. Workout plan JSONs can set an optional <b>sideRest</b> (seconds) per exercise. A one-time migration (settings.friLowerRefreshV362) updates a saved Friday Lower template that still has the old lifts; past logged workouts and workout plans are never changed.<br></div>
     <div class="tiny"><b>Dec 23, 2026 &mdash; v3.61 Wednesday Legs DB Bicep Curl 3 sets:</b> The built-in Wednesday Legs DB Bicep Curl default is now 3 sets (3&times;10 at 5 lb per DB, standing, palms up, both arms, 3s lowering, 90 s rest, stop if elbow goes above 2) instead of 2 sets. A one-time migration (settings.wedCurl3SetsV361) updates a saved Wednesday Legs template whose DB Bicep Curl is still 2 sets to 3 sets; a curl already at 3 sets or customized to another count is left alone. Past logged workouts and workout plans are never changed.<br></div>
@@ -1016,7 +1027,7 @@ async function syncToGoogleDrive(silent=false) {
       const miss=missingFromLocal(remote,data());
       if(miss.length){
         if(badge){badge.textContent="\u26D4 Sync blocked";badge.className="sync-indicator error";}
-        alert(`Sync blocked: Drive has ${miss.length} entr${miss.length===1?"y":"ies"} this device doesn't (e.g. ${miss.slice(0,3).join(", ")}). Nothing was uploaded. Tap Restore to load the Drive backup first.`);
+        showSyncBlockedDialog(miss);
         return;
       }
     }
@@ -1039,6 +1050,25 @@ async function syncToGoogleDrive(silent=false) {
     }
     if(!silent) alert("Sync error: " + err.message);
   }
+}
+
+/* v3.64: in-app dialog shown when the upload guard blocks a sync (replaces the plain alert). Never restores on its own. */
+function showSyncBlockedDialog(miss){
+  const dlg=document.getElementById("syncBlockedDialog");
+  if(!dlg) return;
+  const det=document.getElementById("syncBlockedDetail");
+  if(det){ const m=Array.isArray(miss)?miss:[]; det.textContent=m.length?("Drive has "+m.length+" entr"+(m.length===1?"y":"ies")+" this device doesn't (e.g. "+m.slice(0,3).join(", ")+")."):""; }
+  if(!dlg.classList.contains("hidden")) return; /* already open: don't stack */
+  dlg.classList.remove("hidden");
+  const b=document.getElementById("syncBlockedRestoreBtn"); if(b) try{b.focus({preventScroll:true});}catch(e){}
+}
+function closeSyncBlockedDialog(){
+  const dlg=document.getElementById("syncBlockedDialog");
+  if(dlg) dlg.classList.add("hidden");
+}
+function syncBlockedRestore(){
+  closeSyncBlockedDialog();
+  restoreFromGoogleDrive();
 }
 
 function restoreFromGoogleDrive() {
@@ -6160,5 +6190,16 @@ function importBodyJson(){
   alert("✅ Imported "+imported.length+" check-in date(s): "+imported.join(", "));
 }
 </script>
+<div id="syncBlockedDialog" class="syncblock-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="syncBlockedTitle" aria-describedby="syncBlockedText">
+  <div class="syncblock-card">
+    <h2 id="syncBlockedTitle">&#x26D4; Sync blocked</h2>
+    <p id="syncBlockedText"><b>Nothing was uploaded.</b> Google Drive has entries this device doesn't.</p>
+    <p class="syncblock-detail" id="syncBlockedDetail"></p>
+    <p>Restoring from Google Drive <b>replaces this device's data</b>, including anything just entered.</p>
+    <button type="button" class="greenbtn" id="syncBlockedRestoreBtn" onclick="syncBlockedRestore()">&#x1F4E5; Restore from Google Drive</button>
+    <button type="button" class="secondary" id="syncBlockedNotNowBtn" onclick="closeSyncBlockedDialog()">Not now</button>
+  </div>
+</div>
+
 </body>
 </html>
