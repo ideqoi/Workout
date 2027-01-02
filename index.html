@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Bob's Tracker"/>
 <meta name="theme-color" content="#070b12"/>
-<title>Bob's Corner v3.69</title>
+<title>Bob's Corner v3.71</title>
 <style>
 :root{
   --bg:#070b12;--panel:#111827;--panel2:#0b1220;--soft:#1f2937;--line:#2f3a4c;
@@ -45,8 +45,8 @@ textarea{min-height:78px}
 button{background:var(--blue);border:0;font-weight:900;cursor:pointer;color:white}
 button.secondary{background:var(--soft);color:var(--text);border:1px solid var(--line)}button.danger{background:var(--red);color:white}button.greenbtn{background:var(--green);color:#fff}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}.row4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:9px}.row5{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
-.daybar{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:8px 0 12px}
-.day{border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:10px 4px;text-align:center;font-weight:900;font-size:13px;cursor:pointer}
+.daybar{display:grid;grid-template-columns:repeat(5,minmax(max-content,1fr));gap:5px;margin:8px 0 12px}
+.day{border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:10px 3px;text-align:center;font-weight:900;font-size:13px;cursor:pointer}
 .day small{display:block;color:var(--muted);font-weight:700;font-size:11px;margin-top:2px}.day.active{outline:2px solid currentColor}
 input.prefill{color:var(--muted,#888);font-style:italic}
 .plan-card{border:1px solid var(--cyan);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--panel)}
@@ -174,6 +174,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
 
 .seg-baseline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
 .seg-baseline label{margin:0;font-weight:700;color:var(--muted)}
+#workType{font-size:13px;padding:11px 6px 11px 9px} /* v3.71: fits "Legs, Abs & Carries" at 390 px */
 .seg-baseline select{width:auto;min-width:9.5rem;max-width:100%;padding:6px 10px;font-size:13px}
 
 .tabs{scrollbar-width:thin;-webkit-overflow-scrolling:touch}
@@ -260,7 +261,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   <div class="header-top">
     <div>
       <h1>Bob's Corner &#x1F9EA;</h1>
-      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.69</div>
+      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.71</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span id="syncStatusBadge" class="sync-indicator synced">&#x2601;&#xFE0F; Synced</span>
@@ -419,11 +420,11 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   <div class="card">
     <h2>Workout Log</h2>
     <div class="daybar">
-      <div class="day active blue" onclick="setDay('Push',this)">Mon<small>Push</small></div>
-      <div class="day green" onclick="setDay('Pull',this)">Tue<small>Pull</small></div>
-      <div class="day purple" onclick="setDay('Legs',this)">Wed<small>Legs</small></div>
-      <div class="day red" onclick="setDay('Upper',this)">Thu<small>Upper</small></div>
-      <div class="day orange" onclick="setDay('Lower',this)">Fri<small>Lower</small></div>
+      <div class="day active blue" data-day="Push" onclick="setDay('Push',this)">Mon<small>Push</small></div>
+      <div class="day green" data-day="Pull" onclick="setDay('Pull',this)">Tue<small>Pull</small></div>
+      <div class="day purple" data-day="Legs" onclick="setDay('Legs',this)">Wed<small>Legs</small></div>
+      <div class="day red" data-day="Upper" onclick="setDay('Upper',this)">Thu<small>Upper</small></div>
+      <div class="day orange" data-day="Lower" onclick="setDay('Lower',this)">Fri<small>Lower</small></div>
     </div>
     <div class="row">
       <div><label>Date</label><input id="workDate" type="date" onchange="renderWorkout()"></div>
@@ -863,6 +864,8 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     <div class="card">
     <details>
     <summary style="cursor:pointer"><h2 style="display:inline">Version 3.17 Changelog</h2> <span class="versionchip">Bob's Corner</span></summary>
+    <div class="tiny"><b>Jan 2, 2027 &mdash; v3.71 Shorter Friday label:</b> From Mon Jan 4, 2027, Friday shows as &ldquo;Legs, Abs &amp; Carries&rdquo; (was &ldquo;Leg Maintenance, Abs &amp; Carries&rdquo;) in the day bar, workout picker, rest-day week card, history, plan cards and lift catalog. The internal day key is still Lower, and plan imports accept &ldquo;Legs, Abs &amp; Carries&rdquo;, &ldquo;Leg Maintenance, Abs &amp; Carries&rdquo; or &ldquo;Lower&rdquo;. Dates before Jan 4 still say Lower. Nothing else changed.<br></div>
+    <div class="tiny"><b>Jan 2, 2027 &mdash; v3.70 Weekly plan matches the current split:</b> Starting Mon Jan 4, 2027 the Train tab, day bar, workout picker, history, lift catalog, plan cards and built-in day templates follow Robert's current week. Mon Push: Flat DB Bench Press 52.5, Incline DB Bench Press &bull; Bench Position 3 50, DB Lateral Raise 17.5, DB Kickback 20. Tue Pull: One-Arm DB Row (Neutral) 40 (3&times;10 per arm, 3:00 rest after both arms, no between-arm timer), Chest-Supported DB Row 50, DB Rear Delt Fly 15, DB Hammer Curl 35. Wed Abs &amp; Biceps: DB-on-Chest Floor Crunch 30 (single DB), Floor Reverse Crunch, Dead Bug, DB Bicep Curl 7.5. Thu Upper: Flat DB Bench Press 52.5, Seated DB Shoulder Press &bull; Bench Position 5 45 (3&times;10&ndash;12), Cable Lat Pulldown (Straight Bar, Overhand) 44, DB Kickback 20. Fri Leg Maintenance, Abs &amp; Carries: Heel-Elevated DB Squat (DBs at Sides) 50, B-Stance DB RDL 35 (45 s between legs), DB-on-Chest Floor Crunch 30, DB Farmer's Carry 35 (3&times;45 s). Sat&ndash;Sun: rest. Wednesday and Friday show the labels &ldquo;Abs &amp; Biceps&rdquo; and &ldquo;Leg Maintenance, Abs &amp; Carries&rdquo; from Jan 4; the internal day keys stay Legs and Lower, so plan imports, history and stats keep working. Bent-Over Two-DB Row leaves Tuesday Pull but stays in the catalog, swaps and history. Dates before Jan 4, 2027 show exactly what they showed before. A one-time migration (settings.weeklyPlanV370) updates saved day templates that still match the official plan; custom templates keep their lifts (a custom Tuesday Pull only swaps Bent-Over Two-DB Row for One-Arm DB Row (Neutral)), Pull trainer plans dated Jan 4 or later get the same swap, and earlier plans and past logged workouts are never changed. Your last logged session still sets the weights.<br></div>
     <div class="tiny"><b>Jan 2, 2027 &mdash; v3.69 Slow DB Wrist Curl removed from Tuesday Pull and Thursday Upper:</b> Starting Tue Jan 5, 2027, Slow DB Wrist Curl is removed from Tuesday Pull and Thursday Upper. Pull: Bent-Over Two-DB Row, Chest-Supported DB Row, DB Rear Delt Fly, DB Hammer Curl. Upper: Flat DB Bench Press, Seated DB Shoulder Press &bull; Bench Position 5, Cable Lat Pulldown (Straight Bar, Overhand), DB Kickback. Reason: his elbow has stayed at 0 through rows, hammer curls, carries and palms-up curls, so the rehab wrist curls are no longer needed. Pull and Upper dates before Jan 5, 2027 still show Slow DB Wrist Curl, so the Dec 29 and Dec 31 workouts are unchanged. A one-time migration (settings.dropWristCurlV369) removes it from saved Pull and Upper templates and from workout plans dated Jan 5, 2027 or later; earlier plans are untouched. Slow DB Wrist Curl stays in the catalog, so it can be swapped back in, and keeps its history. Past logged workouts are never changed.<br></div>
     <div class="tiny"><b>Jan 2, 2027 &mdash; v3.68 Thursday Upper Cable Lat Pulldown (Straight Bar, Overhand):</b> Starting Thu Jan 7, 2027, Thursday Upper replaces Cable Face Pull (V-Bar) with the new cable exercise Cable Lat Pulldown (Straight Bar, Overhand) (44 lb machine stack, 3&times;10&ndash;12, 1s down / 3s return, 2:00 rest). Order: Flat DB Bench Press, Seated DB Shoulder Press &bull; Bench Position 5, Cable Lat Pulldown (Straight Bar, Overhand), DB Kickback, Slow DB Wrist Curl. Reason: back was down to 6 direct sets a week; this brings it back to 9, and rear delts are still covered by Tuesday's rear delt fly. It moves up the cable ladder (44 &rarr; 56) after two clean 3&times;12 sessions. Thursday dates before Jan 7, 2027 still show Chest-Supported DB Row (Elbows Flared), so the Dec 31 workout is unchanged. A one-time migration (settings.thuLatPulldownV368) swaps the face pull for the pulldown in a saved Thursday Upper template and in Thursday Upper workout plans dated Jan 7, 2027 or later; Cable Face Pull (V-Bar) and the flared row stay in the catalog with their history, and past logged workouts are never changed.<br></div>
     <div class="tiny"><b>Jan 1, 2027 &mdash; v3.67 Cut goal pace raised to 1.5 lb/week:</b> The minimum goal pace is now 1.5 lb/week (was 1). A new one-time migration (settings.cutRate15V367) sets settings.cutGoalRatePerWeek to 1.5 when it is 1 or unset; any other saved rate is kept, and a later deliberate change stays. The default rate is 1.5. The check-in goal line now drops 1.5 lb/week from the latest monthly check-in (160.5 lb on Jan 1, 2027), so 145 lb lands on Mar 14, 2027. The original Dec 4 history (165.1 lb at 1 lb/week, aimed at 150 lb by Mar 20, 2027), including the graph's goal line before the check-in, stays at 1 lb/week. Goal weight, logged data, stall and carb-step rules are unchanged.<br></div>
@@ -1087,7 +1090,7 @@ function restoreFromGoogleDrive() {
       seedCheckInBaselines();
       seedChinUpTestSession();
       persistBodyWeightNormalization();
-      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateCutRate15V367(); migrateThuLatPulldownV368(); migrateDropWristCurlV369(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateCutRate15V367(); migrateThuLatPulldownV368(); migrateDropWristCurlV369(); migrateWeeklyPlanV370(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
       loadBodyForDate();
       renderAll();
       loadJournalForDate();
@@ -1880,9 +1883,12 @@ const EXTRA_EXERCISES=[
  {name:"Neutral-Grip Close DB Press",target:"3 sets \u2022 10-12 reps \u2022 1s up / 3s down \u2022 neutral close grip, weight per DB",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"25",loadLabel:"per DB"},
  {name:"DB Bulgarian Split Squat",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 per leg, rear foot on bench, DB in each hand (weight per DB)",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"17.5",loadLabel:"per DB"},
  {name:"DB Reverse Lunge",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 per leg, DB in each hand (weight per DB)",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"20",loadLabel:"per DB"},
- {name:"One-Arm DB Row (Neutral)",target:"3 sets \u2022 10 reps each arm \u2022 1s up / 3s down \u2022 straps OK, elbow to hip, lats",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"40",perArm:true,loadLabel:"per DB"}
+ /* v3.70: kept in the catalog (history, swaps, last time, stats) after leaving Tuesday Pull (One-Arm DB Row (Neutral) took its slot). */
+ {name:"Bent-Over Two-DB Row",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 both arms at once, straps, flat back, elbows to hips",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"35",loadLabel:"per DB"}
 ];
-const workouts={
+/* v3.70: the built-in day templates exactly as they were in v3.69. Dates before WEEKLY_PLAN_START_V370 (Mon Jan 4, 2027) keep using these,
+   so earlier workouts display as before. */
+const WORKOUTS_V369={
 "Push":[
  {name:"Flat DB Bench Press",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 dense mid/lower chest \u2022 50s earned (up from 45s)",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"50",loadLabel:"per DB"},
  {name:"Incline DB Bench Press \u2022 Bench Position 3",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 upper chest, deep stretch",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"50",loadLabel:"per DB"},
@@ -1916,6 +1922,63 @@ const workouts={
 
 };
 
+/* v3.70 weekly plan (from Mon Jan 4, 2027). Day keys stay Push/Pull/Legs/Upper/Lower; Legs shows as "Abs & Biceps" and Lower as
+   "Legs, Abs & Carries" from that date (see dayLabel; v3.71 shortened it from "Leg Maintenance, Abs & Carries"). */
+const workouts={
+"Push":[
+ {name:"Flat DB Bench Press",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 dense mid/lower chest \u2022 50s earned (up from 45s)",rest:180,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"52.5",loadLabel:"per DB"},
+ {name:"Incline DB Bench Press \u2022 Bench Position 3",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 upper chest, deep stretch",rest:180,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"50",loadLabel:"per DB"},
+ {name:"DB Lateral Raise",target:"3 sets \u2022 12-15 reps \u2022 1s up / 3s down \u2022 lead with elbows",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"17.5",loadLabel:"per DB"},
+ {name:"DB Kickback",target:"3 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 chest-supported, both arms at once, upper arms pinned, squeeze at lockout",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"20",loadLabel:"per DB"}
+],
+"Pull":[
+ {name:"One-Arm DB Row (Neutral)",target:"3 sets \u2022 10 reps each arm \u2022 1s up / 3s down \u2022 straps OK, elbow to hip, lats",rest:180,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"40",perArm:true,loadLabel:"per DB"},
+ {name:"Chest-Supported DB Row",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 chest on incline bench, drive elbows back",rest:180,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"50",loadLabel:"per DB"},
+ {name:"DB Rear Delt Fly",target:"3 sets \u2022 12-20 reps \u2022 1s up / 3s down \u2022 chest-supported 30-45\u00B0, 1-2s pause, 3s down",rest:90,defaultTempo:3,defaultUp:1,defaultHold:2,sets:3,defaultWeight:"15",loadLabel:"per DB"},
+ {name:"DB Hammer Curl",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 neutral grip",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"35",loadLabel:"per DB"}
+],
+"Legs":[
+ {name:"DB-on-Chest Floor Crunch",target:"3 sets \u2022 15 reps \u2022 1s up / 2s down \u2022 2s hold \u2022 single DB held on chest",rest:90,defaultTempo:2,defaultUp:1,defaultHold:2,sets:3,defaultWeight:"30",loadLabel:"single DB"},
+ {name:"Floor Reverse Crunch",target:"3 sets \u2022 12-15 reps \u2022 1s up / 3s down \u2022 Lying on floor, arms relaxed at sides palms down \u2014 no bench grip for elbow safety.",rest:90,defaultTempo:3,defaultUp:1,defaultHold:0,sets:3,defaultWeight:"0",loadLabel:"BW"},
+ {name:"Dead Bug",target:"3 sets \u2022 8-10 reps per side \u2022 3s reach \u2022 bodyweight, optional 10 lb DB",rest:60,defaultTempo:3,defaultUp:1,defaultHold:0,sets:3,defaultWeight:"0",loadLabel:"BW"},
+ {name:"DB Bicep Curl",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 standing, palms up, both arms, no swing, straight wrists, light grip, stop if elbow > 2",rest:90,defaultTempo:3,defaultUp:1,defaultHold:0,sets:3,defaultWeight:"7.5",loadLabel:"per DB"}
+],
+"Upper":[
+ {name:"Flat DB Bench Press",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 dense mid/lower chest \u2022 50s earned (up from 45s)",rest:180,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"52.5",loadLabel:"per DB"},
+ {name:"Seated DB Shoulder Press \u2022 Bench Position 5",target:"3 sets \u2022 10-12 reps \u2022 1s up / 3s down \u2022 75-80\u00B0 scapular plane",rest:180,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"45",loadLabel:"per DB"},
+ {name:"Cable Lat Pulldown (Straight Bar, Overhand)",target:"3 sets \u2022 10-12 reps \u2022 1s down / 3s return \u2022 straight bar, overhand, shoulder-width grip, light grip, pull to upper chest, elbows drive down toward ribs",rest:120,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"44",loadLabel:"machine"},
+ {name:"DB Kickback",target:"3 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 chest-supported, both arms at once, upper arms pinned, squeeze at lockout",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"20",loadLabel:"per DB"}
+],
+"Lower":[
+ {name:"Heel-Elevated DB Squat (DBs at Sides)",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 heels on a 2.5\u20135 lb plate, DBs at your sides turned front to back (or stand on plates if they hit the floor), neutral wrists, straps OK",rest:180,defaultTempo:3,defaultUp:1,defaultHold:0,sets:3,defaultWeight:"50",loadLabel:"per DB"},
+ {name:"B-Stance DB RDL",target:"3 sets \u2022 10-12 reps per leg \u2022 1s up / 3s down \u2022 3s lowering \u2022 30\u201345s between legs, 2:00 between rounds. ~80% weight on front foot, back toes for balance.",rest:120,sideRest:45,defaultTempo:3,defaultUp:1,defaultHold:0,sets:3,defaultWeight:"35",loadLabel:"per DB"},
+ {name:"DB-on-Chest Floor Crunch",target:"3 sets \u2022 15 reps \u2022 1s up / 2s down \u2022 2s hold \u2022 single DB held on chest",rest:90,defaultTempo:2,defaultUp:1,defaultHold:2,sets:3,defaultWeight:"30",loadLabel:"single DB"},
+ {name:"DB Farmer's Carry",target:"3 sets \u2022 45 s \u2022 timed carry, one DB in each hand (weight per DB) \u2022 tall posture, ribs down, shoulders packed, controlled steps \u2022 Building toward 60s; no straps; stop if elbow > 2.",rest:90,sets:3,defaultWeight:"35",loadLabel:"per DB"}
+]
+
+};
+
+const WEEKLY_PLAN_START_V370="2027-01-04";
+/* v3.70: One-Arm DB Row (Neutral) moved from EXTRA_EXERCISES into Tuesday Pull (rest 180 after both arms). Its v3.69 catalog entry, for earlier dates: */
+const ONE_ARM_ROW_V369={name:"One-Arm DB Row (Neutral)",target:"3 sets \u2022 10 reps each arm \u2022 1s up / 3s down \u2022 straps OK, elbow to hip, lats",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"40",perArm:true,loadLabel:"per DB"};
+const EXTRA_EXERCISES_V369=EXTRA_EXERCISES.filter(e=>e.name!=="Bent-Over Two-DB Row").concat([ONE_ARM_ROW_V369]);
+function isBeforeWeeklyPlanV370(ds){ return !!ds && String(ds)<WEEKLY_PLAN_START_V370; }
+const DAY_LABELS_V370={Push:"Push",Pull:"Pull",Legs:"Abs & Biceps",Upper:"Upper",Lower:"Legs, Abs & Carries"};
+/* Display name of a day key on a date. Dates before Jan 4, 2027 keep the old labels (Legs, Lower) so earlier workouts read as before. */
+function dayLabel(type, ds){
+  if(!type) return type;
+  const d=ds||today();
+  if(isBeforeWeeklyPlanV370(d)) return type;
+  return Object.prototype.hasOwnProperty.call(DAY_LABELS_V370,type)?DAY_LABELS_V370[type]:type;
+}
+function isWeekendDate(ds){ const t=new Date(String(ds)+"T12:00:00"); const g=t.getDay(); return g===0||g===6; }
+const WEEK_PLAN_V370=[["Mon","Push"],["Tue","Pull"],["Wed","Legs"],["Thu","Upper"],["Fri","Lower"],["Sat",null],["Sun",null]];
+function syncDayLabels(ds){
+  const d=ds||today();
+  document.querySelectorAll(".daybar .day[data-day]").forEach(el=>{ const sm=el.querySelector("small"); const t=dayLabel(el.dataset.day,d); if(sm && sm.textContent!==t) sm.textContent=t; });
+  if(typeof workType!=="undefined" && workType) [...workType.options].forEach(o=>{ const t=dayLabel(o.value,d); if(o.textContent!==t) o.textContent=t; });
+}
+
 function today(){
   return new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 }
@@ -1932,7 +1995,7 @@ setInterval(midnightWatch,30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)midnightWatch()});
 ["workDate","bodyDate","nutDate","checkInDate","recDate"].forEach(id=>{const el=document.getElementById(id); if(el) el.value=today();});
 const workType=document.getElementById("workType");
-Object.keys(workouts).forEach(k=>{let o=document.createElement("option");o.textContent=k;workType.appendChild(o)});
+Object.keys(workouts).forEach(k=>{let o=document.createElement("option");o.value=k;o.textContent=dayLabel(k,(document.getElementById("workDate")||{}).value||today());workType.appendChild(o)});
 
 function data(){
   const d=JSON.parse(localStorage.getItem(STORE_KEY)||'{"workouts":[],"body":[],"nutrition":[]}');
@@ -2513,24 +2576,98 @@ function migrateDropWristCurlV369(){
   localStorage.setItem(STORE_KEY, JSON.stringify(d));
   return changed;
 }
-function hydrateProgramDay(list){
+/* v3.70: weekly plan from Mon Jan 4, 2027 (see workouts). One-time (settings.weeklyPlanV370):
+   in each stored template map (settings.programWorkouts, settings.workouts, top-level programWorkouts), a day whose exercise names
+   still match the official v3.69 plan (or the v3.70 names) is replaced by the v3.70 built-in day (a plain-name list stays plain names).
+   A custom day (any other list) is left alone, except that a custom Pull day has Bent-Over Two-DB Row swapped in place for One-Arm DB Row (Neutral).
+   Pull trainer plans dated Jan 4, 2027 or later get the same swap (see below). The replaced v3.69 days of the first map are kept in settings.weeklyPlanV370.before,
+   so dates before Jan 4, 2027 display exactly as before. Other trainer plans, d.workouts (logged sessions),
+   exerciseSets, swaps and goal/pace settings are never touched. */
+const WEEKLY_PLAN_KNOWN_V370={
+  Push:[["Flat DB Bench Press","Incline DB Bench Press","DB Lateral Raise","DB Kickback"]],
+  Pull:[["Bent-Over Two-DB Row","Chest-Supported DB Row","DB Rear Delt Fly","DB Hammer Curl"],["Bent-Over Two-DB Row","Chest-Supported DB Row","DB Rear Delt Fly","DB Hammer Curl","Slow DB Wrist Curl"],["One-Arm DB Row (Neutral)","Chest-Supported DB Row","DB Rear Delt Fly","DB Hammer Curl"]],
+  Legs:[["DB-on-Chest Floor Crunch","Floor Reverse Crunch","Dead Bug","DB Bicep Curl"]],
+  Upper:[["Flat DB Bench Press","Seated DB Shoulder Press","Cable Lat Pulldown (Straight Bar, Overhand)","DB Kickback"],["Flat DB Bench Press","Seated DB Shoulder Press","Cable Lat Pulldown (Straight Bar, Overhand)","DB Kickback","Slow DB Wrist Curl"]],
+  Lower:[["Heel-Elevated DB Squat (DBs at Sides)","B-Stance DB RDL","DB-on-Chest Floor Crunch","DB Farmer's Carry"]]
+};
+const BENT_ROW_V370="Bent-Over Two-DB Row", ONE_ARM_ROW_V370="One-Arm DB Row (Neutral)";
+function migrateWeeklyPlanV370(){
+  if(!localStorage.getItem(STORE_KEY)) return false;
+  const d=data();
+  d.settings=d.settings||{};
+  if(d.settings.weeklyPlanV370) return false;
+  const before={};
+  let changed=false;
+  storedProgramMaps(d).forEach((map,mi)=>{
+    Object.keys(WEEKLY_PLAN_KNOWN_V370).forEach(day=>{
+      if(!Array.isArray(map[day]) || !map[day].length || !Array.isArray(workouts[day])) return;
+      const names=templateDayNames(map[day]);
+      let next;
+      if(WEEKLY_PLAN_KNOWN_V370[day].some(k=>templateNamesMatch(names,k))){
+        const plain=map[day].every(x=>typeof x==="string");
+        next=plain?workouts[day].map(e=>e.name):workouts[day].map(e=>Object.assign({},e));
+      } else if(day==="Pull" && names.includes(BENT_ROW_V370)){
+        // Custom Pull template: Bent-Over Two-DB Row is swapped in place for One-Arm DB Row (Neutral); nothing else changes.
+        const OA=workouts.Pull.find(e=>e.name===ONE_ARM_ROW_V370);
+        next=map[day].map(item=>{
+          const nm=baseExerciseName(typeof item==="string"?item:((item&&item.name)||""));
+          if(nm!==BENT_ROW_V370) return item;
+          return (typeof item==="string")?ONE_ARM_ROW_V370:Object.assign({},OA);
+        });
+      } else return;
+      if(JSON.stringify(next)===JSON.stringify(map[day])) return;
+      if(mi===0) before[day]=JSON.parse(JSON.stringify(map[day]));
+      map[day]=next;
+      changed=true;
+    });
+  });
+  // Trainer plans dated Jan 4, 2027 or later for Pull (day "Pull", or a Tuesday plan without a day): Bent-Over Two-DB Row -> One-Arm DB Row (Neutral),
+  // keeping that entry's other values. A plan that already lists the one-arm row is left alone. Earlier plans are never touched.
+  const plans=d.settings.workoutPlans;
+  if(plans && typeof plans==="object" && !Array.isArray(plans)) Object.keys(plans).forEach(ds=>{
+    const p=plans[ds];
+    if(!p || typeof p!=="object" || !Array.isArray(p.exercises)) return;
+    const date=String(p.date||ds);
+    if(!(date>=WEEKLY_PLAN_START_V370)) return;
+    let day=p.day;
+    if(!day){ const t=new Date(date+"T12:00:00"); day=isNaN(t)?null:({2:"Pull"})[t.getDay()]; }
+    if(day!=="Pull") return;
+    const nm=x=>baseExerciseName(typeof x==="string"?x:((x&&x.name)||""));
+    if(p.exercises.some(x=>x && nm(x)===ONE_ARM_ROW_V370)) return;
+    p.exercises=p.exercises.map(x=>{
+      if(!x || nm(x)!==BENT_ROW_V370) return x;
+      changed=true;
+      return (typeof x==="string")?ONE_ARM_ROW_V370:Object.assign({},x,{name:ONE_ARM_ROW_V370});
+    });
+  });
+  d.settings.weeklyPlanV370=Object.keys(before).length?{done:true,before}:{done:true};
+  localStorage.setItem(STORE_KEY, JSON.stringify(d));
+  return changed;
+}
+function hydrateProgramDay(list, ds){
   return (list||[]).map(item=>{
     if(typeof item==="string"){
-      return Object.assign({}, findExerciseDef(item)||{name:item,target:"",sets:3,rest:90,defaultTempo:3,defaultUp:1,defaultHold:1});
+      return Object.assign({}, findExerciseDef(item, undefined, ds)||{name:item,target:"",sets:3,rest:90,defaultTempo:3,defaultUp:1,defaultHold:1});
     }
-    const def=item && item.name ? findExerciseDef(item.name) : null;
+    const def=item && item.name ? findExerciseDef(item.name, undefined, ds) : null;
     return Object.assign({}, def||{}, item);
   });
 }
-function programWorkouts(){
+function programWorkouts(ds){
   const d=data();
   const maps=storedProgramMaps(d);
   const out={};
-  Object.keys(workouts).forEach(k=>{ out[k]=workouts[k]; });
+  // v3.70: dates before Jan 4, 2027 use the v3.69 built-ins and, for a saved day the v3.70 migration replaced, the saved v3.69 copy.
+  const pre=isBeforeWeeklyPlanV370(ds);
+  const builtins=pre?WORKOUTS_V369:workouts;
+  Object.keys(builtins).forEach(k=>{ out[k]=builtins[k]; });
   if(maps.length){
     const stored=maps[0];
+    const mig=d.settings && d.settings.weeklyPlanV370;
+    const before=(pre && mig && typeof mig==="object" && mig.before && typeof mig.before==="object")?mig.before:{};
     Object.keys(stored).forEach(k=>{
-      if(Array.isArray(stored[k]) && stored[k].length) out[k]=hydrateProgramDay(stored[k]);
+      const src=(Array.isArray(before[k]) && before[k].length)?before[k]:stored[k];
+      if(Array.isArray(src) && src.length) out[k]=hydrateProgramDay(src, pre?ds:undefined);
     });
   }
   return out;
@@ -2544,7 +2681,7 @@ function swapCandidateNames(exName){
 }
 function exercisesFor(type,dateStr){
   const ds=dateStr||today(); const sw=((data().swaps||{})[ds+"|"+type])||{};
-  const days=programWorkouts();
+  const days=programWorkouts(ds);
   // v3.69: Pull and Upper dates before Jan 5, 2027 keep Slow DB Wrist Curl as the last slot (before swaps, so a swap of that slot still applies).
   let dayList=days[type]||[];
   if((type==="Pull"||type==="Upper") && ds<WRIST_CURL_DROP_START_V369 && dayList.length && !dayList.some(e=>e && baseExerciseName(e.name)==="Slow DB Wrist Curl")){
@@ -2552,7 +2689,7 @@ function exercisesFor(type,dateStr){
   }
   const list=dayList.map((e,k)=>{
     if(!sw[k]) return e;
-    const alt=findExerciseDef(sw[k], type) || EXTRA_EXERCISES.find(x=>x.name===sw[k]) || {};
+    const alt=findExerciseDef(sw[k], type, ds) || (isBeforeWeeklyPlanV370(ds)?EXTRA_EXERCISES_V369:EXTRA_EXERCISES).find(x=>x.name===sw[k]) || {};
     const tgt=(alt.target||e.target)+" \u2022 swapped in for "+e.name;
     return Object.assign({},e,alt,{name:sw[k],target:tgt,swappedFrom:e.name});
   });
@@ -2632,13 +2769,17 @@ function isPerArmExercise(exDef, base){
   const b = base || (exDef ? baseExerciseName(exDef.name||"") : "");
   return Boolean((exDef && exDef.perArm) || /One-Arm|Single-Arm|Wrist Curl/i.test(b));
 }
-function findExerciseDef(exName, type){
+function findExerciseDef(exName, type, ds){
   const base=baseExerciseName(exName);
-  if(type && workouts[type]){
-    const hit=workouts[type].find(e=>baseExerciseName(e.name)===base);
+  // v3.70: a date before Jan 4, 2027 looks names up in the v3.69 built-ins and catalog.
+  const pre=isBeforeWeeklyPlanV370(ds);
+  const W=pre?WORKOUTS_V369:workouts;
+  if(type && W[type]){
+    const hit=W[type].find(e=>baseExerciseName(e.name)===base);
     if(hit) return hit;
   }
-  return builtinExerciseCatalog().find(e=>baseExerciseName(e.name)===base) || null;
+  const cat=pre?[...EXTRA_EXERCISES_V369, ...Object.values(WORKOUTS_V369).flat(), CHINUP_TEST]:builtinExerciseCatalog();
+  return cat.find(e=>baseExerciseName(e.name)===base) || null;
 }
 function priorExerciseSessions(exName, beforeDate, type){
   const d=data(), base=baseExerciseName(exName);
@@ -2780,8 +2921,8 @@ function facePullElbowOk(sess){
 }
 function targetText(exName,prevSets,curDate,exDef,type){
   const r=progressionRules(), base=baseExerciseName(exName);
-  exDef = exDef || findExerciseDef(exName, type);
   const before = curDate || (typeof val==="function" ? (val("workDate")||today()) : today());
+  exDef = exDef || findExerciseDef(exName, type, before);
   const sessions = priorExerciseSessions(exName, before, type);
   const rawPrev = prevSets && prevSets.length ? prevSets : (sessions[0] ? sessions[0].sets : []);
 
@@ -3011,6 +3152,14 @@ function renderWorkout(){
  const d = data();
  const currentWorkoutEntry = d.workouts.find(w => w.date === curDate && w.type === type);
  renderWorkoutElbowRaters(currentWorkoutEntry);
+ try{ syncDayLabels(curDate); }catch(e){}
+ if(!isBeforeWeeklyPlanV370(curDate) && isWeekendDate(curDate)){
+   const rb=document.createElement("div"); rb.className="card"; rb.id="restDayCard";
+   const dn=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(curDate+"T12:00:00").getDay()];
+   rb.innerHTML='<b>&#x1F6CC; '+dn+' &bull; Rest day</b><br><span class="hint">No lifting scheduled today. Anything below is only for making up a missed day.</span>'
+     +'<div class="tiny" id="weeklyPlanList" style="margin-top:6px">'+WEEK_PLAN_V370.map(([w,k])=>'<div><b>'+w+'</b> &bull; '+(k?planEsc(dayLabel(k,curDate)):'Rest')+'</div>').join("")+'</div>';
+   box.appendChild(rb);
+ }
 
  const rf=recoveryFlags(curDate);
  if(rf.length){const fb=document.createElement("div");fb.className="card";fb.style.borderColor="var(--orange)";fb.innerHTML=`<b style="color:var(--orange)">\u26A0\uFE0F Recovery flag</b><br>${rf.join("<br>")}<br><span class="hint">Skip extra sets today.</span>`;box.appendChild(fb);}
@@ -3582,11 +3731,11 @@ function renderOneRM(){
   let html="";
   order.forEach(g=>{
     if(!groups[g]||!groups[g].length) return;
-    html += `<div class="onerm-group">${g}</div>`;
+    html += `<div class="onerm-group">${planEsc(dayLabel(g))}</div>`;
     groups[g].forEach(r=>{
       html += `<div class="onerm-card${r.fresh?" onerm-fresh":""}">
         <div class="onerm-name">${planEsc(r.rec.ex.name)}<span class="unit-badge">${r.isBW?"BW":r.unit}</span></div>
-        <div class="onerm-days">${r.rec.days.join(" • ")}</div>
+        <div class="onerm-days">${r.rec.days.map(x=>planEsc(dayLabel(x))).join(" • ")}</div>
         <div class="onerm-pr">${r.prText}</div>
         <div class="onerm-set">${r.setText}</div>
         ${r.latestText?`<div class="onerm-latest">${r.latestText}</div>`:""}
@@ -5442,7 +5591,7 @@ function workoutDetails(workoutsForDate){
      const bits=[sets, el!==null?("elbow "+el):""].filter(Boolean).join(" · ");
      return `${planEsc(ex.name)}: ${bits}`;
    }).join("<br>");
-   return `<b>${w.type}</b> <button class="secondary" style="width:auto;padding:2px 8px;font-size:11px" onclick="editWorkout('${w.date}','${w.type}')">Edit</button> <button class="secondary" style="width:auto;padding:2px 8px;font-size:11px;color:var(--red)" onclick="deleteWorkout('${w.date}','${w.type}')">Delete</button>${elbowLine?`<br><span class="hint">${elbowLine}</span>`:""}<br>${exLines}`;
+   return `<b>${planEsc(dayLabel(w.type,w.date))}</b> <button class="secondary" style="width:auto;padding:2px 8px;font-size:11px" onclick="editWorkout('${w.date}','${w.type}')">Edit</button> <button class="secondary" style="width:auto;padding:2px 8px;font-size:11px;color:var(--red)" onclick="deleteWorkout('${w.date}','${w.type}')">Delete</button>${elbowLine?`<br><span class="hint">${elbowLine}</span>`:""}<br>${exLines}`;
  }).join("<hr style='border:0;border-top:1px solid var(--line)'>");
 }
 
@@ -5677,7 +5826,7 @@ function importDataFromFile(){
       seedCheckInBaselines();
       seedChinUpTestSession();
       persistBodyWeightNormalization();
-      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateCutRate15V367(); migrateThuLatPulldownV368(); migrateDropWristCurlV369(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateCutRate15V367(); migrateThuLatPulldownV368(); migrateDropWristCurlV369(); migrateWeeklyPlanV370(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
       loadBodyForDate();
       renderAll(); loadJournalForDate(); renderTemplateManager();
       alert("Backup loaded into the app.");
@@ -5810,10 +5959,11 @@ function goToTodayWorkout(){
   const wd=document.getElementById("workDate"); if(wd) wd.value=ds;
   const map={1:"Push",2:"Pull",3:"Legs",4:"Upper",5:"Lower"};
   const dow=new Date(ds+"T12:00:00").getDay();
-  const type=map[dow]||"Push";
+  const restDay=!isBeforeWeeklyPlanV370(ds) && !map[dow]; // v3.70: Sat/Sun are rest days
+  const type=map[dow]||(restDay?((typeof workType!=="undefined" && workType && workType.value)||"Push"):"Push");
   if(typeof workType!=="undefined" && workType) workType.value=type;
   document.querySelectorAll(".day").forEach(el=>{
-    el.classList.toggle("active", (el.textContent||"").toUpperCase().includes(type.toUpperCase()) || (el.querySelector("small")||{}).textContent===type);
+    el.classList.toggle("active", !restDay && (el.dataset.day?el.dataset.day===type:((el.textContent||"").toUpperCase().includes(type.toUpperCase()) || (el.querySelector("small")||{}).textContent===type)));
   });
   showTab("train", tabBtn("train"));
   renderWorkout();
@@ -5864,7 +6014,7 @@ function migrate2650DayTemplates(){
   }catch(e){}
 }
 
-function renderAll(){try{migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateThuLatPulldownV368(); migrateDropWristCurlV369();}catch(e){} try{persistBodyWeightNormalization();}catch(e){} try{setTimeout(updateWeight7,0);}catch(e){} try{renderVaultGrid();}catch(e){}
+function renderAll(){try{migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateThuLatPulldownV368(); migrateDropWristCurlV369(); migrateWeeklyPlanV370();}catch(e){} try{persistBodyWeightNormalization();}catch(e){} try{setTimeout(updateWeight7,0);}catch(e){} try{renderVaultGrid();}catch(e){}
   loadCutSettings();
   renderDash();
   try{
@@ -5976,7 +6126,7 @@ lastKnownToday=today();
 seedChinUpTestSession();
 seedCheckInBaselines();
 persistBodyWeightNormalization();
-migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateCutRate15V367(); migrateThuLatPulldownV368(); migrateDropWristCurlV369(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateCutRate15V367(); migrateThuLatPulldownV368(); migrateDropWristCurlV369(); migrateWeeklyPlanV370(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
 loadBodyForDate();
 setTimeout(()=>{pullZeppSteps(true);showZeppInfo();},800);
 renderWorkout();
@@ -6048,7 +6198,7 @@ function applyWorkoutPlan(list,type,ds){
   });
   plan.exercises.forEach((p,j)=>{
     if(used.has(j) || !p || !p.name) return;
-    const def=findExerciseDef(p.name,type);
+    const def=findExerciseDef(p.name,type,ds);
     const base=def?Object.assign({},def):{target:"Added by the workout plan (not an app exercise name)",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:p.sets||3,defaultWeight:""};
     if(!def && p.load) base.loadLabel=p.load;
     out.push(Object.assign(base,{name:p.name,plan:p,planIdx:j,planOnly:true,planUnknown:!def,planLogged:loggedCount(p.name)}));
@@ -6082,10 +6232,11 @@ function renderWorkoutPlanCard(box,ds,type,d){
   const el=document.createElement("div"); el.className="plan-card"; el.id="workoutPlanCard";
   const pt=planDayType(plan);
   if(!planAppliesTo(plan,type)){
-    el.innerHTML='<b>&#x1F4CB; Workout plan for this date is for '+planEsc(pt)+'.</b> <button class="secondary" style="width:auto;padding:3px 10px;font-size:12px" onclick="showPlanDay(\''+planEsc(pt)+'\')">Show '+planEsc(pt)+'</button>';
+    el.innerHTML='<b>&#x1F4CB; Workout plan for this date is for '+planEsc(dayLabel(pt,ds))+'.</b> <button class="secondary" style="width:auto;padding:3px 10px;font-size:12px" onclick="showPlanDay(\''+planEsc(pt)+'\')">Show '+planEsc(dayLabel(pt,ds))+'</button>';
     box.appendChild(el); return;
   }
-  const lbl=(plan.label && (!pt || new RegExp("\\b"+pt+"\\b","i").test(plan.label))) ? plan.label : [plan.label,pt].filter(Boolean).join(" \u2022 ");
+  const ptl=pt?dayLabel(pt,ds):pt;
+  const lbl=(plan.label && (!pt || new RegExp("\\b"+pt+"\\b","i").test(plan.label) || String(plan.label).toLowerCase().includes(String(ptl).toLowerCase()))) ? plan.label : [plan.label,ptl].filter(Boolean).join(" \u2022 ");
   el.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b style="color:var(--cyan)">&#x1F4CB; Trainer plan</b>'+(lbl?' <span class="hint">'+planEsc(lbl)+'</span>':'')+'</div>'
     +'<button class="secondary" style="width:auto;padding:3px 10px;font-size:12px;color:var(--red)" onclick="clearWorkoutPlan(\''+ds+'\')">Clear plan</button></div>'
     +(plan.sessionNote?'<div id="planSessionNote" style="margin-top:6px">'+planEsc(plan.sessionNote)+'</div>':'')
@@ -6093,7 +6244,7 @@ function renderWorkoutPlanCard(box,ds,type,d){
   box.appendChild(el);
 }
 function showPlanDay(type){
-  const el=[...document.querySelectorAll(".day")].find(x=>((x.querySelector("small")||{}).textContent)===type);
+  const el=[...document.querySelectorAll(".day")].find(x=>x.dataset.day===type || ((x.querySelector("small")||{}).textContent)===type);
   if(el) setDay(type,el); else { workType.value=type; renderWorkout(); }
 }
 function adjustPlanSetCount(ex,delta){
@@ -6143,7 +6294,11 @@ function parseWorkoutPlan(text){
   if(o.day!==undefined && o.day!==null && o.day!==""){
     if(typeof o.day!=="string") errors.push('"day" must be text, one of: '+types.join(", ")+'.');
     else {
-      const hits=types.filter(k=>new RegExp("\\b"+k+"\\b","i").test(o.day));
+      // v3.70/v3.71: an exact display label wins first, so "Legs, Abs & Carries" (which contains the word Legs) maps to Lower,
+      // "Abs & Biceps" maps to Legs, and the old Friday label "Leg Maintenance, Abs & Carries" still maps to Lower.
+      const dayTxt=String(o.day).trim().toLowerCase();
+      let hits=types.filter(k=>(DAY_LABELS_V370[k] && DAY_LABELS_V370[k]!==k && dayTxt===DAY_LABELS_V370[k].toLowerCase()) || (k==="Lower" && dayTxt==="leg maintenance, abs & carries"));
+      if(!hits.length) hits=types.filter(k=>new RegExp("\\b"+k+"\\b","i").test(o.day));
       if(hits.length===1) day=hits[0]; else errors.push('"day" must name one workout: '+types.join(", ")+' (got "'+o.day+'").');
     }
   }
