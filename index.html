@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Bob's Tracker"/>
 <meta name="theme-color" content="#070b12"/>
-<title>Bob's Corner v3.64</title>
+<title>Bob's Corner v3.66</title>
 <style>
 :root{
   --bg:#070b12;--panel:#111827;--panel2:#0b1220;--soft:#1f2937;--line:#2f3a4c;
@@ -260,7 +260,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   <div class="header-top">
     <div>
       <h1>Bob's Corner &#x1F9EA;</h1>
-      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.64</div>
+      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.66</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span id="syncStatusBadge" class="sync-indicator synced">&#x2601;&#xFE0F; Synced</span>
@@ -795,9 +795,9 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     </div>
     <p class="tiny" id="cutCarbsHint" style="margin:6px 0 0">Carbs = remainder (244 g).</p>
     <h3 style="margin:16px 0 6px;font-size:15px">Cut pace goal</h3>
-    <p class="tiny" style="margin:0 0 8px">Used only by the Cut tab's "Pace vs goal" card. The goal line starts at the cut start weight and drops by the weekly rate. The goal weight is the projection target.</p>
+    <p class="tiny" style="margin:0 0 8px">Used only by the Cut tab's "Pace vs goal" card. The goal line starts at the latest monthly check-in (or the cut start weight if there is none) and drops by the weekly rate. The goal weight is the projection target.</p>
     <div class="row">
-      <div><label>Pace goal weight (lb)</label><input id="cutGoalWeight" type="number" step="0.1" value="150"></div>
+      <div><label>Pace goal weight (lb)</label><input id="cutGoalWeight" type="number" step="0.1" value="145"></div>
       <div><label>Goal pace (lb/week lost)</label><input id="cutGoalRatePerWeek" type="number" step="0.1" value="1"></div>
     </div>
     <div class="row" style="margin-top:10px">
@@ -863,6 +863,8 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     <div class="card">
     <details>
     <summary style="cursor:pointer"><h2 style="display:inline">Version 3.17 Changelog</h2> <span class="versionchip">Bob's Corner</span></summary>
+    <div class="tiny"><b>Jan 1, 2027 &mdash; v3.66 Cut goal and pace re-anchored to the latest monthly check-in:</b> The pace goal is now 145 lb (was 150). A one-time migration (settings.cutGoal145V366) sets settings.cutGoalWeight to 145 when it is 150 or unset; any other saved goal is kept, and the goal pace stays 1 lb/week. On the Cut tab "Pace vs goal" card, the goal line and ahead/behind pace now start from the latest Monthly Check-In (a body entry with Hume scan data) on or before today, using that check-in's weight and dropping by the goal pace each week; a new monthly check-in re-anchors it automatically. With no such check-in, or if the latest one has no weight, the line stays on the Dec 4 cut start as before. The card keeps the original Dec 4 target as history (150 lb by Mar 20, 2027, fixed) and adds the current check-in's target date with days ahead/behind, next to the projected date from the Sat&ndash;Fri trend. The Weight Graph goal pace line follows the check-in anchor from the check-in date on and keeps the old Dec 4 line before it. Start weight, total lost, days on cut, weekly averages and Sat&ndash;Fri weeks stay anchored to Dec 4 at 165.1 lb. Logged data is never changed.<br></div>
+    <div class="tiny"><b>Dec 31, 2026 &mdash; v3.65 Thursday Upper Cable Face Pull (V-Bar):</b> Starting Thu Jan 7, 2027, Thursday Upper replaces Chest-Supported DB Row (Elbows Flared) with the new cable exercise Cable Face Pull (V-Bar) (44 lb machine stack, 3&times;12&ndash;15, 3s lowering / 1s up / 1s squeeze, 2:00 rest). Order: Flat DB Bench Press, Seated DB Shoulder Press &bull; Bench Position 5, Cable Face Pull (V-Bar), DB Kickback, Slow DB Wrist Curl. It moves up the cable ladder (44 &rarr; 56) after two clean 3&times;15 sessions with an elbow rating of 2 or lower. Thursday dates before Jan 7, 2027 still show the old row, so the Dec 31 workout is unchanged. A one-time migration (settings.thuFacePullV365) swaps the old row for the face pull in a saved Thursday Upper template; Chest-Supported DB Row (Elbows Flared) stays in the catalog with its history, and past logged workouts are never changed.<br></div>
     <div class="tiny"><b>Dec 30, 2026 &mdash; v3.64 More panels fix + sync-blocked dialog:</b> The Phase panel in More was never closed, so Sync &amp; backup, Theme, Progression, AI paste, History and Danger were nested inside it and showed blank. Phase is now closed properly and every More panel opens with its content. When the upload guard blocks a sync because Drive has entries this device doesn't, an in-app dialog replaces the plain alert: it says nothing was uploaded and that restoring replaces this device's data, including anything just entered, with <b>Restore from Google Drive</b> (runs the existing restore) and <b>Not now</b>. Nothing is restored automatically, repeated blocks show only one dialog, and the upload guard itself is unchanged.<br></div>
     <div class="tiny"><b>Dec 26, 2026 &mdash; v3.63 Wednesday Abs &amp; Biceps + Friday Leg Maintenance, Abs &amp; Carries:</b> Wednesday (day key Legs) is now DB-on-Chest Floor Crunch (25 lb single DB, 3&times;15, 2s down / 1s up / 2s hold, 1:30 rest), Floor Reverse Crunch (bodyweight, 3&times;12&ndash;15, 3s down / 1s up, 1:30 rest, lying on floor with arms relaxed at sides), Dead Bug (bodyweight, optional 10 lb DB, 3&times;8&ndash;10 per side, 3s reach, 1:00 rest) and DB Bicep Curl (5 lb per DB, 3&times;10, 3s down / 1s up, 1:30 rest). Friday (day key Lower) is now Heel-Elevated DB Squat (DBs at Sides) (50 lb per DB, 3&times;10, 3s down / 1s up, 3:00 rest), B-Stance DB RDL (35 lb per DB, 3&times;10&ndash;12 per leg, 3s down / 1s up, 45 s side rest with the Leg 1 / Leg 2 buttons, 2:00 rest), DB-on-Chest Floor Crunch (25 lb single DB, 3&times;15, 2s hold, 1:30 rest) and DB Farmer's Carry (35 lb per DB, 3&times;45 s, 1:30 rest, building toward 60 s, no straps, stop if elbow &gt; 2). Day keys Legs and Lower are unchanged. A one-time migration (settings.wedFriCutTemplatesV363) replaces a saved Wednesday or Friday template that still matches an earlier official default; custom templates, past logged workouts and workout plans are never changed.<br></div>
     <div class="tiny"><b>Dec 26, 2026 &mdash; v3.62 Friday Lower refresh + between-legs rest:</b> Friday Lower is now B-Stance DB RDL (35 lb per DB, 3&times;10&ndash;12 per leg, 3s lowering, 2:00 rest), DB Hip Thrust with two DBs (35 lb per DB, 3&times;12, 3s lowering, 2s squeeze at the top, 2:00 rest, back on bench), Bulgarian Split Squat (20 lb per DB, 3&times;10 per leg, 3s lowering, 1s pause at the bottom, 2:00 rest, back foot on bench), Standing DB Calf Raise and DB Farmer's Carry (unchanged). B-Stance DB RDL and Bulgarian Split Squat get Leg 1 / Leg 2 buttons on each set: Leg 1 starts a 45 s side rest between legs, Leg 2 finishes the set and starts the 2:00 round rest, using the same background-safe rest timer. The sticky rest bar says "Side rest" or "Round rest" with the exercise name. Workout plan JSONs can set an optional <b>sideRest</b> (seconds) per exercise. A one-time migration (settings.friLowerRefreshV362) updates a saved Friday Lower template that still has the old lifts; past logged workouts and workout plans are never changed.<br></div>
@@ -1082,7 +1084,7 @@ function restoreFromGoogleDrive() {
       seedCheckInBaselines();
       seedChinUpTestSession();
       persistBodyWeightNormalization();
-      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
       loadBodyForDate();
       renderAll();
       loadJournalForDate();
@@ -1862,6 +1864,8 @@ const VAULT_FOODS_SEED = [
 // WORKOUTS: ALL-BOTH-SIDES DAYS (Mind Pump, Dec 8, 2026). v3.48: EVERY dumbbell weight is the weight of ONE dumbbell (per DB).
 // Removed/replaced lifts stay in EXTRA_EXERCISES (swap list) and keep their history.
 const EXTRA_EXERCISES=[
+ /* v3.65: kept in the catalog (history, swaps, last time, stats) after leaving Thursday Upper. */
+ {name:"Chest-Supported DB Row (Elbows Flared)",target:"3 sets \u2022 12 reps \u2022 1s up / 3s down \u2022 both arms at once, elbows flared, pull to upper back, 1s squeeze",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"30",loadLabel:"per DB"},
  {name:"Neutral-Grip V-Handle Pulldown",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 straps, V-handle, 3s lowering",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"100"},
  {name:"DB Chest Fly \u2022 Bench Position 2",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 soft elbows, deep stretch, bench position 2, weight per DB",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"25"},
  {name:"DB Overhead Triceps Extension (Two-Hand)",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 one DB held in both hands, deep long-head stretch",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"30",loadLabel:"single DB"},
@@ -1894,7 +1898,7 @@ const workouts={
 "Upper":[
  {name:"Flat DB Bench Press",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 dense mid/lower chest \u2022 50s earned (up from 45s)",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"50",loadLabel:"per DB"},
  {name:"Seated DB Shoulder Press \u2022 Bench Position 5",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 75-80\u00B0 scapular plane",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"45",loadLabel:"per DB"},
- {name:"Chest-Supported DB Row (Elbows Flared)",target:"3 sets \u2022 12 reps \u2022 1s up / 3s down \u2022 both arms at once, elbows flared, pull to upper back, 1s squeeze",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"30",loadLabel:"per DB"},
+ {name:"Cable Face Pull (V-Bar)",target:"3 sets \u2022 12-15 reps \u2022 3s lowering / 1s up / 1s squeeze \u2022 pulley at eye level, V-bar, elbows high and out, pull toward nose/forehead, 1s squeeze, 3s return.",rest:120,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"44",loadLabel:"machine"},
  {name:"DB Kickback",target:"3 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 chest-supported, both arms at once, upper arms pinned, squeeze at lockout",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"17.5",loadLabel:"per DB"},
  {name:"Slow DB Wrist Curl",target:"2 sets \u2022 15 reps \u2022 1s up / 4s down \u2022 both arms at once, forearms on bench, elbow-friendly",rest:45,defaultTempo:4,defaultUp:1,defaultHold:1,sets:2,defaultWeight:"12.5",loadLabel:"per DB"}
 ],
@@ -2366,6 +2370,49 @@ function migrateWedFriCutTemplatesV363(){
   localStorage.setItem(STORE_KEY, JSON.stringify(d));
   return changed;
 }
+/* v3.65: starting Thu Jan 7, 2027, Thursday Upper replaces Chest-Supported DB Row (Elbows Flared) with Cable Face Pull (V-Bar), same slot.
+   One-time: in a stored Thursday Upper template, each Chest-Supported DB Row (Elbows Flared) entry is swapped in place for the face pull
+   (a plain-name entry becomes the plain name). A template without the old row is left alone; nothing is reordered.
+   Never touches d.workouts (logged sessions), settings.workoutPlans, settings.exerciseSets or any other day.
+   Display: Thursday Upper dates before 2027-01-07 still show the old row (see exercisesFor), so the Dec 31, 2026 workout is unchanged. */
+const THU_FACE_PULL_START_V365="2027-01-07";
+const UPPER_ROW_FLARED_V364={name:"Chest-Supported DB Row (Elbows Flared)",target:"3 sets \u2022 12 reps \u2022 1s up / 3s down \u2022 both arms at once, elbows flared, pull to upper back, 1s squeeze",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"30",loadLabel:"per DB"};
+function migrateThuFacePullV365(){
+  if(!localStorage.getItem(STORE_KEY)) return false;
+  const d=data();
+  d.settings=d.settings||{};
+  if(d.settings.thuFacePullV365) return false;
+  const OLD="Chest-Supported DB Row (Elbows Flared)";
+  const base=n=>baseExerciseName(typeof n==="string"?n:((n&&n.name)||""));
+  const FP=(workouts.Upper||[]).find(e=>e.name==="Cable Face Pull (V-Bar)");
+  let changed=false;
+  if(FP) storedProgramMaps(d).forEach(map=>{
+    if(!Array.isArray(map.Upper) || !map.Upper.length) return;
+    map.Upper=map.Upper.map(item=>{
+      if(base(item)!==OLD) return item;
+      changed=true;
+      return (typeof item==="string")?FP.name:Object.assign({},FP);
+    });
+  });
+  d.settings.thuFacePullV365=true;
+  localStorage.setItem(STORE_KEY, JSON.stringify(d));
+  return changed;
+}
+/* v3.66: pace goal is now 145 lb (was the 150 lb default). One-time: settings.cutGoalWeight becomes 145 when it is 150
+   or missing/unset (which resolved to the 150 default). Any other saved goal is kept. settings.cutGoalRatePerWeek is never touched.
+   Only settings change; body, workouts, nutrition and food logs are never touched. */
+function migrateCutGoal145V366(){
+  if(!localStorage.getItem(STORE_KEY)) return false;
+  const d=data();
+  d.settings=d.settings||{};
+  if(d.settings.cutGoal145V366) return false;
+  const g=numeric(d.settings.cutGoalWeight);
+  let changed=false;
+  if(g===null || g===150){ d.settings.cutGoalWeight=145; changed=true; }
+  d.settings.cutGoal145V366=true;
+  localStorage.setItem(STORE_KEY, JSON.stringify(d));
+  return changed;
+}
 function hydrateProgramDay(list){
   return (list||[]).map(item=>{
     if(typeof item==="string"){
@@ -2404,7 +2451,10 @@ function exercisesFor(type,dateStr){
     const tgt=(alt.target||e.target)+" \u2022 swapped in for "+e.name;
     return Object.assign({},e,alt,{name:sw[k],target:tgt,swappedFrom:e.name});
   });
-  return applyWorkoutPlan(mondayChinUpInjected(ds)?[CHINUP_TEST,...list]:list, type, ds);
+  // v3.65: Thursday Upper dates before Jan 7, 2027 keep showing Chest-Supported DB Row (Elbows Flared) in the face pull's slot,
+  // so the Dec 31, 2026 workout (logged or in progress under the old row name) displays and attaches its sets exactly as before.
+  const shown=(type==="Upper" && ds<THU_FACE_PULL_START_V365)?list.map(e=>(e && baseExerciseName(e.name)==="Cable Face Pull (V-Bar)" && !e.swappedFrom)?Object.assign({},UPPER_ROW_FLARED_V364):e):list;
+  return applyWorkoutPlan(mondayChinUpInjected(ds)?[CHINUP_TEST,...shown]:shown, type, ds);
 }
 /* Editable progression rules (stored in settings, synced with backup) */
 function progressionRules(){
@@ -2616,6 +2666,13 @@ function shouldUsePrescribedLoad(ex, type, curDate){
   const sessions=priorExerciseSessions(ex.name, day, type);
   return !sessions.some(s=>s.date>=PRESCRIPTION_EFFECTIVE_DATE);
 }
+function facePullElbowOk(sess){
+  if(!sess) return false;
+  const w=(data().workouts||[]).find(x=>x && x.date===sess.date && x.type===sess.type);
+  const e=w && Array.isArray(w.ex) ? w.ex.find(x=>baseExerciseName(x.name)==="Cable Face Pull (V-Bar)") : null;
+  const v=e ? readElbowVal(e.elbow) : null;
+  return v!==null && v<=2;
+}
 function targetText(exName,prevSets,curDate,exDef,type){
   const r=progressionRules(), base=baseExerciseName(exName);
   exDef = exDef || findExerciseDef(exName, type);
@@ -2658,11 +2715,14 @@ function targetText(exName,prevSets,curDate,exDef,type){
   const reps=s0.sets.map(s=>numeric(s.reps??s.r)).filter(x=>x!==null);
   const w=weights[0];
   const allSameW = weights.every(x=>x===w) && w!==null;
-  const s0Clean = sessionIsClean(s0, w, effectiveSets, ceil);
+  // v3.65: Cable Face Pull (V-Bar) counts a session as clean only if its exercise elbow rating is recorded and 2 or lower.
+  const facePull = base==="Cable Face Pull (V-Bar)";
+  const cleanSess = sess => sessionIsClean(sess, w, effectiveSets, ceil) && (!facePull || facePullElbowOk(sess));
+  const s0Clean = cleanSess(s0);
 
   if(s0Clean){
     const s1 = sessions[1];
-    const s1Clean = sessionIsClean(s1, w, effectiveSets, ceil);
+    const s1Clean = cleanSess(s1);
     if(s1Clean){
       const step = nextWeightForExercise(base, w, exDef);
       if(step.capped || (step.nextW===null && (step.isSingle || step.isTwoDb))){
@@ -4952,24 +5012,39 @@ function cutData(d,todayStr){
 /* ===== v3.49 Pace vs goal (Cut tab) =====
    Goal line: startWeight (Cut tab start weight, from data) at the anchor (settings.cutTargetsFrom), dropping settings.cutGoalRatePerWeek lb/week (default 1).
    Settings live inside the existing settings object; defaults are applied on read and never written unless edited. */
-const CUT_PACE_GOAL_WEIGHT_DEFAULT=150, CUT_PACE_RATE_DEFAULT=1, CUT_PACE_ON_PACE_BAND=0.2, CUT_PACE_MIN_WEIGHINS=7, CUT_PACE_MIN_SF_POINTS=2; // v3.57: pace uses CUT_PACE_MIN_SF_POINTS Sat-Fri points
+const CUT_PACE_GOAL_WEIGHT_DEFAULT=145, CUT_PACE_RATE_DEFAULT=1, CUT_PACE_ON_PACE_BAND=0.2, CUT_PACE_MIN_WEIGHINS=7, CUT_PACE_MIN_SF_POINTS=2; // v3.57: pace uses CUT_PACE_MIN_SF_POINTS Sat-Fri points
 function cutPaceGoalWeight(s){ const n=numeric(s&&s.cutGoalWeight); return (n!==null&&n>0)?n:CUT_PACE_GOAL_WEIGHT_DEFAULT; }
 function cutPaceGoalRate(s){ const n=numeric(s&&s.cutGoalRatePerWeek); return (n!==null&&n>0)?n:CUT_PACE_RATE_DEFAULT; }
 function cutFmtDayYear(ds){ if(!ds) return "\u2014"; const y=String(ds).split("-")[0]; return cutFmtDay(ds)+", "+y; }
+/* v3.66: monthly check-ins are Body entries that carry Hume scan data (Hume BF%, fat/lean mass, other Hume metrics or segmental values).
+   Returns the latest such entry dated on or before asOf, or null. Read-only. */
+const CUT_CHECKIN_FIELDS_V366=["humeBf","humeFatMass","humeLeanMass","humeSmm","humeVisceral","humeWater","humeRhr","humeBmr","humeHealthScore","humeSubqFat","humeAgRatio","humeMetAge","humeCellMass","humeSkeletalMass","segArmRLean","segArmLLean","segTrunkLean","segLegRLean","segLegLLean","segArmRFat","segArmLFat","segTrunkFat","segLegRFat","segLegLFat"];
+const CUT_ORIGINAL_GOAL_V366=150; // v3.66: the original Dec 4 target stays 150 lb (history), independent of the current goal
+function cutLatestMonthlyCheckIn(d,asOf){
+  const rows=cutBodyByDate(d).filter(b=>b.date && (!asOf || b.date<=asOf) && CUT_CHECKIN_FIELDS_V366.some(k=>numeric(b[k])!==null));
+  return rows.length?rows.at(-1):null;
+}
 function cutPaceData(d,c){
   d=d||data(); c=c||cutData(d);
   const s=d.settings||{}, anchor=c.anchor;
   const rate=cutPaceGoalRate(s), goalWeight=cutPaceGoalWeight(s);
   const startW=(c.start&&Number.isFinite(c.start.weight))?c.start.weight:null;
-  const goalAt=ds=>(startW===null)?null:startW-dateDiffDays(ds,anchor)*rate/7;
-  const out={anchor,rate,goalWeight,startW,goalAt,status:null,diff:null,proj:null};
+  const legacyGoalAt=ds=>(startW===null)?null:startW-dateDiffDays(ds,anchor)*rate/7;
+  // v3.66: goal line anchor = latest monthly check-in on or before the viewed day (today), if it has a weight; else the Dec 4 cut start (v3.65 behavior)
+  const ci=cutLatestMonthlyCheckIn(d,c.todayStr);
+  let ciW=null;
+  if(ci){ const raw=(typeof normalizeBodyWeightValue==="function")?normalizeBodyWeightValue(ci.weight):ci.weight; ciW=numeric(raw); }
+  const useCi=!!(ci && ciW!==null && ciW>0);
+  const goalAnchor=useCi?ci.date:anchor, goalStartW=useCi?ciW:startW;
+  const goalAt=ds=>(goalStartW===null)?null:goalStartW-dateDiffDays(ds,goalAnchor)*rate/7;
+  const out={anchor,rate,goalWeight,startW,goalAt,legacyGoalAt,goalAnchor,goalStartW,checkIn:useCi?{date:ci.date,weight:ciW}:null,status:null,diff:null,proj:null};
   // v3.57 pace status: latest Sat-Fri series point vs goal line on that point's plotted date.
   // c.satFri = cut start point, then one point per Sat-Fri week (plotted on its Friday), then the current week's week-to-date point
   // (plotted on its latest weigh-in day) when the current week has weigh-ins. So the last point is the current Sat-Fri week-to-date
   // average when this week has weigh-ins, otherwise the latest Sat-Fri week with weigh-ins (same as the graph's latest orange point).
   const sf=(c.satFri||[]).filter(q=>q && Number.isFinite(q.mean) && q.date>=anchor);
   const pt=sf.length?sf.at(-1):null;
-  if(pt && startW!==null){
+  if(pt && goalStartW!==null){
     const g=goalAt(pt.date), diff=Math.round((pt.mean-g)*100)/100;
     out.status={date:pt.date,avg:pt.mean,goal:g,diff,kind0:pt.kind,start:pt.start,end:pt.end,count:pt.count,
       current:pt.kind!=="start" && !!(c.currentWeek && pt.start===c.currentWeek.start)};
@@ -4993,23 +5068,29 @@ function cutPaceData(d,c){
     else{ pr.date=addDaysKey(last.date, Math.round((last.y-goalWeight)/(-slope))); }
   }
   out.proj=pr;
-  // v3.57 original target date for the goal weight: start weight on the anchor, dropping rate lb/week
-  out.origTarget=null; out.vsTarget=null;
-  if(startW!==null && rate>0){
-    const od=Math.max(0,Math.round(((startW-goalWeight)/rate)*7));
-    out.origTarget={date:addDaysKey(anchor,od),days:od};
-    if(pr.date){ out.vsTarget=dateDiffDays(out.origTarget.date,pr.date); } // + = projected earlier than original target (ahead)
-    else if(pr.reason==="reached" && pr.latest){ out.vsTarget=dateDiffDays(out.origTarget.date,pr.latest.date); }
+  // v3.66 original target (history): Dec 4 start weight, 1 lb/week, aimed at 150 lb. Fixed; does not follow the current goal or rate.
+  out.origTarget=null;
+  if(startW!==null){
+    const od=Math.max(0,Math.round(((startW-CUT_ORIGINAL_GOAL_V366)/CUT_PACE_RATE_DEFAULT)*7));
+    out.origTarget={date:addDaysKey(anchor,od),days:od,goal:CUT_ORIGINAL_GOAL_V366};
+  }
+  // v3.66 check-in target: goal-line anchor weight on the goal-line anchor date, dropping rate lb/week to the current goal
+  out.ciTarget=null; out.vsTarget=null;
+  if(goalStartW!==null && rate>0){
+    const cd=Math.max(0,Math.round(((goalStartW-goalWeight)/rate)*7));
+    out.ciTarget={date:addDaysKey(goalAnchor,cd),days:cd,anchor:goalAnchor,weight:goalStartW,fromCheckIn:useCi};
+    if(pr.date){ out.vsTarget=dateDiffDays(out.ciTarget.date,pr.date); } // + = projected earlier than the check-in target (ahead)
+    else if(pr.reason==="reached" && pr.latest){ out.vsTarget=dateDiffDays(out.ciTarget.date,pr.latest.date); }
   }
   return out;
 }
 function renderCutPace(d,c){
   const host=document.getElementById("cutPace"); if(!host) return;
-  const p=cutPaceData(d,c), A=cutFmtDay(p.anchor);
+  const p=cutPaceData(d,c), A=cutFmtDay(p.anchor), GA=cutFmtDay(p.goalAnchor);
   const rateTxt=(Math.round(p.rate*100)/100)+" lb/week";
   let html='';
   if(!p.status){
-    html+='<div style="font-size:20px;font-weight:700">\u2014</div><div class="tiny">'+(p.startW===null?("No start weight: no weigh-in on or before "+A):"No Sat\u2013Fri average yet")+'</div>';
+    html+='<div style="font-size:20px;font-weight:700">\u2014</div><div class="tiny">'+(p.goalStartW===null?("No start weight: no weigh-in on or before "+A):"No Sat\u2013Fri average yet")+'</div>';
   } else {
     const st=p.status, shown=Math.abs(st.diff).toFixed(1);
     let txt, col;
@@ -5024,27 +5105,30 @@ function renderCutPace(d,c){
     else lead='As of '+cutFmtDay(st.date)+': Sat\u2013Fri avg ('+cutFmtRange(st.start,st.end)+', '+wi(st.count)+') '+st.avg.toFixed(1)+' lb';
     html+='<div class="tiny" id="cutPaceDetail">'+lead+' vs goal '+st.goal.toFixed(2)+' lb. On pace = within &plusmn;0.2 lb.</div>';
   }
-  html+='<div class="tiny" style="margin-top:4px">Goal line: '+(p.startW!==null?p.startW.toFixed(1)+' lb':'start weight')+' on '+A+', \u2212'+rateTxt+'.</div>';
+  html+='<div class="tiny" id="cutPaceGoalLine" style="margin-top:4px">Goal line: '+(p.goalStartW!==null?p.goalStartW.toFixed(1)+' lb':'start weight')+' on '+GA+(p.checkIn?' monthly check-in':'')+', \u2212'+rateTxt+'.</div>';
   const pr=p.proj, gw=Math.round(p.goalWeight*10)/10;
   let pv, ph;
   if(pr.reason==="few"){ pv="\u2014"; ph="Needs "+CUT_PACE_MIN_SF_POINTS+" Sat\u2013Fri points since "+A+" ("+pr.count+" so far, counting the cut start point)."; }
   else if(pr.reason==="notLosing"){ pv="\u2014"; ph="Sat\u2013Fri average is flat or rising ("+(pr.ratePerWeek>0?"+":"")+(pr.ratePerWeek).toFixed(2)+" lb/week), so no projection."; }
   else if(pr.reason==="reached"){ pv="Reached"; ph="Latest Sat\u2013Fri average "+pr.latest.y.toFixed(1)+" lb is at or below "+gw+" lb."; }
   else { pv=cutFmtDayYear(pr.date); ph="From the Sat\u2013Fri average trend since "+A+": "+pr.ratePerWeek.toFixed(2)+" lb/week ("+pr.count+" Sat\u2013Fri points)."; }
-  html+='<div class="progressStats" style="margin-top:10px">'+cutStat("Projected "+gw+" lb",'<span id="cutPaceProj">'+pv+'</span>',ph)
-      + cutStat("Original target "+gw+" lb",'<span id="cutPaceOrigTarget">'+(p.origTarget?cutFmtDayYear(p.origTarget.date):"\u2014")+'</span>',
-          p.origTarget?((p.startW).toFixed(1)+" lb on "+A+" \u2212 "+rateTxt+", "+p.origTarget.days+" days"):("No start weight: no weigh-in on or before "+A))
-      + cutStat("Vs original target",(function(){
-          if(!p.origTarget) return "\u2014";
+  const tgtName=p.checkIn?("Check-in target ("+GA+")"):("Goal target ("+GA+")");
+  html+='<div class="progressStats" style="margin-top:10px">'+cutStat("Projected "+gw+" lb date",'<span id="cutPaceProj">'+pv+'</span>',ph)
+      + cutStat("Original target (Dec 4): "+CUT_ORIGINAL_GOAL_V366+" lb",'<span id="cutPaceOrigTarget">'+(p.origTarget?("by "+cutFmtDayYear(p.origTarget.date)):"\u2014")+'</span>',
+          p.origTarget?((p.startW).toFixed(1)+" lb on "+A+" \u2212 1 lb/week, "+p.origTarget.days+" days. History; fixed at "+CUT_ORIGINAL_GOAL_V366+" lb."):("No start weight: no weigh-in on or before "+A))
+      + cutStat(tgtName+": "+gw+" lb",'<span id="cutPaceCiTarget">'+(p.ciTarget?("by "+cutFmtDayYear(p.ciTarget.date)):"\u2014")+'</span>',
+          p.ciTarget?((p.ciTarget.weight).toFixed(1)+" lb on "+GA+(p.checkIn?" monthly check-in":"")+" \u2212 "+rateTxt+", "+p.ciTarget.days+" days"):("No start weight: no weigh-in on or before "+A))
+      + cutStat("Vs "+(p.checkIn?"check-in":"goal")+" target",(function(){
+          if(!p.ciTarget) return "\u2014";
           if(pr.reason==="reached"){ const v=p.vsTarget; return '<span id="cutPaceVsTarget" data-days="'+(v===null?"":v)+'">Reached'+(v!==null&&v>0?(" ("+v+" day"+(v===1?"":"s")+" early)"):"")+'</span>'; }
           if(!pr.date||p.vsTarget===null) return '<span id="cutPaceVsTarget">\u2014</span>';
           const v=p.vsTarget;
           return '<span id="cutPaceVsTarget" data-days="'+v+'">'+(v===0?"On target":(Math.abs(v)+" day"+(Math.abs(v)===1?"":"s")+(v>0?" ahead":" behind")))+'</span>';
         })(), (function(){
-          if(!p.origTarget) return "";
-          if(pr.reason==="reached") return "Latest Sat\u2013Fri average is already at or below "+gw+" lb (vs original target "+cutFmtDayYear(p.origTarget.date)+")";
+          if(!p.ciTarget) return "";
+          if(pr.reason==="reached") return "Latest Sat\u2013Fri average is already at or below "+gw+" lb (vs "+tgtName.replace(/^(Check-in|Goal) target/,m=>m.toLowerCase())+" "+cutFmtDayYear(p.ciTarget.date)+")";
           if(!pr.date) return "No projected "+gw+" lb date yet, so no comparison";
-          return "Projected "+cutFmtDayYear(pr.date)+" vs original target "+cutFmtDayYear(p.origTarget.date);
+          return "Projected "+cutFmtDayYear(pr.date)+" vs "+tgtName.replace(/^(Check-in|Goal) target/,m=>m.toLowerCase())+" "+cutFmtDayYear(p.ciTarget.date);
         })())
       + cutStat("Current rate",pr.ratePerWeek===null?"\u2014":((pr.ratePerWeek>0?"+":pr.ratePerWeek<0?"\u2212":"")+Math.abs(pr.ratePerWeek).toFixed(2)+" lb/week"),pr.ratePerWeek===null?("Slope of the Sat\u2013Fri averages needs "+CUT_PACE_MIN_SF_POINTS+" Sat\u2013Fri points since "+A):("Least-squares slope of the Sat\u2013Fri averages since "+A+" (\u2212 = losing)"))
       + '</div>';
@@ -5127,7 +5211,8 @@ function drawCutChart(c){
   const vals=[...g.map(x=>numeric(x.weight)),...wp.map(p=>p.mean)].filter(Number.isFinite); // v3.56: rolling line no longer drawn
   const pace=(typeof cutPaceData==="function")?cutPaceData(data(),c):null;
   const goalEndDate=addDaysKey(c.anchor,Math.max(dateDiffDays(g.at(-1).date,c.anchor),6));
-  if(pace&&pace.startW!==null){ vals.push(pace.goalAt(c.anchor)); vals.push(pace.goalAt(goalEndDate)); }
+  if(pace&&pace.goalStartW!==null){ vals.push(pace.goalAt(pace.goalAnchor)); vals.push(pace.goalAt(goalEndDate>pace.goalAnchor?goalEndDate:pace.goalAnchor)); }
+  if(pace&&pace.checkIn&&pace.startW!==null){ vals.push(pace.legacyGoalAt(c.anchor)); vals.push(pace.legacyGoalAt(pace.goalAnchor)); }
   const {lo,hi}=progressBounds(vals);
   const L=82,R=W-40,T=34,B=H-62;
   const t0=dateDiffDays(c.anchor,"2000-01-01"), t1=Math.max(dateDiffDays(g.at(-1).date,"2000-01-01"),t0+6,...wp.map(p=>dateDiffDays(p.date,"2000-01-01")));
@@ -5153,11 +5238,18 @@ function drawCutChart(c){
   ctx.font="bold 22px system-ui"; ctx.fillStyle=ink;
   wp.forEach(p=>{ const x=X(p.date), y=Y(p.mean), lbl=p.mean.toFixed(1), tw=ctx.measureText(lbl).width; ctx.fillText(lbl,Math.min(R-tw,Math.max(L,x-tw/2)),y-16); });
   // v3.49 goal pace line: dashed purple, drawn on top; continuous by calendar date (no weigh-ins needed)
-  if(pace&&pace.startW!==null){
+  if(pace&&pace.goalStartW!==null){
     ctx.save(); ctx.setLineDash([16,11]); ctx.strokeStyle="#a855f7"; ctx.lineWidth=5; ctx.lineCap="butt";
-    ctx.beginPath(); ctx.moveTo(X(c.anchor),Y(pace.goalAt(c.anchor))); ctx.lineTo(X(goalEndDate),Y(pace.goalAt(goalEndDate))); ctx.stroke();
+    // v3.66: with a monthly check-in anchor, dates before the check-in keep the old Dec 4 goal line; the check-in line starts on the check-in date.
+    if(pace.checkIn && pace.startW!==null && pace.goalAnchor>c.anchor){
+      ctx.beginPath(); ctx.moveTo(X(c.anchor),Y(pace.legacyGoalAt(c.anchor))); ctx.lineTo(X(pace.goalAnchor),Y(pace.legacyGoalAt(pace.goalAnchor))); ctx.stroke();
+    }
+    const gFrom=(pace.checkIn && pace.goalAnchor>c.anchor)?pace.goalAnchor:c.anchor;
+    const gTo=goalEndDate>gFrom?goalEndDate:gFrom;
+    ctx.beginPath(); ctx.moveTo(X(gFrom),Y(pace.goalAt(gFrom))); ctx.lineTo(X(gTo),Y(pace.goalAt(gTo))); ctx.stroke();
     ctx.restore();
-    cv._goal={start:[c.anchor,pace.goalAt(c.anchor)],end:[goalEndDate,pace.goalAt(goalEndDate)]};
+    cv._goal={start:[gFrom,pace.goalAt(gFrom)],end:[gTo,pace.goalAt(gTo)]};
+    if(pace.checkIn && pace.startW!==null && pace.goalAnchor>c.anchor) cv._goalLegacy={start:[c.anchor,pace.legacyGoalAt(c.anchor)],end:[pace.goalAnchor,pace.legacyGoalAt(pace.goalAnchor)]};
   }
   cv._wtd=wp;
   cv._points=g.map(p=>({x:X(p.date),date:p.date,weight:numeric(p.weight),avg:p.rolling}));
@@ -5479,7 +5571,7 @@ function importDataFromFile(){
       seedCheckInBaselines();
       seedChinUpTestSession();
       persistBodyWeightNormalization();
-      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
       loadBodyForDate();
       renderAll(); loadJournalForDate(); renderTemplateManager();
       alert("Backup loaded into the app.");
@@ -5666,7 +5758,7 @@ function migrate2650DayTemplates(){
   }catch(e){}
 }
 
-function renderAll(){try{migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363();}catch(e){} try{persistBodyWeightNormalization();}catch(e){} try{setTimeout(updateWeight7,0);}catch(e){} try{renderVaultGrid();}catch(e){}
+function renderAll(){try{migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365();}catch(e){} try{persistBodyWeightNormalization();}catch(e){} try{setTimeout(updateWeight7,0);}catch(e){} try{renderVaultGrid();}catch(e){}
   loadCutSettings();
   renderDash();
   try{
@@ -5778,7 +5870,7 @@ lastKnownToday=today();
 seedChinUpTestSession();
 seedCheckInBaselines();
 persistBodyWeightNormalization();
-migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
 loadBodyForDate();
 setTimeout(()=>{pullZeppSteps(true);showZeppInfo();},800);
 renderWorkout();
