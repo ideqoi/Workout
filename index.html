@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Bob's Tracker"/>
 <meta name="theme-color" content="#070b12"/>
-<title>Bob's Corner v3.66</title>
+<title>Bob's Corner v3.67</title>
 <style>
 :root{
   --bg:#070b12;--panel:#111827;--panel2:#0b1220;--soft:#1f2937;--line:#2f3a4c;
@@ -260,7 +260,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   <div class="header-top">
     <div>
       <h1>Bob's Corner &#x1F9EA;</h1>
-      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.66</div>
+      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.67</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span id="syncStatusBadge" class="sync-indicator synced">&#x2601;&#xFE0F; Synced</span>
@@ -798,7 +798,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     <p class="tiny" style="margin:0 0 8px">Used only by the Cut tab's "Pace vs goal" card. The goal line starts at the latest monthly check-in (or the cut start weight if there is none) and drops by the weekly rate. The goal weight is the projection target.</p>
     <div class="row">
       <div><label>Pace goal weight (lb)</label><input id="cutGoalWeight" type="number" step="0.1" value="145"></div>
-      <div><label>Goal pace (lb/week lost)</label><input id="cutGoalRatePerWeek" type="number" step="0.1" value="1"></div>
+      <div><label>Goal pace (lb/week lost)</label><input id="cutGoalRatePerWeek" type="number" step="0.1" value="1.5"></div>
     </div>
     <div class="row" style="margin-top:10px">
       <label class="tiny" style="display:flex;gap:8px;align-items:center">
@@ -863,6 +863,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     <div class="card">
     <details>
     <summary style="cursor:pointer"><h2 style="display:inline">Version 3.17 Changelog</h2> <span class="versionchip">Bob's Corner</span></summary>
+    <div class="tiny"><b>Jan 1, 2027 &mdash; v3.67 Cut goal pace raised to 1.5 lb/week:</b> The minimum goal pace is now 1.5 lb/week (was 1). A new one-time migration (settings.cutRate15V367) sets settings.cutGoalRatePerWeek to 1.5 when it is 1 or unset; any other saved rate is kept, and a later deliberate change stays. The default rate is 1.5. The check-in goal line now drops 1.5 lb/week from the latest monthly check-in (160.5 lb on Jan 1, 2027), so 145 lb lands on Mar 14, 2027. The original Dec 4 history (165.1 lb at 1 lb/week, aimed at 150 lb by Mar 20, 2027), including the graph's goal line before the check-in, stays at 1 lb/week. Goal weight, logged data, stall and carb-step rules are unchanged.<br></div>
     <div class="tiny"><b>Jan 1, 2027 &mdash; v3.66 Cut goal and pace re-anchored to the latest monthly check-in:</b> The pace goal is now 145 lb (was 150). A one-time migration (settings.cutGoal145V366) sets settings.cutGoalWeight to 145 when it is 150 or unset; any other saved goal is kept, and the goal pace stays 1 lb/week. On the Cut tab "Pace vs goal" card, the goal line and ahead/behind pace now start from the latest Monthly Check-In (a body entry with Hume scan data) on or before today, using that check-in's weight and dropping by the goal pace each week; a new monthly check-in re-anchors it automatically. With no such check-in, or if the latest one has no weight, the line stays on the Dec 4 cut start as before. The card keeps the original Dec 4 target as history (150 lb by Mar 20, 2027, fixed) and adds the current check-in's target date with days ahead/behind, next to the projected date from the Sat&ndash;Fri trend. The Weight Graph goal pace line follows the check-in anchor from the check-in date on and keeps the old Dec 4 line before it. Start weight, total lost, days on cut, weekly averages and Sat&ndash;Fri weeks stay anchored to Dec 4 at 165.1 lb. Logged data is never changed.<br></div>
     <div class="tiny"><b>Dec 31, 2026 &mdash; v3.65 Thursday Upper Cable Face Pull (V-Bar):</b> Starting Thu Jan 7, 2027, Thursday Upper replaces Chest-Supported DB Row (Elbows Flared) with the new cable exercise Cable Face Pull (V-Bar) (44 lb machine stack, 3&times;12&ndash;15, 3s lowering / 1s up / 1s squeeze, 2:00 rest). Order: Flat DB Bench Press, Seated DB Shoulder Press &bull; Bench Position 5, Cable Face Pull (V-Bar), DB Kickback, Slow DB Wrist Curl. It moves up the cable ladder (44 &rarr; 56) after two clean 3&times;15 sessions with an elbow rating of 2 or lower. Thursday dates before Jan 7, 2027 still show the old row, so the Dec 31 workout is unchanged. A one-time migration (settings.thuFacePullV365) swaps the old row for the face pull in a saved Thursday Upper template; Chest-Supported DB Row (Elbows Flared) stays in the catalog with its history, and past logged workouts are never changed.<br></div>
     <div class="tiny"><b>Dec 30, 2026 &mdash; v3.64 More panels fix + sync-blocked dialog:</b> The Phase panel in More was never closed, so Sync &amp; backup, Theme, Progression, AI paste, History and Danger were nested inside it and showed blank. Phase is now closed properly and every More panel opens with its content. When the upload guard blocks a sync because Drive has entries this device doesn't, an in-app dialog replaces the plain alert: it says nothing was uploaded and that restoring replaces this device's data, including anything just entered, with <b>Restore from Google Drive</b> (runs the existing restore) and <b>Not now</b>. Nothing is restored automatically, repeated blocks show only one dialog, and the upload guard itself is unchanged.<br></div>
@@ -1084,7 +1085,7 @@ function restoreFromGoogleDrive() {
       seedCheckInBaselines();
       seedChinUpTestSession();
       persistBodyWeightNormalization();
-      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateCutRate15V367(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
       loadBodyForDate();
       renderAll();
       loadJournalForDate();
@@ -2410,6 +2411,21 @@ function migrateCutGoal145V366(){
   let changed=false;
   if(g===null || g===150){ d.settings.cutGoalWeight=145; changed=true; }
   d.settings.cutGoal145V366=true;
+  localStorage.setItem(STORE_KEY, JSON.stringify(d));
+  return changed;
+}
+/* v3.67: goal pace is now 1.5 lb/week (was the 1 lb/week default). One-time: settings.cutGoalRatePerWeek becomes 1.5 when it is 1
+   or missing/unset (which resolved to the 1 default). Any other saved rate is kept. Runs after the v3.66 goal migration.
+   Only settings change; body, workouts, nutrition and food logs are never touched. */
+function migrateCutRate15V367(){
+  if(!localStorage.getItem(STORE_KEY)) return false;
+  const d=data();
+  d.settings=d.settings||{};
+  if(d.settings.cutRate15V367) return false;
+  const r=numeric(d.settings.cutGoalRatePerWeek);
+  let changed=false;
+  if(r===null || r===1){ d.settings.cutGoalRatePerWeek=1.5; changed=true; }
+  d.settings.cutRate15V367=true;
   localStorage.setItem(STORE_KEY, JSON.stringify(d));
   return changed;
 }
@@ -5012,14 +5028,15 @@ function cutData(d,todayStr){
 /* ===== v3.49 Pace vs goal (Cut tab) =====
    Goal line: startWeight (Cut tab start weight, from data) at the anchor (settings.cutTargetsFrom), dropping settings.cutGoalRatePerWeek lb/week (default 1).
    Settings live inside the existing settings object; defaults are applied on read and never written unless edited. */
-const CUT_PACE_GOAL_WEIGHT_DEFAULT=145, CUT_PACE_RATE_DEFAULT=1, CUT_PACE_ON_PACE_BAND=0.2, CUT_PACE_MIN_WEIGHINS=7, CUT_PACE_MIN_SF_POINTS=2; // v3.57: pace uses CUT_PACE_MIN_SF_POINTS Sat-Fri points
+const CUT_PACE_GOAL_WEIGHT_DEFAULT=145, CUT_PACE_RATE_DEFAULT=1.5, CUT_PACE_ON_PACE_BAND=0.2, CUT_PACE_MIN_WEIGHINS=7, CUT_PACE_MIN_SF_POINTS=2; // v3.57: pace uses CUT_PACE_MIN_SF_POINTS Sat-Fri points
 function cutPaceGoalWeight(s){ const n=numeric(s&&s.cutGoalWeight); return (n!==null&&n>0)?n:CUT_PACE_GOAL_WEIGHT_DEFAULT; }
 function cutPaceGoalRate(s){ const n=numeric(s&&s.cutGoalRatePerWeek); return (n!==null&&n>0)?n:CUT_PACE_RATE_DEFAULT; }
 function cutFmtDayYear(ds){ if(!ds) return "\u2014"; const y=String(ds).split("-")[0]; return cutFmtDay(ds)+", "+y; }
 /* v3.66: monthly check-ins are Body entries that carry Hume scan data (Hume BF%, fat/lean mass, other Hume metrics or segmental values).
    Returns the latest such entry dated on or before asOf, or null. Read-only. */
 const CUT_CHECKIN_FIELDS_V366=["humeBf","humeFatMass","humeLeanMass","humeSmm","humeVisceral","humeWater","humeRhr","humeBmr","humeHealthScore","humeSubqFat","humeAgRatio","humeMetAge","humeCellMass","humeSkeletalMass","segArmRLean","segArmLLean","segTrunkLean","segLegRLean","segLegLLean","segArmRFat","segArmLFat","segTrunkFat","segLegRFat","segLegLFat"];
-const CUT_ORIGINAL_GOAL_V366=150; // v3.66: the original Dec 4 target stays 150 lb (history), independent of the current goal
+const CUT_ORIGINAL_GOAL_V366=150;
+const CUT_ORIGINAL_RATE_V367=1; // v3.67: the original Dec 4 history stays at 1 lb/week, independent of the goal pace setting // v3.66: the original Dec 4 target stays 150 lb (history), independent of the current goal
 function cutLatestMonthlyCheckIn(d,asOf){
   const rows=cutBodyByDate(d).filter(b=>b.date && (!asOf || b.date<=asOf) && CUT_CHECKIN_FIELDS_V366.some(k=>numeric(b[k])!==null));
   return rows.length?rows.at(-1):null;
@@ -5029,7 +5046,7 @@ function cutPaceData(d,c){
   const s=d.settings||{}, anchor=c.anchor;
   const rate=cutPaceGoalRate(s), goalWeight=cutPaceGoalWeight(s);
   const startW=(c.start&&Number.isFinite(c.start.weight))?c.start.weight:null;
-  const legacyGoalAt=ds=>(startW===null)?null:startW-dateDiffDays(ds,anchor)*rate/7;
+  const legacyGoalAt=ds=>(startW===null)?null:startW-dateDiffDays(ds,anchor)*CUT_ORIGINAL_RATE_V367/7; // v3.67: history at 1 lb/week
   // v3.66: goal line anchor = latest monthly check-in on or before the viewed day (today), if it has a weight; else the Dec 4 cut start (v3.65 behavior)
   const ci=cutLatestMonthlyCheckIn(d,c.todayStr);
   let ciW=null;
@@ -5071,7 +5088,7 @@ function cutPaceData(d,c){
   // v3.66 original target (history): Dec 4 start weight, 1 lb/week, aimed at 150 lb. Fixed; does not follow the current goal or rate.
   out.origTarget=null;
   if(startW!==null){
-    const od=Math.max(0,Math.round(((startW-CUT_ORIGINAL_GOAL_V366)/CUT_PACE_RATE_DEFAULT)*7));
+    const od=Math.max(0,Math.round(((startW-CUT_ORIGINAL_GOAL_V366)/CUT_ORIGINAL_RATE_V367)*7));
     out.origTarget={date:addDaysKey(anchor,od),days:od,goal:CUT_ORIGINAL_GOAL_V366};
   }
   // v3.66 check-in target: goal-line anchor weight on the goal-line anchor date, dropping rate lb/week to the current goal
@@ -5571,7 +5588,7 @@ function importDataFromFile(){
       seedCheckInBaselines();
       seedChinUpTestSession();
       persistBodyWeightNormalization();
-      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateCutRate15V367(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
       loadBodyForDate();
       renderAll(); loadJournalForDate(); renderTemplateManager();
       alert("Backup loaded into the app.");
@@ -5870,7 +5887,7 @@ lastKnownToday=today();
 seedChinUpTestSession();
 seedCheckInBaselines();
 persistBodyWeightNormalization();
-migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateCutRate15V367(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
 loadBodyForDate();
 setTimeout(()=>{pullZeppSteps(true);showZeppInfo();},800);
 renderWorkout();
