@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Bob's Tracker"/>
 <meta name="theme-color" content="#070b12"/>
-<title>Bob's Corner v3.67</title>
+<title>Bob's Corner v3.69</title>
 <style>
 :root{
   --bg:#070b12;--panel:#111827;--panel2:#0b1220;--soft:#1f2937;--line:#2f3a4c;
@@ -260,7 +260,7 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
   <div class="header-top">
     <div>
       <h1>Bob's Corner &#x1F9EA;</h1>
-      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.67</div>
+      <div class="phase">Goal: Fast Aesthetic Hypertrophy &bull; v3.69</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span id="syncStatusBadge" class="sync-indicator synced">&#x2601;&#xFE0F; Synced</span>
@@ -863,6 +863,8 @@ canvas{width:100%;height:210px;background:var(--chart-bg);border:1px solid var(-
     <div class="card">
     <details>
     <summary style="cursor:pointer"><h2 style="display:inline">Version 3.17 Changelog</h2> <span class="versionchip">Bob's Corner</span></summary>
+    <div class="tiny"><b>Jan 2, 2027 &mdash; v3.69 Slow DB Wrist Curl removed from Tuesday Pull and Thursday Upper:</b> Starting Tue Jan 5, 2027, Slow DB Wrist Curl is removed from Tuesday Pull and Thursday Upper. Pull: Bent-Over Two-DB Row, Chest-Supported DB Row, DB Rear Delt Fly, DB Hammer Curl. Upper: Flat DB Bench Press, Seated DB Shoulder Press &bull; Bench Position 5, Cable Lat Pulldown (Straight Bar, Overhand), DB Kickback. Reason: his elbow has stayed at 0 through rows, hammer curls, carries and palms-up curls, so the rehab wrist curls are no longer needed. Pull and Upper dates before Jan 5, 2027 still show Slow DB Wrist Curl, so the Dec 29 and Dec 31 workouts are unchanged. A one-time migration (settings.dropWristCurlV369) removes it from saved Pull and Upper templates and from workout plans dated Jan 5, 2027 or later; earlier plans are untouched. Slow DB Wrist Curl stays in the catalog, so it can be swapped back in, and keeps its history. Past logged workouts are never changed.<br></div>
+    <div class="tiny"><b>Jan 2, 2027 &mdash; v3.68 Thursday Upper Cable Lat Pulldown (Straight Bar, Overhand):</b> Starting Thu Jan 7, 2027, Thursday Upper replaces Cable Face Pull (V-Bar) with the new cable exercise Cable Lat Pulldown (Straight Bar, Overhand) (44 lb machine stack, 3&times;10&ndash;12, 1s down / 3s return, 2:00 rest). Order: Flat DB Bench Press, Seated DB Shoulder Press &bull; Bench Position 5, Cable Lat Pulldown (Straight Bar, Overhand), DB Kickback, Slow DB Wrist Curl. Reason: back was down to 6 direct sets a week; this brings it back to 9, and rear delts are still covered by Tuesday's rear delt fly. It moves up the cable ladder (44 &rarr; 56) after two clean 3&times;12 sessions. Thursday dates before Jan 7, 2027 still show Chest-Supported DB Row (Elbows Flared), so the Dec 31 workout is unchanged. A one-time migration (settings.thuLatPulldownV368) swaps the face pull for the pulldown in a saved Thursday Upper template and in Thursday Upper workout plans dated Jan 7, 2027 or later; Cable Face Pull (V-Bar) and the flared row stay in the catalog with their history, and past logged workouts are never changed.<br></div>
     <div class="tiny"><b>Jan 1, 2027 &mdash; v3.67 Cut goal pace raised to 1.5 lb/week:</b> The minimum goal pace is now 1.5 lb/week (was 1). A new one-time migration (settings.cutRate15V367) sets settings.cutGoalRatePerWeek to 1.5 when it is 1 or unset; any other saved rate is kept, and a later deliberate change stays. The default rate is 1.5. The check-in goal line now drops 1.5 lb/week from the latest monthly check-in (160.5 lb on Jan 1, 2027), so 145 lb lands on Mar 14, 2027. The original Dec 4 history (165.1 lb at 1 lb/week, aimed at 150 lb by Mar 20, 2027), including the graph's goal line before the check-in, stays at 1 lb/week. Goal weight, logged data, stall and carb-step rules are unchanged.<br></div>
     <div class="tiny"><b>Jan 1, 2027 &mdash; v3.66 Cut goal and pace re-anchored to the latest monthly check-in:</b> The pace goal is now 145 lb (was 150). A one-time migration (settings.cutGoal145V366) sets settings.cutGoalWeight to 145 when it is 150 or unset; any other saved goal is kept, and the goal pace stays 1 lb/week. On the Cut tab "Pace vs goal" card, the goal line and ahead/behind pace now start from the latest Monthly Check-In (a body entry with Hume scan data) on or before today, using that check-in's weight and dropping by the goal pace each week; a new monthly check-in re-anchors it automatically. With no such check-in, or if the latest one has no weight, the line stays on the Dec 4 cut start as before. The card keeps the original Dec 4 target as history (150 lb by Mar 20, 2027, fixed) and adds the current check-in's target date with days ahead/behind, next to the projected date from the Sat&ndash;Fri trend. The Weight Graph goal pace line follows the check-in anchor from the check-in date on and keeps the old Dec 4 line before it. Start weight, total lost, days on cut, weekly averages and Sat&ndash;Fri weeks stay anchored to Dec 4 at 165.1 lb. Logged data is never changed.<br></div>
     <div class="tiny"><b>Dec 31, 2026 &mdash; v3.65 Thursday Upper Cable Face Pull (V-Bar):</b> Starting Thu Jan 7, 2027, Thursday Upper replaces Chest-Supported DB Row (Elbows Flared) with the new cable exercise Cable Face Pull (V-Bar) (44 lb machine stack, 3&times;12&ndash;15, 3s lowering / 1s up / 1s squeeze, 2:00 rest). Order: Flat DB Bench Press, Seated DB Shoulder Press &bull; Bench Position 5, Cable Face Pull (V-Bar), DB Kickback, Slow DB Wrist Curl. It moves up the cable ladder (44 &rarr; 56) after two clean 3&times;15 sessions with an elbow rating of 2 or lower. Thursday dates before Jan 7, 2027 still show the old row, so the Dec 31 workout is unchanged. A one-time migration (settings.thuFacePullV365) swaps the old row for the face pull in a saved Thursday Upper template; Chest-Supported DB Row (Elbows Flared) stays in the catalog with its history, and past logged workouts are never changed.<br></div>
@@ -1085,7 +1087,7 @@ function restoreFromGoogleDrive() {
       seedCheckInBaselines();
       seedChinUpTestSession();
       persistBodyWeightNormalization();
-      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateCutRate15V367(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateCutRate15V367(); migrateThuLatPulldownV368(); migrateDropWristCurlV369(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
       loadBodyForDate();
       renderAll();
       loadJournalForDate();
@@ -1866,6 +1868,10 @@ const VAULT_FOODS_SEED = [
 // Removed/replaced lifts stay in EXTRA_EXERCISES (swap list) and keep their history.
 const EXTRA_EXERCISES=[
  /* v3.65: kept in the catalog (history, swaps, last time, stats) after leaving Thursday Upper. */
+ /* v3.69: kept in the catalog (history, swaps, last time, stats) after leaving Tuesday Pull and Thursday Upper. */
+ {name:"Slow DB Wrist Curl",target:"2 sets \u2022 15 reps \u2022 1s up / 4s down \u2022 both arms at once, forearms on bench, elbow-friendly",rest:45,defaultTempo:4,defaultUp:1,defaultHold:1,sets:2,defaultWeight:"12.5",loadLabel:"per DB"},
+ {name:"Cable Face Pull (V-Bar)",target:"3 sets \u2022 12-15 reps \u2022 3s lowering / 1s up / 1s squeeze \u2022 pulley at eye level, V-bar, elbows high and out, pull toward nose/forehead, 1s squeeze, 3s return.",rest:120,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"44",loadLabel:"machine"},
+ /* v3.68: kept in the catalog (history, swaps, last time, stats) after leaving Thursday Upper. */
  {name:"Chest-Supported DB Row (Elbows Flared)",target:"3 sets \u2022 12 reps \u2022 1s up / 3s down \u2022 both arms at once, elbows flared, pull to upper back, 1s squeeze",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"30",loadLabel:"per DB"},
  {name:"Neutral-Grip V-Handle Pulldown",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 straps, V-handle, 3s lowering",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"100"},
  {name:"DB Chest Fly \u2022 Bench Position 2",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 soft elbows, deep stretch, bench position 2, weight per DB",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"25"},
@@ -1887,8 +1893,7 @@ const workouts={
  {name:"Bent-Over Two-DB Row",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 both arms at once, straps, flat back, elbows to hips",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"35",loadLabel:"per DB"},
  {name:"Chest-Supported DB Row",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 chest on incline bench, drive elbows back",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"45",loadLabel:"per DB"},
  {name:"DB Rear Delt Fly",target:"3 sets \u2022 12-20 reps \u2022 1s up / 3s down \u2022 chest-supported 30-45\u00B0, 1-2s pause, 3s down",rest:60,defaultTempo:3,defaultUp:1,defaultHold:2,sets:3,defaultWeight:"15",loadLabel:"per DB"},
- {name:"DB Hammer Curl",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 neutral grip",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"35",loadLabel:"per DB"},
- {name:"Slow DB Wrist Curl",target:"2 sets \u2022 15 reps \u2022 1s up / 4s down \u2022 both arms at once, forearms on bench, elbow-friendly",rest:45,defaultTempo:4,defaultUp:1,defaultHold:1,sets:2,defaultWeight:"12.5",loadLabel:"per DB"}
+ {name:"DB Hammer Curl",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 neutral grip",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"35",loadLabel:"per DB"}
 ],
 "Legs":[
  {name:"DB-on-Chest Floor Crunch",target:"3 sets \u2022 15 reps \u2022 1s up / 2s down \u2022 2s hold \u2022 single DB held on chest",rest:90,defaultTempo:2,defaultUp:1,defaultHold:2,sets:3,defaultWeight:"25",loadLabel:"single DB"},
@@ -1899,9 +1904,8 @@ const workouts={
 "Upper":[
  {name:"Flat DB Bench Press",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 dense mid/lower chest \u2022 50s earned (up from 45s)",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"50",loadLabel:"per DB"},
  {name:"Seated DB Shoulder Press \u2022 Bench Position 5",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 75-80\u00B0 scapular plane",rest:90,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"45",loadLabel:"per DB"},
- {name:"Cable Face Pull (V-Bar)",target:"3 sets \u2022 12-15 reps \u2022 3s lowering / 1s up / 1s squeeze \u2022 pulley at eye level, V-bar, elbows high and out, pull toward nose/forehead, 1s squeeze, 3s return.",rest:120,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"44",loadLabel:"machine"},
- {name:"DB Kickback",target:"3 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 chest-supported, both arms at once, upper arms pinned, squeeze at lockout",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"17.5",loadLabel:"per DB"},
- {name:"Slow DB Wrist Curl",target:"2 sets \u2022 15 reps \u2022 1s up / 4s down \u2022 both arms at once, forearms on bench, elbow-friendly",rest:45,defaultTempo:4,defaultUp:1,defaultHold:1,sets:2,defaultWeight:"12.5",loadLabel:"per DB"}
+ {name:"Cable Lat Pulldown (Straight Bar, Overhand)",target:"3 sets \u2022 10-12 reps \u2022 1s down / 3s return \u2022 straight bar, overhand, shoulder-width grip, light grip, pull to upper chest, elbows drive down toward ribs",rest:120,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"44",loadLabel:"machine"},
+ {name:"DB Kickback",target:"3 sets \u2022 10-15 reps \u2022 1s up / 3s down \u2022 chest-supported, both arms at once, upper arms pinned, squeeze at lockout",rest:60,defaultTempo:3,defaultUp:1,defaultHold:1,sets:3,defaultWeight:"17.5",loadLabel:"per DB"}
 ],
 "Lower":[
  {name:"Heel-Elevated DB Squat (DBs at Sides)",target:"3 sets \u2022 10 reps \u2022 1s up / 3s down \u2022 heels on a 2.5\u20135 lb plate, DBs at your sides turned front to back (or stand on plates if they hit the floor), neutral wrists, straps OK",rest:180,defaultTempo:3,defaultUp:1,defaultHold:0,sets:3,defaultWeight:"50",loadLabel:"per DB"},
@@ -2385,7 +2389,7 @@ function migrateThuFacePullV365(){
   if(d.settings.thuFacePullV365) return false;
   const OLD="Chest-Supported DB Row (Elbows Flared)";
   const base=n=>baseExerciseName(typeof n==="string"?n:((n&&n.name)||""));
-  const FP=(workouts.Upper||[]).find(e=>e.name==="Cable Face Pull (V-Bar)");
+  const FP=(workouts.Upper||[]).find(e=>e.name==="Cable Face Pull (V-Bar)") || EXTRA_EXERCISES.find(e=>e.name==="Cable Face Pull (V-Bar)"); // v3.68: face pull moved to EXTRA_EXERCISES
   let changed=false;
   if(FP) storedProgramMaps(d).forEach(map=>{
     if(!Array.isArray(map.Upper) || !map.Upper.length) return;
@@ -2429,6 +2433,86 @@ function migrateCutRate15V367(){
   localStorage.setItem(STORE_KEY, JSON.stringify(d));
   return changed;
 }
+/* v3.68: starting Thu Jan 7, 2027, Thursday Upper replaces Cable Face Pull (V-Bar) with Cable Lat Pulldown (Straight Bar, Overhand), same slot.
+   One-time: in a stored Thursday Upper template (settings.programWorkouts, settings.workouts, top-level programWorkouts; object or plain-name entries),
+   each Cable Face Pull (V-Bar) entry is swapped in place for the pulldown (a plain-name entry becomes the plain name). A leftover
+   Chest-Supported DB Row (Elbows Flared) entry (a device that skipped v3.65) also becomes the pulldown. A template with neither is left alone; nothing is reordered.
+   Thursday Upper trainer plans (settings.workoutPlans, keyed by date) dated 2027-01-07 or later that list Cable Face Pull (V-Bar) get that name
+   replaced in place; the plan's other per-exercise values are kept. Earlier plans, other days and d.workouts (logged sessions) are never touched.
+   Display: Thursday Upper dates before 2027-01-07 still show the old flared row (see exercisesFor). */
+function migrateThuLatPulldownV368(){
+  if(!localStorage.getItem(STORE_KEY)) return false;
+  const d=data();
+  d.settings=d.settings||{};
+  if(d.settings.thuLatPulldownV368) return false;
+  const FP="Cable Face Pull (V-Bar)", ROW="Chest-Supported DB Row (Elbows Flared)", PDN="Cable Lat Pulldown (Straight Bar, Overhand)";
+  const base=n=>baseExerciseName(typeof n==="string"?n:((n&&n.name)||""));
+  const PD=(workouts.Upper||[]).find(e=>e.name===PDN);
+  let changed=false;
+  if(PD) storedProgramMaps(d).forEach(map=>{
+    if(!Array.isArray(map.Upper) || !map.Upper.length) return;
+    map.Upper=map.Upper.map(item=>{
+      const nm=base(item);
+      if(nm!==FP && nm!==ROW) return item;
+      changed=true;
+      return (typeof item==="string")?PD.name:Object.assign({},PD);
+    });
+  });
+  const plans=d.settings.workoutPlans;
+  if(PD && plans && typeof plans==="object" && !Array.isArray(plans)) Object.keys(plans).forEach(ds=>{
+    const p=plans[ds];
+    if(!p || typeof p!=="object" || !Array.isArray(p.exercises)) return;
+    const date=String(p.date||ds);
+    if(!(date>="2027-01-07")) return;
+    let day=p.day;
+    if(!day){ const t=new Date(date+"T12:00:00"); day=isNaN(t)?null:({4:"Upper"})[t.getDay()]; }
+    if(day!=="Upper") return;
+    p.exercises=p.exercises.map(x=>{
+      if(!x || base(x)!==FP) return x;
+      changed=true;
+      return (typeof x==="string")?PDN:Object.assign({},x,{name:PDN});
+    });
+  });
+  d.settings.thuLatPulldownV368=true;
+  localStorage.setItem(STORE_KEY, JSON.stringify(d));
+  return changed;
+}
+/* v3.69: starting Tue Jan 5, 2027, Slow DB Wrist Curl is removed from Tuesday Pull and Thursday Upper (it was the last slot on both).
+   One-time: in a stored Pull or Upper template (settings.programWorkouts, settings.workouts, top-level programWorkouts; object or plain-name entries),
+   every Slow DB Wrist Curl entry is removed; the other entries keep their order. Other days are untouched.
+   Trainer plans (settings.workoutPlans, keyed by date) dated 2027-01-05 or later lose any Slow DB Wrist Curl entry. If that would empty a plan, the plan is left as it was.
+   Earlier plans and d.workouts (logged sessions) are never touched. exerciseSets is keyed by exercise name and swaps by slot; the wrist curl was last, so no slot moves.
+   Display: Pull and Upper dates before 2027-01-05 still show Slow DB Wrist Curl as the last slot (see exercisesFor). */
+const WRIST_CURL_DROP_START_V369="2027-01-05";
+const WRIST_CURL_V369={name:"Slow DB Wrist Curl",target:"2 sets \u2022 15 reps \u2022 1s up / 4s down \u2022 both arms at once, forearms on bench, elbow-friendly",rest:45,defaultTempo:4,defaultUp:1,defaultHold:1,sets:2,defaultWeight:"12.5",loadLabel:"per DB"};
+function migrateDropWristCurlV369(){
+  if(!localStorage.getItem(STORE_KEY)) return false;
+  const d=data();
+  d.settings=d.settings||{};
+  if(d.settings.dropWristCurlV369) return false;
+  const WC="Slow DB Wrist Curl";
+  const base=n=>baseExerciseName(typeof n==="string"?n:((n&&n.name)||""));
+  let changed=false;
+  storedProgramMaps(d).forEach(map=>{
+    ["Pull","Upper"].forEach(day=>{
+      if(!Array.isArray(map[day]) || !map[day].length) return;
+      const kept=map[day].filter(item=>base(item)!==WC);
+      if(kept.length!==map[day].length && kept.length){ map[day]=kept; changed=true; }
+    });
+  });
+  const plans=d.settings.workoutPlans;
+  if(plans && typeof plans==="object" && !Array.isArray(plans)) Object.keys(plans).forEach(ds=>{
+    const p=plans[ds];
+    if(!p || typeof p!=="object" || !Array.isArray(p.exercises)) return;
+    const date=String(p.date||ds);
+    if(!(date>=WRIST_CURL_DROP_START_V369)) return;
+    const kept=p.exercises.filter(x=>!x || base(x)!==WC);
+    if(kept.length!==p.exercises.length && kept.length){ p.exercises=kept; changed=true; }
+  });
+  d.settings.dropWristCurlV369=true;
+  localStorage.setItem(STORE_KEY, JSON.stringify(d));
+  return changed;
+}
 function hydrateProgramDay(list){
   return (list||[]).map(item=>{
     if(typeof item==="string"){
@@ -2461,7 +2545,12 @@ function swapCandidateNames(exName){
 function exercisesFor(type,dateStr){
   const ds=dateStr||today(); const sw=((data().swaps||{})[ds+"|"+type])||{};
   const days=programWorkouts();
-  const list=(days[type]||[]).map((e,k)=>{
+  // v3.69: Pull and Upper dates before Jan 5, 2027 keep Slow DB Wrist Curl as the last slot (before swaps, so a swap of that slot still applies).
+  let dayList=days[type]||[];
+  if((type==="Pull"||type==="Upper") && ds<WRIST_CURL_DROP_START_V369 && dayList.length && !dayList.some(e=>e && baseExerciseName(e.name)==="Slow DB Wrist Curl")){
+    dayList=dayList.concat([Object.assign({},WRIST_CURL_V369)]);
+  }
+  const list=dayList.map((e,k)=>{
     if(!sw[k]) return e;
     const alt=findExerciseDef(sw[k], type) || EXTRA_EXERCISES.find(x=>x.name===sw[k]) || {};
     const tgt=(alt.target||e.target)+" \u2022 swapped in for "+e.name;
@@ -2469,7 +2558,7 @@ function exercisesFor(type,dateStr){
   });
   // v3.65: Thursday Upper dates before Jan 7, 2027 keep showing Chest-Supported DB Row (Elbows Flared) in the face pull's slot,
   // so the Dec 31, 2026 workout (logged or in progress under the old row name) displays and attaches its sets exactly as before.
-  const shown=(type==="Upper" && ds<THU_FACE_PULL_START_V365)?list.map(e=>(e && baseExerciseName(e.name)==="Cable Face Pull (V-Bar)" && !e.swappedFrom)?Object.assign({},UPPER_ROW_FLARED_V364):e):list;
+  const shown=(type==="Upper" && ds<THU_FACE_PULL_START_V365)?list.map(e=>(e && (baseExerciseName(e.name)==="Cable Face Pull (V-Bar)" || baseExerciseName(e.name)==="Cable Lat Pulldown (Straight Bar, Overhand)") && !e.swappedFrom) /* v3.68: pulldown slot */?Object.assign({},UPPER_ROW_FLARED_V364):e):list;
   return applyWorkoutPlan(mondayChinUpInjected(ds)?[CHINUP_TEST,...shown]:shown, type, ds);
 }
 /* Editable progression rules (stored in settings, synced with backup) */
@@ -5588,7 +5677,7 @@ function importDataFromFile(){
       seedCheckInBaselines();
       seedChinUpTestSession();
       persistBodyWeightNormalization();
-      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateCutRate15V367(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+      migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateCutRate15V367(); migrateThuLatPulldownV368(); migrateDropWristCurlV369(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
       loadBodyForDate();
       renderAll(); loadJournalForDate(); renderTemplateManager();
       alert("Backup loaded into the app.");
@@ -5775,7 +5864,7 @@ function migrate2650DayTemplates(){
   }catch(e){}
 }
 
-function renderAll(){try{migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365();}catch(e){} try{persistBodyWeightNormalization();}catch(e){} try{setTimeout(updateWeight7,0);}catch(e){} try{renderVaultGrid();}catch(e){}
+function renderAll(){try{migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateThuLatPulldownV368(); migrateDropWristCurlV369();}catch(e){} try{persistBodyWeightNormalization();}catch(e){} try{setTimeout(updateWeight7,0);}catch(e){} try{renderVaultGrid();}catch(e){}
   loadCutSettings();
   renderDash();
   try{
@@ -5887,7 +5976,7 @@ lastKnownToday=today();
 seedChinUpTestSession();
 seedCheckInBaselines();
 persistBodyWeightNormalization();
-migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateCutRate15V367(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
+migratePerDb(); migrateCarbStepWeekAvgMax(); migrateProgramTemplates(); migrateFarmersCarryV352(); migrateWedBicepCurlV354(); migrateWedCurl3SetsV361(); migrateThuUpperRebalanceV358(); migrateFriLowerRefreshV362(); migrateWedFriCutTemplatesV363(); migrateThuFacePullV365(); migrateCutGoal145V366(); migrateCutRate15V367(); migrateThuLatPulldownV368(); migrateDropWristCurlV369(); migrateHipThrustSetCount(); migrateSnackSlots(); migrate2650DayTemplates(); try{ensureVaultFoods(data());}catch(e){}
 loadBodyForDate();
 setTimeout(()=>{pullZeppSteps(true);showZeppInfo();},800);
 renderWorkout();
